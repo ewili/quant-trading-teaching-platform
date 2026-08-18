@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preflight</title>
+    <style id="theme-vars">
+/* Quant Trading Teaching Platform — Brand Tokens */
+/* Professional finance terminal aesthetic: cool neutral + deep indigo brand */
+
+:root {
+  /* Base surfaces */
+  --quant-background: #0b0c10;
+  --quant-foreground: #f1f5f9;
+  --quant-card: #11131a;
+  --quant-card-foreground: #f1f5f9;
+  --quant-popover: #151922;
+  --quant-popover-foreground: #f1f5f9;
+
+  /* Brand */
+  --quant-primary: #3b5bdb;
+  --quant-primary-foreground: #ffffff;
+
+  /* Muted */
+  --quant-muted: #1a1d28;
+  --quant-muted-foreground: #94a3b8;
+
+  /* Borders / inputs */
+  --quant-border: #2a3042;
+  --quant-input: #1a1d28;
+  --quant-ring: #3b5bdb;
+
+  /* Radius */
+  --quant-radius-small: 4px;
+  --quant-radius-medium: 8px;
+  --quant-radius-large: 12px;
+
+  /* Extended semantic surface */
+  --quant-surface: #151922;
+  --quant-surface-2: #1e2230;
+  --quant-ink: #f1f5f9;
+  --quant-ink-2: #94a3b8;
+  --quant-ink-3: #64748b;
+  --quant-line: #2a3042;
+
+  /* Data / status hues */
+  --state-success: #22c55e;
+  --state-warning: #f59e0b;
+  --state-error: #ef4444;
+  --state-info: #3b82f6;
+
+  /* Finance-specific accent tints */
+  --quant-up: #22c55e;
+  --quant-down: #ef4444;
+  --quant-accent-glow: rgba(59, 91, 219, 0.18);
+
+  /* Typography */
+  --font-sans: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, monospace;
+
+  /* Spacing */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 80px;
+
+  /* Shadows */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.24), 0 1px 1px rgba(0, 0, 0, 0.16);
+  --shadow-2: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 24px 60px -20px rgba(0, 0, 0, 0.60);
+}
+
+/* Light mode override (kept for completeness; project defaults to dark) */
+:root[data-theme="light"] {
+  --quant-background: #f8fafc;
+  --quant-foreground: #0f172a;
+  --quant-card: #ffffff;
+  --quant-card-foreground: #0f172a;
+  --quant-popover: #ffffff;
+  --quant-popover-foreground: #0f172a;
+  --quant-muted: #f1f5f9;
+  --quant-muted-foreground: #64748b;
+  --quant-border: #e2e8f0;
+  --quant-input: #ffffff;
+  --quant-surface: #ffffff;
+  --quant-surface-2: #f1f5f9;
+  --quant-ink: #0f172a;
+  --quant-ink-2: #475569;
+  --quant-ink-3: #94a3b8;
+  --quant-line: #e2e8f0;
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
+  --shadow-2: 0 8px 24px -8px rgba(15, 23, 42, 0.18);
+  --shadow-3: 0 24px 60px -20px rgba(15, 23, 42, 0.30);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--quant-background);
+    color: var(--quant-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--quant-background);
+    color: var(--quant-foreground);
+    line-height: 1.6;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--quant-background);
+    --color-foreground: var(--quant-foreground);
+    --color-card: var(--quant-card);
+    --color-card-foreground: var(--quant-card-foreground);
+    --color-popover: var(--quant-popover);
+    --color-popover-foreground: var(--quant-popover-foreground);
+    --color-primary: var(--quant-primary);
+    --color-primary-foreground: var(--quant-primary-foreground);
+    --color-muted: var(--quant-muted);
+    --color-muted-foreground: var(--quant-muted-foreground);
+    --color-border: var(--quant-border);
+    --color-input: var(--quant-input);
+    --color-ring: var(--quant-ring);
+    --radius-sm: var(--quant-radius-small);
+    --radius-md: var(--quant-radius-medium);
+    --radius-lg: var(--quant-radius-large);
+  }
+  @layer base {
+    body { background: var(--quant-background); color: var(--quant-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--quant-background); }
+      .text-background { color: var(--quant-background); }
+      .border-background { border-color: var(--quant-background); }
+      .ring-background { --tw-ring-color: var(--quant-background); }
+      .bg-foreground { background-color: var(--quant-foreground); }
+      .text-foreground { color: var(--quant-foreground); }
+      .border-foreground { border-color: var(--quant-foreground); }
+      .ring-foreground { --tw-ring-color: var(--quant-foreground); }
+      .bg-card { background-color: var(--quant-card); }
+      .text-card { color: var(--quant-card); }
+      .border-card { border-color: var(--quant-card); }
+      .ring-card { --tw-ring-color: var(--quant-card); }
+      .bg-card-foreground { background-color: var(--quant-card-foreground); }
+      .text-card-foreground { color: var(--quant-card-foreground); }
+      .border-card-foreground { border-color: var(--quant-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--quant-card-foreground); }
+      .bg-popover { background-color: var(--quant-popover); }
+      .text-popover { color: var(--quant-popover); }
+      .border-popover { border-color: var(--quant-popover); }
+      .ring-popover { --tw-ring-color: var(--quant-popover); }
+      .bg-popover-foreground { background-color: var(--quant-popover-foreground); }
+      .text-popover-foreground { color: var(--quant-popover-foreground); }
+      .border-popover-foreground { border-color: var(--quant-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--quant-popover-foreground); }
+      .bg-primary { background-color: var(--quant-primary); }
+      .text-primary { color: var(--quant-primary); }
+      .border-primary { border-color: var(--quant-primary); }
+      .ring-primary { --tw-ring-color: var(--quant-primary); }
+      .bg-primary-foreground { background-color: var(--quant-primary-foreground); }
+      .text-primary-foreground { color: var(--quant-primary-foreground); }
+      .border-primary-foreground { border-color: var(--quant-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--quant-primary-foreground); }
+      .bg-muted { background-color: var(--quant-muted); }
+      .text-muted { color: var(--quant-muted); }
+      .border-muted { border-color: var(--quant-muted); }
+      .ring-muted { --tw-ring-color: var(--quant-muted); }
+      .bg-muted-foreground { background-color: var(--quant-muted-foreground); }
+      .text-muted-foreground { color: var(--quant-muted-foreground); }
+      .border-muted-foreground { border-color: var(--quant-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--quant-muted-foreground); }
+      .bg-border { background-color: var(--quant-border); }
+      .text-border { color: var(--quant-border); }
+      .border-border { border-color: var(--quant-border); }
+      .ring-border { --tw-ring-color: var(--quant-border); }
+      .bg-input { background-color: var(--quant-input); }
+      .text-input { color: var(--quant-input); }
+      .border-input { border-color: var(--quant-input); }
+      .ring-input { --tw-ring-color: var(--quant-input); }
+      .bg-ring { background-color: var(--quant-ring); }
+      .text-ring { color: var(--quant-ring); }
+      .border-ring { border-color: var(--quant-ring); }
+      .ring-ring { --tw-ring-color: var(--quant-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+    </main>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

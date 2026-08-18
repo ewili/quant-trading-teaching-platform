@@ -1,0 +1,1186 @@
+{
+  "data": [
+    {
+      "id": "page-index",
+      "title": "工作台",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1755511200000,
+      "canvasData": {
+        "x": 480,
+        "y": 0,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 1104,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-2abef84b",
+          "measuredAt": 1787050447927
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/index.html",
+        "interactions": [
+          {
+            "domId": "nav-factor-library",
+            "targetPageId": "page-factor-library",
+            "hideEdge": true,
+            "transitionLabel": "导航到因子库"
+          },
+          {
+            "domId": "nav-strategy-editor",
+            "targetPageId": "page-strategy-editor",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略编辑器"
+          },
+          {
+            "domId": "nav-strategy-generator",
+            "targetPageId": "page-strategy-generator",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略生成器"
+          },
+          {
+            "domId": "nav-market-quotes",
+            "targetPageId": "page-market-quotes",
+            "hideEdge": true,
+            "transitionLabel": "导航到实时行情"
+          },
+          {
+            "domId": "nav-backtest-report",
+            "targetPageId": "page-backtest-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到回测报告"
+          },
+          {
+            "domId": "nav-performance-portfolio",
+            "targetPageId": "page-performance-portfolio",
+            "hideEdge": true,
+            "transitionLabel": "导航到绩效/持仓"
+          },
+          {
+            "domId": "nav-simulated-trading",
+            "targetPageId": "page-simulated-trading",
+            "hideEdge": true,
+            "transitionLabel": "导航到模拟交易"
+          },
+          {
+            "domId": "nav-strategy-ranking",
+            "targetPageId": "page-strategy-ranking",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略排行"
+          },
+          {
+            "domId": "nav-teacher-grading",
+            "targetPageId": "page-teacher-grading",
+            "hideEdge": true,
+            "transitionLabel": "导航到教师考核评分"
+          },
+          {
+            "domId": "nav-function-toolbox",
+            "targetPageId": "page-function-toolbox",
+            "hideEdge": true,
+            "transitionLabel": "导航到API 函数工具箱"
+          },
+          {
+            "domId": "nav-factor-analysis-report",
+            "targetPageId": "page-factor-analysis-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到单因子分析报告"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-factor-library",
+      "title": "因子库",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1755511200000,
+      "canvasData": {
+        "x": 480,
+        "y": 432,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 1305,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-88843af8",
+          "measuredAt": 1787050447927
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/factor-library.html",
+        "interactions": [
+          {
+            "domId": "nav-index",
+            "targetPageId": "page-index",
+            "hideEdge": true,
+            "transitionLabel": "导航到工作台"
+          },
+          {
+            "domId": "nav-strategy-editor",
+            "targetPageId": "page-strategy-editor",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略编辑器"
+          },
+          {
+            "domId": "nav-strategy-generator",
+            "targetPageId": "page-strategy-generator",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略生成器"
+          },
+          {
+            "domId": "nav-market-quotes",
+            "targetPageId": "page-market-quotes",
+            "hideEdge": true,
+            "transitionLabel": "导航到实时行情"
+          },
+          {
+            "domId": "nav-backtest-report",
+            "targetPageId": "page-backtest-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到回测报告"
+          },
+          {
+            "domId": "nav-performance-portfolio",
+            "targetPageId": "page-performance-portfolio",
+            "hideEdge": true,
+            "transitionLabel": "导航到绩效/持仓"
+          },
+          {
+            "domId": "nav-simulated-trading",
+            "targetPageId": "page-simulated-trading",
+            "hideEdge": true,
+            "transitionLabel": "导航到模拟交易"
+          },
+          {
+            "domId": "nav-strategy-ranking",
+            "targetPageId": "page-strategy-ranking",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略排行"
+          },
+          {
+            "domId": "nav-teacher-grading",
+            "targetPageId": "page-teacher-grading",
+            "hideEdge": true,
+            "transitionLabel": "导航到教师考核评分"
+          },
+          {
+            "domId": "nav-function-toolbox",
+            "targetPageId": "page-function-toolbox",
+            "hideEdge": true,
+            "transitionLabel": "导航到API 函数工具箱"
+          },
+          {
+            "domId": "nav-factor-analysis-report",
+            "targetPageId": "page-factor-analysis-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到单因子分析报告"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-strategy-editor",
+      "title": "策略编辑器",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1755511200000,
+      "canvasData": {
+        "x": 480,
+        "y": 923,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-e62cc742",
+          "measuredAt": 1787050447927
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/strategy-editor.html",
+        "interactions": [
+          {
+            "domId": "nav-index",
+            "targetPageId": "page-index",
+            "hideEdge": true,
+            "transitionLabel": "导航到工作台"
+          },
+          {
+            "domId": "nav-factor-library",
+            "targetPageId": "page-factor-library",
+            "hideEdge": true,
+            "transitionLabel": "导航到因子库"
+          },
+          {
+            "domId": "nav-strategy-generator",
+            "targetPageId": "page-strategy-generator",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略生成器"
+          },
+          {
+            "domId": "nav-market-quotes",
+            "targetPageId": "page-market-quotes",
+            "hideEdge": true,
+            "transitionLabel": "导航到实时行情"
+          },
+          {
+            "domId": "nav-backtest-report",
+            "targetPageId": "page-backtest-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到回测报告"
+          },
+          {
+            "domId": "nav-performance-portfolio",
+            "targetPageId": "page-performance-portfolio",
+            "hideEdge": true,
+            "transitionLabel": "导航到绩效/持仓"
+          },
+          {
+            "domId": "nav-simulated-trading",
+            "targetPageId": "page-simulated-trading",
+            "hideEdge": true,
+            "transitionLabel": "导航到模拟交易"
+          },
+          {
+            "domId": "nav-strategy-ranking",
+            "targetPageId": "page-strategy-ranking",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略排行"
+          },
+          {
+            "domId": "nav-teacher-grading",
+            "targetPageId": "page-teacher-grading",
+            "hideEdge": true,
+            "transitionLabel": "导航到教师考核评分"
+          },
+          {
+            "domId": "nav-function-toolbox",
+            "targetPageId": "page-function-toolbox",
+            "hideEdge": true,
+            "transitionLabel": "导航到API 函数工具箱"
+          },
+          {
+            "domId": "nav-factor-analysis-report",
+            "targetPageId": "page-factor-analysis-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到单因子分析报告"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-strategy-generator",
+      "title": "策略生成器",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1755511200000,
+      "canvasData": {
+        "x": 480,
+        "y": 1296,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 987,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-83a30294",
+          "measuredAt": 1787050447927
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/strategy-generator.html",
+        "interactions": [
+          {
+            "domId": "nav-index",
+            "targetPageId": "page-index",
+            "hideEdge": true,
+            "transitionLabel": "导航到工作台"
+          },
+          {
+            "domId": "nav-factor-library",
+            "targetPageId": "page-factor-library",
+            "hideEdge": true,
+            "transitionLabel": "导航到因子库"
+          },
+          {
+            "domId": "nav-strategy-editor",
+            "targetPageId": "page-strategy-editor",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略编辑器"
+          },
+          {
+            "domId": "nav-market-quotes",
+            "targetPageId": "page-market-quotes",
+            "hideEdge": true,
+            "transitionLabel": "导航到实时行情"
+          },
+          {
+            "domId": "nav-backtest-report",
+            "targetPageId": "page-backtest-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到回测报告"
+          },
+          {
+            "domId": "nav-performance-portfolio",
+            "targetPageId": "page-performance-portfolio",
+            "hideEdge": true,
+            "transitionLabel": "导航到绩效/持仓"
+          },
+          {
+            "domId": "nav-simulated-trading",
+            "targetPageId": "page-simulated-trading",
+            "hideEdge": true,
+            "transitionLabel": "导航到模拟交易"
+          },
+          {
+            "domId": "nav-strategy-ranking",
+            "targetPageId": "page-strategy-ranking",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略排行"
+          },
+          {
+            "domId": "nav-teacher-grading",
+            "targetPageId": "page-teacher-grading",
+            "hideEdge": true,
+            "transitionLabel": "导航到教师考核评分"
+          },
+          {
+            "domId": "nav-function-toolbox",
+            "targetPageId": "page-function-toolbox",
+            "hideEdge": true,
+            "transitionLabel": "导航到API 函数工具箱"
+          },
+          {
+            "domId": "nav-factor-analysis-report",
+            "targetPageId": "page-factor-analysis-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到单因子分析报告"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-market-quotes",
+      "title": "实时行情",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1755511200000,
+      "canvasData": {
+        "x": 480,
+        "y": 1694,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-1fbed0b4",
+          "measuredAt": 1787050447927
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/market-quotes.html",
+        "interactions": [
+          {
+            "domId": "nav-index",
+            "targetPageId": "page-index",
+            "hideEdge": true,
+            "transitionLabel": "导航到工作台"
+          },
+          {
+            "domId": "nav-factor-library",
+            "targetPageId": "page-factor-library",
+            "hideEdge": true,
+            "transitionLabel": "导航到因子库"
+          },
+          {
+            "domId": "nav-strategy-editor",
+            "targetPageId": "page-strategy-editor",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略编辑器"
+          },
+          {
+            "domId": "nav-strategy-generator",
+            "targetPageId": "page-strategy-generator",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略生成器"
+          },
+          {
+            "domId": "nav-backtest-report",
+            "targetPageId": "page-backtest-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到回测报告"
+          },
+          {
+            "domId": "nav-performance-portfolio",
+            "targetPageId": "page-performance-portfolio",
+            "hideEdge": true,
+            "transitionLabel": "导航到绩效/持仓"
+          },
+          {
+            "domId": "nav-simulated-trading",
+            "targetPageId": "page-simulated-trading",
+            "hideEdge": true,
+            "transitionLabel": "导航到模拟交易"
+          },
+          {
+            "domId": "nav-strategy-ranking",
+            "targetPageId": "page-strategy-ranking",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略排行"
+          },
+          {
+            "domId": "nav-teacher-grading",
+            "targetPageId": "page-teacher-grading",
+            "hideEdge": true,
+            "transitionLabel": "导航到教师考核评分"
+          },
+          {
+            "domId": "nav-function-toolbox",
+            "targetPageId": "page-function-toolbox",
+            "hideEdge": true,
+            "transitionLabel": "导航到API 函数工具箱"
+          },
+          {
+            "domId": "nav-factor-analysis-report",
+            "targetPageId": "page-factor-analysis-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到单因子分析报告"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-backtest-report",
+      "title": "回测报告",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1755511200000,
+      "canvasData": {
+        "x": 480,
+        "y": 2067,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 1180,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-bfce16cc",
+          "measuredAt": 1787050447927
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/backtest-report.html",
+        "interactions": [
+          {
+            "domId": "nav-index",
+            "targetPageId": "page-index",
+            "hideEdge": true,
+            "transitionLabel": "导航到工作台"
+          },
+          {
+            "domId": "nav-factor-library",
+            "targetPageId": "page-factor-library",
+            "hideEdge": true,
+            "transitionLabel": "导航到因子库"
+          },
+          {
+            "domId": "nav-strategy-editor",
+            "targetPageId": "page-strategy-editor",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略编辑器"
+          },
+          {
+            "domId": "nav-strategy-generator",
+            "targetPageId": "page-strategy-generator",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略生成器"
+          },
+          {
+            "domId": "nav-market-quotes",
+            "targetPageId": "page-market-quotes",
+            "hideEdge": true,
+            "transitionLabel": "导航到实时行情"
+          },
+          {
+            "domId": "nav-performance-portfolio",
+            "targetPageId": "page-performance-portfolio",
+            "hideEdge": true,
+            "transitionLabel": "导航到绩效/持仓"
+          },
+          {
+            "domId": "nav-simulated-trading",
+            "targetPageId": "page-simulated-trading",
+            "hideEdge": true,
+            "transitionLabel": "导航到模拟交易"
+          },
+          {
+            "domId": "nav-strategy-ranking",
+            "targetPageId": "page-strategy-ranking",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略排行"
+          },
+          {
+            "domId": "nav-teacher-grading",
+            "targetPageId": "page-teacher-grading",
+            "hideEdge": true,
+            "transitionLabel": "导航到教师考核评分"
+          },
+          {
+            "domId": "nav-function-toolbox",
+            "targetPageId": "page-function-toolbox",
+            "hideEdge": true,
+            "transitionLabel": "导航到API 函数工具箱"
+          },
+          {
+            "domId": "nav-factor-analysis-report",
+            "targetPageId": "page-factor-analysis-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到单因子分析报告"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-performance-portfolio",
+      "title": "绩效/持仓",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1755511200000,
+      "canvasData": {
+        "x": 480,
+        "y": 3672,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 1155,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-398fcef4",
+          "measuredAt": 1787050447927
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/performance-portfolio.html",
+        "interactions": [
+          {
+            "domId": "nav-index",
+            "targetPageId": "page-index",
+            "hideEdge": true,
+            "transitionLabel": "导航到工作台"
+          },
+          {
+            "domId": "nav-factor-library",
+            "targetPageId": "page-factor-library",
+            "hideEdge": true,
+            "transitionLabel": "导航到因子库"
+          },
+          {
+            "domId": "nav-strategy-editor",
+            "targetPageId": "page-strategy-editor",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略编辑器"
+          },
+          {
+            "domId": "nav-strategy-generator",
+            "targetPageId": "page-strategy-generator",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略生成器"
+          },
+          {
+            "domId": "nav-market-quotes",
+            "targetPageId": "page-market-quotes",
+            "hideEdge": true,
+            "transitionLabel": "导航到实时行情"
+          },
+          {
+            "domId": "nav-backtest-report",
+            "targetPageId": "page-backtest-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到回测报告"
+          },
+          {
+            "domId": "nav-simulated-trading",
+            "targetPageId": "page-simulated-trading",
+            "hideEdge": true,
+            "transitionLabel": "导航到模拟交易"
+          },
+          {
+            "domId": "nav-strategy-ranking",
+            "targetPageId": "page-strategy-ranking",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略排行"
+          },
+          {
+            "domId": "nav-teacher-grading",
+            "targetPageId": "page-teacher-grading",
+            "hideEdge": true,
+            "transitionLabel": "导航到教师考核评分"
+          },
+          {
+            "domId": "nav-function-toolbox",
+            "targetPageId": "page-function-toolbox",
+            "hideEdge": true,
+            "transitionLabel": "导航到API 函数工具箱"
+          },
+          {
+            "domId": "nav-factor-analysis-report",
+            "targetPageId": "page-factor-analysis-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到单因子分析报告"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-simulated-trading",
+      "title": "模拟交易",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1787036711523,
+      "canvasData": {
+        "x": 480,
+        "y": 2521,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 1444,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-acb62173",
+          "measuredAt": 1787050447927
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/simulated-trading.html",
+        "interactions": [
+          {
+            "domId": "nav-index",
+            "targetPageId": "page-index",
+            "hideEdge": true,
+            "transitionLabel": "导航到工作台"
+          },
+          {
+            "domId": "nav-factor-library",
+            "targetPageId": "page-factor-library",
+            "hideEdge": true,
+            "transitionLabel": "导航到因子库"
+          },
+          {
+            "domId": "nav-strategy-editor",
+            "targetPageId": "page-strategy-editor",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略编辑器"
+          },
+          {
+            "domId": "nav-strategy-generator",
+            "targetPageId": "page-strategy-generator",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略生成器"
+          },
+          {
+            "domId": "nav-market-quotes",
+            "targetPageId": "page-market-quotes",
+            "hideEdge": true,
+            "transitionLabel": "导航到实时行情"
+          },
+          {
+            "domId": "nav-backtest-report",
+            "targetPageId": "page-backtest-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到回测报告"
+          },
+          {
+            "domId": "nav-performance-portfolio",
+            "targetPageId": "page-performance-portfolio",
+            "hideEdge": true,
+            "transitionLabel": "导航到绩效/持仓"
+          },
+          {
+            "domId": "nav-strategy-ranking",
+            "targetPageId": "page-strategy-ranking",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略排行"
+          },
+          {
+            "domId": "nav-teacher-grading",
+            "targetPageId": "page-teacher-grading",
+            "hideEdge": true,
+            "transitionLabel": "导航到教师考核评分"
+          },
+          {
+            "domId": "nav-function-toolbox",
+            "targetPageId": "page-function-toolbox",
+            "hideEdge": true,
+            "transitionLabel": "导航到API 函数工具箱"
+          },
+          {
+            "domId": "nav-factor-analysis-report",
+            "targetPageId": "page-factor-analysis-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到单因子分析报告"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-strategy-ranking",
+      "title": "策略排行",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1787036711523,
+      "canvasData": {
+        "x": 480,
+        "y": 3052,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 1750,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-39665cd3",
+          "measuredAt": 1787050447927
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/strategy-ranking.html",
+        "interactions": [
+          {
+            "domId": "nav-index",
+            "targetPageId": "page-index",
+            "hideEdge": true,
+            "transitionLabel": "导航到工作台"
+          },
+          {
+            "domId": "nav-factor-library",
+            "targetPageId": "page-factor-library",
+            "hideEdge": true,
+            "transitionLabel": "导航到因子库"
+          },
+          {
+            "domId": "nav-strategy-editor",
+            "targetPageId": "page-strategy-editor",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略编辑器"
+          },
+          {
+            "domId": "nav-strategy-generator",
+            "targetPageId": "page-strategy-generator",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略生成器"
+          },
+          {
+            "domId": "nav-market-quotes",
+            "targetPageId": "page-market-quotes",
+            "hideEdge": true,
+            "transitionLabel": "导航到实时行情"
+          },
+          {
+            "domId": "nav-backtest-report",
+            "targetPageId": "page-backtest-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到回测报告"
+          },
+          {
+            "domId": "nav-performance-portfolio",
+            "targetPageId": "page-performance-portfolio",
+            "hideEdge": true,
+            "transitionLabel": "导航到绩效/持仓"
+          },
+          {
+            "domId": "nav-simulated-trading",
+            "targetPageId": "page-simulated-trading",
+            "hideEdge": true,
+            "transitionLabel": "导航到模拟交易"
+          },
+          {
+            "domId": "nav-teacher-grading",
+            "targetPageId": "page-teacher-grading",
+            "hideEdge": true,
+            "transitionLabel": "导航到教师考核评分"
+          },
+          {
+            "domId": "nav-function-toolbox",
+            "targetPageId": "page-function-toolbox",
+            "hideEdge": true,
+            "transitionLabel": "导航到API 函数工具箱"
+          },
+          {
+            "domId": "nav-factor-analysis-report",
+            "targetPageId": "page-factor-analysis-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到单因子分析报告"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-teacher-grading",
+      "title": "教师考核评分",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1787043772629,
+      "canvasData": {
+        "x": 0,
+        "y": 2555,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 1278,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-ceb8ad6c",
+          "measuredAt": 1787050447927
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/teacher-grading.html",
+        "interactions": [
+          {
+            "domId": "nav-index",
+            "targetPageId": "page-index",
+            "hideEdge": true,
+            "transitionLabel": "导航到工作台"
+          },
+          {
+            "domId": "nav-factor-library",
+            "targetPageId": "page-factor-library",
+            "hideEdge": true,
+            "transitionLabel": "导航到因子库"
+          },
+          {
+            "domId": "nav-strategy-editor",
+            "targetPageId": "page-strategy-editor",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略编辑器"
+          },
+          {
+            "domId": "nav-strategy-generator",
+            "targetPageId": "page-strategy-generator",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略生成器"
+          },
+          {
+            "domId": "nav-market-quotes",
+            "targetPageId": "page-market-quotes",
+            "hideEdge": true,
+            "transitionLabel": "导航到实时行情"
+          },
+          {
+            "domId": "nav-backtest-report",
+            "targetPageId": "page-backtest-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到回测报告"
+          },
+          {
+            "domId": "nav-performance-portfolio",
+            "targetPageId": "page-performance-portfolio",
+            "hideEdge": true,
+            "transitionLabel": "导航到绩效/持仓"
+          },
+          {
+            "domId": "nav-simulated-trading",
+            "targetPageId": "page-simulated-trading",
+            "hideEdge": true,
+            "transitionLabel": "导航到模拟交易"
+          },
+          {
+            "domId": "nav-strategy-ranking",
+            "targetPageId": "page-strategy-ranking",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略排行"
+          },
+          {
+            "domId": "nav-function-toolbox",
+            "targetPageId": "page-function-toolbox",
+            "hideEdge": true,
+            "transitionLabel": "导航到API 函数工具箱"
+          },
+          {
+            "domId": "nav-factor-analysis-report",
+            "targetPageId": "page-factor-analysis-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到单因子分析报告"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-function-toolbox",
+      "title": "API 函数工具箱",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1787043772629,
+      "canvasData": {
+        "x": 0,
+        "y": 2182,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-7a8765ce",
+          "measuredAt": 1787050447927
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/function-toolbox.html",
+        "interactions": [
+          {
+            "domId": "nav-index",
+            "targetPageId": "page-index",
+            "hideEdge": true,
+            "transitionLabel": "导航到工作台"
+          },
+          {
+            "domId": "nav-factor-library",
+            "targetPageId": "page-factor-library",
+            "hideEdge": true,
+            "transitionLabel": "导航到因子库"
+          },
+          {
+            "domId": "nav-strategy-editor",
+            "targetPageId": "page-strategy-editor",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略编辑器"
+          },
+          {
+            "domId": "nav-strategy-generator",
+            "targetPageId": "page-strategy-generator",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略生成器"
+          },
+          {
+            "domId": "nav-market-quotes",
+            "targetPageId": "page-market-quotes",
+            "hideEdge": true,
+            "transitionLabel": "导航到实时行情"
+          },
+          {
+            "domId": "nav-backtest-report",
+            "targetPageId": "page-backtest-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到回测报告"
+          },
+          {
+            "domId": "nav-performance-portfolio",
+            "targetPageId": "page-performance-portfolio",
+            "hideEdge": true,
+            "transitionLabel": "导航到绩效/持仓"
+          },
+          {
+            "domId": "nav-simulated-trading",
+            "targetPageId": "page-simulated-trading",
+            "hideEdge": true,
+            "transitionLabel": "导航到模拟交易"
+          },
+          {
+            "domId": "nav-strategy-ranking",
+            "targetPageId": "page-strategy-ranking",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略排行"
+          },
+          {
+            "domId": "nav-teacher-grading",
+            "targetPageId": "page-teacher-grading",
+            "hideEdge": true,
+            "transitionLabel": "导航到教师考核评分"
+          },
+          {
+            "domId": "nav-factor-analysis-report",
+            "targetPageId": "page-factor-analysis-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到单因子分析报告"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-factor-analysis-report",
+      "title": "单因子分析报告",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1787043772629,
+      "canvasData": {
+        "x": 0,
+        "y": 1741,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 1135,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-28be11c9",
+          "measuredAt": 1787050447927
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/factor-analysis-report.html",
+        "interactions": [
+          {
+            "domId": "nav-index",
+            "targetPageId": "page-index",
+            "hideEdge": true,
+            "transitionLabel": "导航到工作台"
+          },
+          {
+            "domId": "nav-factor-library",
+            "targetPageId": "page-factor-library",
+            "hideEdge": true,
+            "transitionLabel": "导航到因子库"
+          },
+          {
+            "domId": "nav-strategy-editor",
+            "targetPageId": "page-strategy-editor",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略编辑器"
+          },
+          {
+            "domId": "nav-strategy-generator",
+            "targetPageId": "page-strategy-generator",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略生成器"
+          },
+          {
+            "domId": "nav-market-quotes",
+            "targetPageId": "page-market-quotes",
+            "hideEdge": true,
+            "transitionLabel": "导航到实时行情"
+          },
+          {
+            "domId": "nav-backtest-report",
+            "targetPageId": "page-backtest-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到回测报告"
+          },
+          {
+            "domId": "nav-performance-portfolio",
+            "targetPageId": "page-performance-portfolio",
+            "hideEdge": true,
+            "transitionLabel": "导航到绩效/持仓"
+          },
+          {
+            "domId": "nav-simulated-trading",
+            "targetPageId": "page-simulated-trading",
+            "hideEdge": true,
+            "transitionLabel": "导航到模拟交易"
+          },
+          {
+            "domId": "nav-strategy-ranking",
+            "targetPageId": "page-strategy-ranking",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略排行"
+          },
+          {
+            "domId": "nav-teacher-grading",
+            "targetPageId": "page-teacher-grading",
+            "hideEdge": true,
+            "transitionLabel": "导航到教师考核评分"
+          },
+          {
+            "domId": "nav-function-toolbox",
+            "targetPageId": "page-function-toolbox",
+            "hideEdge": true,
+            "transitionLabel": "导航到API 函数工具箱"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-manual-trading",
+      "title": "手动交易下单",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1787043772629,
+      "canvasData": {
+        "x": 0,
+        "y": 1318,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 1072,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-74d9016b",
+          "measuredAt": 1787050447927
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/manual-trading.html",
+        "interactions": [
+          {
+            "domId": "nav-index",
+            "targetPageId": "page-index",
+            "hideEdge": true,
+            "transitionLabel": "导航到工作台"
+          },
+          {
+            "domId": "nav-factor-library",
+            "targetPageId": "page-factor-library",
+            "hideEdge": true,
+            "transitionLabel": "导航到因子库"
+          },
+          {
+            "domId": "nav-strategy-editor",
+            "targetPageId": "page-strategy-editor",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略编辑器"
+          },
+          {
+            "domId": "nav-strategy-generator",
+            "targetPageId": "page-strategy-generator",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略生成器"
+          },
+          {
+            "domId": "nav-market-quotes",
+            "targetPageId": "page-market-quotes",
+            "hideEdge": true,
+            "transitionLabel": "导航到实时行情"
+          },
+          {
+            "domId": "nav-backtest-report",
+            "targetPageId": "page-backtest-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到回测报告"
+          },
+          {
+            "domId": "nav-performance-portfolio",
+            "targetPageId": "page-performance-portfolio",
+            "hideEdge": true,
+            "transitionLabel": "导航到绩效/持仓"
+          },
+          {
+            "domId": "nav-simulated-trading",
+            "targetPageId": "page-simulated-trading",
+            "hideEdge": true,
+            "transitionLabel": "导航到模拟交易"
+          },
+          {
+            "domId": "nav-strategy-ranking",
+            "targetPageId": "page-strategy-ranking",
+            "hideEdge": true,
+            "transitionLabel": "导航到策略排行"
+          },
+          {
+            "domId": "nav-teacher-grading",
+            "targetPageId": "page-teacher-grading",
+            "hideEdge": true,
+            "transitionLabel": "导航到教师考核评分"
+          },
+          {
+            "domId": "nav-function-toolbox",
+            "targetPageId": "page-function-toolbox",
+            "hideEdge": true,
+            "transitionLabel": "导航到API 函数工具箱"
+          },
+          {
+            "domId": "nav-factor-analysis-report",
+            "targetPageId": "page-factor-analysis-report",
+            "hideEdge": true,
+            "transitionLabel": "导航到单因子分析报告"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": true,
+    "deviceType": "desktop",
+    "projectName": "多因子量化投资模拟教学平台",
+    "designLibrary": null
+  }
+}

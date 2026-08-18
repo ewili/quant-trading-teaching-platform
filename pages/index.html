@@ -1,0 +1,658 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工作台</title>
+    <style id="theme-vars">
+/* Quant Trading Teaching Platform — Brand Tokens */
+/* Professional finance terminal aesthetic: cool neutral + deep indigo brand */
+
+:root {
+  /* Base surfaces */
+  --quant-background: #0b0c10;
+  --quant-foreground: #f1f5f9;
+  --quant-card: #11131a;
+  --quant-card-foreground: #f1f5f9;
+  --quant-popover: #151922;
+  --quant-popover-foreground: #f1f5f9;
+
+  /* Brand */
+  --quant-primary: #3b5bdb;
+  --quant-primary-foreground: #ffffff;
+
+  /* Muted */
+  --quant-muted: #1a1d28;
+  --quant-muted-foreground: #94a3b8;
+
+  /* Borders / inputs */
+  --quant-border: #2a3042;
+  --quant-input: #1a1d28;
+  --quant-ring: #3b5bdb;
+
+  /* Radius */
+  --quant-radius-small: 4px;
+  --quant-radius-medium: 8px;
+  --quant-radius-large: 12px;
+
+  /* Extended semantic surface */
+  --quant-surface: #151922;
+  --quant-surface-2: #1e2230;
+  --quant-ink: #f1f5f9;
+  --quant-ink-2: #94a3b8;
+  --quant-ink-3: #64748b;
+  --quant-line: #2a3042;
+
+  /* Data / status hues */
+  --state-success: #22c55e;
+  --state-warning: #f59e0b;
+  --state-error: #ef4444;
+  --state-info: #3b82f6;
+
+  /* Finance-specific accent tints */
+  --quant-up: #22c55e;
+  --quant-down: #ef4444;
+
+  /* Typography */
+  --font-sans: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, monospace;
+
+  /* Spacing */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 80px;
+
+  /* Shadows */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 1px rgba(0, 0, 0, 0.03);
+  --shadow-2: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 24px 60px -20px rgba(0, 0, 0, 0.60);
+}
+
+/* Light mode override (kept for completeness; project defaults to dark) */
+:root[data-theme="light"] {
+  --quant-background: #f8fafc;
+  --quant-foreground: #0f172a;
+  --quant-card: #ffffff;
+  --quant-card-foreground: #0f172a;
+  --quant-popover: #ffffff;
+  --quant-popover-foreground: #0f172a;
+  --quant-muted: #f1f5f9;
+  --quant-muted-foreground: #64748b;
+  --quant-border: #e2e8f0;
+  --quant-input: #ffffff;
+  --quant-surface: #ffffff;
+  --quant-surface-2: #f1f5f9;
+  --quant-ink: #0f172a;
+  --quant-ink-2: #475569;
+  --quant-ink-3: #94a3b8;
+  --quant-line: #e2e8f0;
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
+  --shadow-2: 0 8px 24px -8px rgba(15, 23, 42, 0.18);
+  --shadow-3: 0 24px 60px -20px rgba(15, 23, 42, 0.30);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--quant-background);
+    color: var(--quant-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--quant-background);
+    color: var(--quant-foreground);
+    line-height: 1.6;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+    </style>
+    
+  <script>
+    window.addEventListener('error', function (e) {
+      if (e && e.message && e.message.includes && e.message.includes('cross-origin frame')) {
+        e.preventDefault();
+        return false;
+      }
+    });
+  </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--quant-background);
+    --color-foreground: var(--quant-foreground);
+    --color-card: var(--quant-card);
+    --color-card-foreground: var(--quant-card-foreground);
+    --color-popover: var(--quant-popover);
+    --color-popover-foreground: var(--quant-popover-foreground);
+    --color-primary: var(--quant-primary);
+    --color-primary-foreground: var(--quant-primary-foreground);
+    --color-muted: var(--quant-muted);
+    --color-muted-foreground: var(--quant-muted-foreground);
+    --color-border: var(--quant-border);
+    --color-input: var(--quant-input);
+    --color-ring: var(--quant-ring);
+    --radius-sm: var(--quant-radius-small);
+    --radius-md: var(--quant-radius-medium);
+    --radius-lg: var(--quant-radius-large);
+  }
+  @layer base {
+    body { background: var(--quant-background); color: var(--quant-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--quant-background); }
+      .text-background { color: var(--quant-background); }
+      .border-background { border-color: var(--quant-background); }
+      .ring-background { --tw-ring-color: var(--quant-background); }
+      .bg-foreground { background-color: var(--quant-foreground); }
+      .text-foreground { color: var(--quant-foreground); }
+      .border-foreground { border-color: var(--quant-foreground); }
+      .ring-foreground { --tw-ring-color: var(--quant-foreground); }
+      .bg-card { background-color: var(--quant-card); }
+      .text-card { color: var(--quant-card); }
+      .border-card { border-color: var(--quant-card); }
+      .ring-card { --tw-ring-color: var(--quant-card); }
+      .bg-card-foreground { background-color: var(--quant-card-foreground); }
+      .text-card-foreground { color: var(--quant-card-foreground); }
+      .border-card-foreground { border-color: var(--quant-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--quant-card-foreground); }
+      .bg-popover { background-color: var(--quant-popover); }
+      .text-popover { color: var(--quant-popover); }
+      .border-popover { border-color: var(--quant-popover); }
+      .ring-popover { --tw-ring-color: var(--quant-popover); }
+      .bg-popover-foreground { background-color: var(--quant-popover-foreground); }
+      .text-popover-foreground { color: var(--quant-popover-foreground); }
+      .border-popover-foreground { border-color: var(--quant-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--quant-popover-foreground); }
+      .bg-primary { background-color: var(--quant-primary); }
+      .text-primary { color: var(--quant-primary); }
+      .border-primary { border-color: var(--quant-primary); }
+      .ring-primary { --tw-ring-color: var(--quant-primary); }
+      .bg-primary-foreground { background-color: var(--quant-primary-foreground); }
+      .text-primary-foreground { color: var(--quant-primary-foreground); }
+      .border-primary-foreground { border-color: var(--quant-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--quant-primary-foreground); }
+      .bg-muted { background-color: var(--quant-muted); }
+      .text-muted { color: var(--quant-muted); }
+      .border-muted { border-color: var(--quant-muted); }
+      .ring-muted { --tw-ring-color: var(--quant-muted); }
+      .bg-muted-foreground { background-color: var(--quant-muted-foreground); }
+      .text-muted-foreground { color: var(--quant-muted-foreground); }
+      .border-muted-foreground { border-color: var(--quant-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--quant-muted-foreground); }
+      .bg-border { background-color: var(--quant-border); }
+      .text-border { color: var(--quant-border); }
+      .border-border { border-color: var(--quant-border); }
+      .ring-border { --tw-ring-color: var(--quant-border); }
+      .bg-input { background-color: var(--quant-input); }
+      .text-input { color: var(--quant-input); }
+      .border-input { border-color: var(--quant-input); }
+      .ring-input { --tw-ring-color: var(--quant-input); }
+      .bg-ring { background-color: var(--quant-ring); }
+      .text-ring { color: var(--quant-ring); }
+      .border-ring { border-color: var(--quant-ring); }
+      .ring-ring { --tw-ring-color: var(--quant-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+<style id="critical-layout">
+  .quant-shell { display: flex; min-height: 100vh; flex-direction: column; }
+  .quant-top-header { position: fixed; inset: 0 0 auto 0; height: 64px; z-index: 50; }
+  .quant-sidebar { position: fixed; top: 64px; left: 0; bottom: 0; width: 240px; overflow-y: auto; z-index: 40; }
+  .quant-main { margin-left: 240px; margin-top: 64px; min-height: calc(100vh - 64px); }
+  @media (max-width: 1024px) {
+    .quant-sidebar { display: none; }
+    .quant-main { margin-left: 0; }
+  }
+</style>
+<header class="quant-top-header bg-card/95 border-b border-border flex items-center px-4 backdrop-blur-sm">
+  <a href="./index.html" class="w-60 flex items-center gap-2 shrink-0">
+    <i data-lucide="bar-chart-2" class="w-6 h-6 text-primary"></i>
+    <span class="font-semibold text-lg tracking-tight">量化教学平台</span>
+  </a>
+  <div class="flex-1 px-4">
+    <div class="relative max-w-xl">
+      <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground"></i>
+      <input id="global-search" type="text" placeholder="搜索标的、因子、策略，过滤最近活动…" class="w-full bg-input border border-border rounded-md pl-9 pr-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
+    </div>
+  </div>
+  <div class="flex items-center gap-3">
+    <button id="header-bell" data-ui-modal-target="notification-modal" class="relative p-2 rounded-md hover:bg-muted transition-colors cursor-pointer" aria-label="通知">
+      <i data-lucide="bell" class="w-5 h-5"></i>
+      <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[var(--state-error)]"></span>
+    </button>
+    <div class="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">U</div>
+  </div>
+</header>
+<aside class="quant-sidebar bg-card border-r border-border p-3">
+  <nav class="space-y-1" aria-label="主导航">
+    <a href="./index.html" id="nav-index" data-dom-id="nav-index" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium bg-primary/10 text-primary hover:bg-primary/15 transition-colors">
+      <i data-lucide="layout-dashboard" class="w-4 h-4"></i> 工作台
+    </a>
+    <a href="./factor-library.html" id="nav-factor-library" data-dom-id="nav-factor-library" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="database" class="w-4 h-4"></i> 因子库
+    </a>
+    <a href="./strategy-editor.html" id="nav-strategy-editor" data-dom-id="nav-strategy-editor" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="code-2" class="w-4 h-4"></i> 策略编辑器
+    </a>
+    <a href="./strategy-generator.html" id="nav-strategy-generator" data-dom-id="nav-strategy-generator" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="wand-2" class="w-4 h-4"></i> 策略生成器
+    </a>
+    <a href="./market-quotes.html" id="nav-market-quotes" data-dom-id="nav-market-quotes" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="line-chart" class="w-4 h-4"></i> 实时行情
+    </a>
+    <a href="./backtest-report.html" id="nav-backtest-report" data-dom-id="nav-backtest-report" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="bar-chart-3" class="w-4 h-4"></i> 回测报告
+    </a>
+    <a href="./simulated-trading.html" id="nav-simulated-trading" data-dom-id="nav-simulated-trading" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="play-circle" class="w-4 h-4"></i> 模拟交易
+    </a>
+    <a href="./strategy-ranking.html" id="nav-strategy-ranking" data-dom-id="nav-strategy-ranking" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="trophy" class="w-4 h-4"></i> 策略排行
+    </a>
+    <a href="./performance-portfolio.html" id="nav-performance-portfolio" data-dom-id="nav-performance-portfolio" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="pie-chart" class="w-4 h-4"></i> 绩效/持仓
+    </a>
+    <a href="./teacher-grading.html" id="nav-teacher-grading" data-dom-id="nav-teacher-grading" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="clipboard-check" class="w-4 h-4"></i> 教师考核评分
+    </a>
+    <a href="./function-toolbox.html" id="nav-function-toolbox" data-dom-id="nav-function-toolbox" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="toolbox" class="w-4 h-4"></i> API 函数工具箱
+    </a>
+    <a href="./factor-analysis-report.html" id="nav-factor-analysis-report" data-dom-id="nav-factor-analysis-report" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="file-bar-chart" class="w-4 h-4"></i> 单因子分析报告
+    </a></nav>
+</aside>
+<main class="quant-main p-6">
+  <section class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+    <div>
+      <h1 class="text-2xl font-semibold text-foreground">早上好，交易员</h1>
+      <p class="text-sm text-muted-foreground mt-1">今天是 2026-08-18，市场状态：交易中</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <button id="cta-new-strategy" data-action="navigate" data-target="./strategy-editor.html" data-label="策略编辑器" class="inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer">
+        <i data-lucide="plus" class="w-4 h-4"></i> 新建策略
+      </button>
+      <button id="cta-factor-study" data-action="navigate" data-target="./factor-library.html" data-label="因子库" class="inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium bg-card border border-border text-foreground hover:bg-muted transition-colors cursor-pointer">
+        <i data-lucide="microscope" class="w-4 h-4"></i> 因子研究
+      </button>
+      <button id="cta-run-backtest" data-action="navigate" data-target="./backtest-report.html" data-label="回测报告" class="inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium bg-card border border-border text-foreground hover:bg-muted transition-colors cursor-pointer">
+        <i data-lucide="play" class="w-4 h-4"></i> 运行回测
+      </button>
+      <button id="cta-view-quotes" data-action="navigate" data-target="./market-quotes.html" data-label="实时行情" class="inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium bg-card border border-border text-foreground hover:bg-muted transition-colors cursor-pointer">
+        <i data-lucide="activity" class="w-4 h-4"></i> 查看行情
+      </button>
+    </div>
+  </section>
+
+  <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+    <div class="bg-card border border-border rounded-lg p-5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm text-muted-foreground">总资产</span>
+        <i data-lucide="wallet" class="w-4 h-4 text-muted-foreground"></i>
+      </div>
+      <div class="flex items-end justify-between gap-3">
+        <div class="text-2xl font-bold text-foreground font-mono">¥ 1,248,590.00</div>
+        <svg class="w-20 h-8 shrink-0" viewBox="0 0 80 32" fill="none" aria-hidden="true">
+          <polyline points="4,28 20,22 36,24 52,14 68,10 76,4" class="stroke-[var(--quant-up)]" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="flex items-center justify-between mt-2">
+        <span class="text-xs text-muted-foreground">模拟账户</span>
+        <span class="text-xs font-medium text-[var(--quant-up)] flex items-center gap-0.5">
+          <i data-lucide="trending-up" class="w-3 h-3"></i> 环比 +1.2%
+        </span>
+      </div>
+    </div>
+    <div class="bg-card border border-border rounded-lg p-5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm text-muted-foreground">累计收益率</span>
+        <i data-lucide="trending-up" class="w-4 h-4 text-muted-foreground"></i>
+      </div>
+      <div class="flex items-end justify-between gap-3">
+        <div class="text-2xl font-bold text-[var(--quant-up)] font-mono">+18.42%</div>
+        <svg class="w-20 h-8 shrink-0" viewBox="0 0 80 32" fill="none" aria-hidden="true">
+          <polyline points="4,26 18,20 32,22 46,14 60,12 76,4" class="stroke-[var(--quant-up)]" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="flex items-center justify-between mt-2">
+        <span class="text-xs text-muted-foreground">自年初以来</span>
+        <span class="text-xs font-medium text-[var(--quant-up)] flex items-center gap-0.5">
+          <i data-lucide="trending-up" class="w-3 h-3"></i> 环比 +0.8%
+        </span>
+      </div>
+    </div>
+    <div class="bg-card border border-border rounded-lg p-5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm text-muted-foreground">策略数量</span>
+        <i data-lucide="layers" class="w-4 h-4 text-muted-foreground"></i>
+      </div>
+      <div class="flex items-end justify-between gap-3">
+        <div class="text-2xl font-bold text-foreground font-mono">12</div>
+        <svg class="w-20 h-8 shrink-0" viewBox="0 0 80 32" fill="none" aria-hidden="true">
+          <polyline points="4,24 22,24 40,18 58,18 76,14" class="stroke-muted-foreground" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="flex items-center justify-between mt-2">
+        <span class="text-xs text-muted-foreground">3 个正在运行</span>
+        <span class="text-xs font-medium text-[var(--quant-up)] flex items-center gap-0.5">
+          <i data-lucide="trending-up" class="w-3 h-3"></i> 环比 +2
+        </span>
+      </div>
+    </div>
+    <div class="bg-card border border-border rounded-lg p-5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm text-muted-foreground">今日盈亏</span>
+        <i data-lucide="dollar-sign" class="w-4 h-4 text-muted-foreground"></i>
+      </div>
+      <div class="flex items-end justify-between gap-3">
+        <div class="text-2xl font-bold text-[var(--quant-down)] font-mono">- ¥ 3,280.50</div>
+        <svg class="w-20 h-8 shrink-0" viewBox="0 0 80 32" fill="none" aria-hidden="true">
+          <polyline points="4,8 20,14 36,12 52,22 68,24 76,28" class="stroke-[var(--quant-down)]" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="flex items-center justify-between mt-2">
+        <span class="text-xs text-muted-foreground">-0.26%</span>
+        <span class="text-xs font-medium text-[var(--quant-down)] flex items-center gap-0.5">
+          <i data-lucide="trending-down" class="w-3 h-3"></i> 环比 -0.3%
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-card border border-border rounded-lg p-5 mb-6">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-base font-semibold text-foreground">资产收益趋势</h2>
+      <div class="flex items-center gap-2">
+        <span class="text-xs px-2 py-1 rounded-md bg-muted text-muted-foreground">近 7 日</span>
+        <span class="text-xs px-2 py-1 rounded-md border border-border text-muted-foreground">近 30 日</span>
+      </div>
+    </div>
+    <div class="relative h-72 w-full">
+      <canvas id="assetReturnChart"></canvas>
+    </div>
+  </section>
+
+  <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="bg-card border border-border rounded-lg p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-base font-semibold text-foreground">最近活动</h2>
+        <span class="text-xs px-2 py-1 rounded-md bg-muted text-muted-foreground" id="activity-count">3 条</span>
+      </div>
+      <ul id="activity-list" class="space-y-4">
+        <li class="activity-item flex items-start gap-3">
+          <div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="play" class="w-4 h-4"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <p class="text-sm text-foreground">运行了 <span class="font-medium">双均线动量策略</span> 回测</p>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--quant-up)]/10 text-[var(--quant-up)]">成功</span>
+            </div>
+            <p class="text-xs text-muted-foreground mt-1">10 分钟前 · 收益率 +2.31%</p>
+          </div>
+        </li>
+        <li class="activity-item flex items-start gap-3">
+          <div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <p class="text-sm text-foreground">新建因子 <span class="font-medium">RSI_14</span> 并加入因子库</p>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-primary/10 text-primary">新建</span>
+            </div>
+            <p class="text-xs text-muted-foreground mt-1">1 小时前</p>
+          </div>
+        </li>
+        <li class="activity-item flex items-start gap-3">
+          <div class="w-8 h-8 rounded-full bg-muted text-muted-foreground flex items-center justify-center shrink-0">
+            <i data-lucide="edit-3" class="w-4 h-4"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <p class="text-sm text-foreground">编辑了 <span class="font-medium">多因子选股模型 v2</span></p>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground">编辑</span>
+            </div>
+            <p class="text-xs text-muted-foreground mt-1">3 小时前</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="bg-card border border-border rounded-lg p-5">
+      <h2 class="text-base font-semibold text-foreground mb-4">系统公告</h2>
+      <ul class="space-y-4">
+        <li class="border-b border-border pb-3 last:border-0 last:pb-0">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--state-info)]"></span>
+            <p class="text-sm font-medium text-foreground">新增期权回测数据支持</p>
+          </div>
+          <p class="text-xs text-muted-foreground">现已支持 50ETF、300ETF 期权历史数据，可在策略编辑器中调用。</p>
+          <p class="text-[10px] text-muted-foreground mt-1">2026-08-17</p>
+        </li>
+        <li class="border-b border-border pb-3 last:border-0 last:pb-0">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--state-success)]"></span>
+            <p class="text-sm font-medium text-foreground">因子库本周更新 23 个基础因子</p>
+          </div>
+          <p class="text-xs text-muted-foreground">涵盖技术指标、量价特征与财务质量三大类。</p>
+          <p class="text-[10px] text-muted-foreground mt-1">2026-08-15</p>
+        </li>
+        <li class="border-b border-border pb-3 last:border-0 last:pb-0">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--state-warning)]"></span>
+            <p class="text-sm font-medium text-foreground">维护通知</p>
+          </div>
+          <p class="text-xs text-muted-foreground">本周日凌晨 02:00 - 04:00 进行系统升级，回测服务将暂停。</p>
+          <p class="text-[10px] text-muted-foreground mt-1">2026-08-14</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="bg-card border border-border rounded-lg p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-base font-semibold text-foreground">我的策略</h2>
+        <a href="./strategy-editor.html" class="text-xs text-primary hover:underline">查看全部</a>
+      </div>
+      <ul class="space-y-3">
+        <li class="flex items-center justify-between p-3 rounded-md bg-muted/50">
+          <div class="min-w-0">
+            <p class="text-sm font-medium text-foreground truncate">双均线动量策略</p>
+            <p class="text-xs text-muted-foreground">创建时间 2026-08-10</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--quant-up)]/10 text-[var(--quant-up)]">运行中</span>
+            <button data-toast="双均线动量策略已开始回测" data-action="navigate" data-target="./backtest-report.html" data-label="回测" class="px-2 py-1 rounded text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer">运行回测</button>
+          </div>
+        </li>
+        <li class="flex items-center justify-between p-3 rounded-md bg-muted/50">
+          <div class="min-w-0">
+            <p class="text-sm font-medium text-foreground truncate">多因子选股模型 v2</p>
+            <p class="text-xs text-muted-foreground">创建时间 2026-08-05</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground">已停止</span>
+            <button data-toast="正在打开回测报告…" data-action="navigate" data-target="./backtest-report.html" data-label="报告" class="px-2 py-1 rounded text-xs font-medium bg-card border border-border text-foreground hover:bg-muted transition-colors cursor-pointer">查看报告</button>
+          </div>
+        </li>
+        <li class="flex items-center justify-between p-3 rounded-md bg-muted/50">
+          <div class="min-w-0">
+            <p class="text-sm font-medium text-foreground truncate">波动率突破策略</p>
+            <p class="text-xs text-muted-foreground">创建时间 2026-07-28</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--state-warning)]/10 text-[var(--state-warning)]">待优化</span>
+            <button data-toast="正在打开回测报告…" data-action="navigate" data-target="./backtest-report.html" data-label="报告" class="px-2 py-1 rounded text-xs font-medium bg-card border border-border text-foreground hover:bg-muted transition-colors cursor-pointer">查看报告</button>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div id="notification-modal" class="ui-modal hidden fixed inset-0 z-50 items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="notification-title">
+  <div class="absolute inset-0 bg-[rgba(0,0,0,0.6)]" data-ui-modal-close></div>
+  <div class="relative w-full max-w-md bg-card border border-border rounded-lg shadow-2xl p-5 mx-4">
+    <div class="flex items-center justify-between mb-4">
+      <h3 id="notification-title" class="text-lg font-semibold text-foreground">通知中心</h3>
+      <button data-ui-modal-close class="p-1.5 rounded-md hover:bg-muted text-muted-foreground transition-colors cursor-pointer" aria-label="关闭">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <ul class="space-y-3 max-h-80 overflow-y-auto pr-1 no-scrollbar">
+      <li class="flex gap-3 p-3 rounded-md bg-muted/50">
+        <span class="w-2 h-2 mt-1.5 rounded-full bg-[var(--state-info)] shrink-0"></span>
+        <div>
+          <p class="text-sm font-medium text-foreground">双均线动量策略回测完成</p>
+          <p class="text-xs text-muted-foreground mt-1">收益率 +2.31%，夏普比率 1.85</p>
+        </div>
+      </li>
+      <li class="flex gap-3 p-3 rounded-md bg-muted/50">
+        <span class="w-2 h-2 mt-1.5 rounded-full bg-[var(--state-success)] shrink-0"></span>
+        <div>
+          <p class="text-sm font-medium text-foreground">因子 RSI_14 已加入因子库</p>
+          <p class="text-xs text-muted-foreground mt-1">已自动完成数据校验与文档生成</p>
+        </div>
+      </li>
+      <li class="flex gap-3 p-3 rounded-md bg-muted/50">
+        <span class="w-2 h-2 mt-1.5 rounded-full bg-[var(--state-warning)] shrink-0"></span>
+        <div>
+          <p class="text-sm font-medium text-foreground">系统维护提醒</p>
+          <p class="text-xs text-muted-foreground mt-1">本周日 02:00 - 04:00 回测服务暂停</p>
+        </div>
+      </li>
+    </ul>
+    <div class="mt-5 flex justify-end gap-2">
+      <button data-ui-modal-close class="px-4 py-2 rounded-md text-sm font-medium bg-muted text-foreground hover:bg-muted/80 transition-colors cursor-pointer">稍后再看</button>
+      <button data-ui-modal-close class="px-4 py-2 rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer">全部已读</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ctx = document.getElementById('assetReturnChart');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['08-12', '08-13', '08-14', '08-15', '08-16', '08-17', '08-18'],
+      datasets: [{
+        label: '累计收益率 (%)',
+        data: [14.2, 15.1, 14.8, 16.3, 17.1, 18.0, 18.42],
+        borderColor: '#3b5bdb',
+        backgroundColor: 'rgba(59, 91, 219, 0.12)',
+        borderWidth: 2,
+        fill: true,
+        tension: 0.35,
+        pointRadius: 3,
+        pointBackgroundColor: '#3b5bdb',
+        pointBorderColor: '#f1f5f9'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#151922',
+          titleColor: '#f1f5f9',
+          bodyColor: '#94a3b8',
+          borderColor: '#2a3042',
+          borderWidth: 1
+        }
+      },
+      scales: {
+        x: {
+          grid: { color: '#2a3042' },
+          ticks: { color: '#94a3b8' }
+        },
+        y: {
+          grid: { color: '#2a3042' },
+          ticks: { color: '#94a3b8', callback: function(value) { return value + '%'; } }
+        }
+      }
+    }
+  });
+</script>
+<script>
+  (function () {
+    'use strict';
+
+    // 全局搜索：过滤「最近活动」列表
+    const searchInput = document.getElementById('global-search');
+    const activityItems = document.querySelectorAll('.activity-item');
+    const activityCount = document.getElementById('activity-count');
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        const term = this.value.trim().toLowerCase();
+        let visible = 0;
+        activityItems.forEach(item => {
+          const text = item.textContent.toLowerCase();
+          const match = term === '' || text.includes(term);
+          item.style.display = match ? 'flex' : 'none';
+          if (match) visible++;
+        });
+        if (activityCount) activityCount.textContent = visible + ' 条';
+      });
+    }
+
+    // 快捷操作：toast + 跳转
+    document.querySelectorAll('[data-action="navigate"]').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const target = this.dataset.target;
+        const label = (this.dataset.label || this.textContent.trim()).replace(/\s+/g, ' ');
+        if (typeof QuantUI !== 'undefined') {
+          QuantUI.toast('正在打开 ' + label + '…', 'success');
+        }
+        if (target) {
+          setTimeout(() => { window.location.href = target; }, 400);
+        }
+      });
+    });
+
+    // 纯 toast 反馈按钮
+    document.querySelectorAll('[data-toast]:not([data-action])').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const msg = this.dataset.toast;
+        const type = this.dataset.toastType || 'success';
+        if (typeof QuantUI !== 'undefined') QuantUI.toast(msg, type);
+      });
+    });
+  })();
+</script>
+<script src="../assets/js/ui.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>
+

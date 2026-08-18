@@ -1,0 +1,69 @@
+<style id="critical-layout">
+  .quant-shell { display: flex; min-height: 100vh; flex-direction: column; }
+  .quant-top-header { position: fixed; inset: 0 0 auto 0; height: 64px; z-index: 50; }
+  .quant-sidebar { position: fixed; top: 64px; left: 0; bottom: 0; width: 240px; overflow-y: auto; z-index: 40; }
+  .quant-main { margin-left: 240px; margin-top: 64px; min-height: calc(100vh - 64px); }
+  @media (max-width: 1024px) {
+    .quant-sidebar { display: none; }
+    .quant-main { margin-left: 0; }
+  }
+</style>
+<header class="quant-top-header bg-card/95 border-b border-border flex items-center px-4 backdrop-blur-sm">
+  <a href="./index.html" class="w-60 flex items-center gap-2 shrink-0">
+    <i data-lucide="bar-chart-2" class="w-6 h-6 text-primary"></i>
+    <span class="font-semibold text-lg tracking-tight">量化教学平台</span>
+  </a>
+  <div class="flex-1 px-4">
+    <div class="relative max-w-xl">
+      <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground"></i>
+      <input type="text" placeholder="搜索标的、因子、策略..." class="w-full bg-input border border-border rounded-md pl-9 pr-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
+    </div>
+  </div>
+  <div class="flex items-center gap-3">
+    <button class="relative p-2 rounded-md hover:bg-muted transition-colors" aria-label="通知">
+      <i data-lucide="bell" class="w-5 h-5"></i>
+      <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
+    </button>
+    <div class="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">U</div>
+  </div>
+</header>
+<aside class="quant-sidebar bg-card border-r border-border p-3">
+  <nav class="space-y-1" aria-label="主导航">
+    <a href="./index.html" id="nav-index" data-dom-id="nav-index" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="layout-dashboard" class="w-4 h-4"></i> 工作台
+    </a>
+    <a href="./factor-library.html" id="nav-factor-library" data-dom-id="nav-factor-library" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="database" class="w-4 h-4"></i> 因子库
+    </a>
+    <a href="./strategy-editor.html" id="nav-strategy-editor" data-dom-id="nav-strategy-editor" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="code-2" class="w-4 h-4"></i> 策略编辑器
+    </a>
+    <a href="./strategy-generator.html" id="nav-strategy-generator" data-dom-id="nav-strategy-generator" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="wand-2" class="w-4 h-4"></i> 策略生成器
+    </a>
+    <a href="./market-quotes.html" id="nav-market-quotes" data-dom-id="nav-market-quotes" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="line-chart" class="w-4 h-4"></i> 实时行情
+    </a>
+    <a href="./backtest-report.html" id="nav-backtest-report" data-dom-id="nav-backtest-report" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="bar-chart-3" class="w-4 h-4"></i> 回测报告
+    </a>
+    <a href="./simulated-trading.html" id="nav-simulated-trading" data-dom-id="nav-simulated-trading" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="play-circle" class="w-4 h-4"></i> 模拟交易
+    </a>
+    <a href="./strategy-ranking.html" id="nav-strategy-ranking" data-dom-id="nav-strategy-ranking" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="trophy" class="w-4 h-4"></i> 策略排行
+    </a>
+    <a href="./performance-portfolio.html" id="nav-performance-portfolio" data-dom-id="nav-performance-portfolio" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="pie-chart" class="w-4 h-4"></i> 绩效/持仓
+    </a>
+    <a href="./teacher-grading.html" id="nav-teacher-grading" data-dom-id="nav-teacher-grading" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="clipboard-check" class="w-4 h-4"></i> 教师考核评分
+    </a>
+    <a href="./function-toolbox.html" id="nav-function-toolbox" data-dom-id="nav-function-toolbox" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="toolbox" class="w-4 h-4"></i> API 函数工具箱
+    </a>
+    <a href="./factor-analysis-report.html" id="nav-factor-analysis-report" data-dom-id="nav-factor-analysis-report" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="file-bar-chart" class="w-4 h-4"></i> 单因子分析报告
+    </a></nav>
+</aside>
+<!-- PAGE_MAIN_PLACEHOLDER -->

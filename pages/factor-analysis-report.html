@@ -1,0 +1,976 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>单因子分析报告</title>
+    <style id="theme-vars">
+/* Quant Trading Teaching Platform — Brand Tokens */
+/* Professional finance terminal aesthetic: cool neutral + deep indigo brand */
+
+:root {
+  /* Base surfaces */
+  --quant-background: #0b0c10;
+  --quant-foreground: #f1f5f9;
+  --quant-card: #11131a;
+  --quant-card-foreground: #f1f5f9;
+  --quant-popover: #151922;
+  --quant-popover-foreground: #f1f5f9;
+
+  /* Brand */
+  --quant-primary: #3b5bdb;
+  --quant-primary-foreground: #ffffff;
+
+  /* Muted */
+  --quant-muted: #1a1d28;
+  --quant-muted-foreground: #94a3b8;
+
+  /* Borders / inputs */
+  --quant-border: #2a3042;
+  --quant-input: #1a1d28;
+  --quant-ring: #3b5bdb;
+
+  /* Radius */
+  --quant-radius-small: 4px;
+  --quant-radius-medium: 8px;
+  --quant-radius-large: 12px;
+
+  /* Extended semantic surface */
+  --quant-surface: #151922;
+  --quant-surface-2: #1e2230;
+  --quant-ink: #f1f5f9;
+  --quant-ink-2: #94a3b8;
+  --quant-ink-3: #64748b;
+  --quant-line: #2a3042;
+
+  /* Data / status hues */
+  --state-success: #22c55e;
+  --state-warning: #f59e0b;
+  --state-error: #ef4444;
+  --state-info: #3b82f6;
+
+  /* Finance-specific accent tints */
+  --quant-up: #22c55e;
+  --quant-down: #ef4444;
+
+  /* Typography */
+  --font-sans: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, monospace;
+
+  /* Spacing */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 80px;
+
+  /* Shadows */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 1px rgba(0, 0, 0, 0.03);
+  --shadow-2: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 24px 60px -20px rgba(0, 0, 0, 0.60);
+}
+
+/* Light mode override (kept for completeness; project defaults to dark) */
+:root[data-theme="light"] {
+  --quant-background: #f8fafc;
+  --quant-foreground: #0f172a;
+  --quant-card: #ffffff;
+  --quant-card-foreground: #0f172a;
+  --quant-popover: #ffffff;
+  --quant-popover-foreground: #0f172a;
+  --quant-muted: #f1f5f9;
+  --quant-muted-foreground: #64748b;
+  --quant-border: #e2e8f0;
+  --quant-input: #ffffff;
+  --quant-surface: #ffffff;
+  --quant-surface-2: #f1f5f9;
+  --quant-ink: #0f172a;
+  --quant-ink-2: #475569;
+  --quant-ink-3: #94a3b8;
+  --quant-line: #e2e8f0;
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
+  --shadow-2: 0 8px 24px -8px rgba(15, 23, 42, 0.18);
+  --shadow-3: 0 24px 60px -20px rgba(15, 23, 42, 0.30);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--quant-background);
+    color: var(--quant-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--quant-background);
+    color: var(--quant-foreground);
+    line-height: 1.6;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+    </style>
+    
+  <script>
+    window.addEventListener('error', function (e) {
+      if (e && e.message && e.message.includes && e.message.includes('cross-origin frame')) {
+        e.preventDefault();
+        return false;
+      }
+    });
+  </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--quant-background);
+    --color-foreground: var(--quant-foreground);
+    --color-card: var(--quant-card);
+    --color-card-foreground: var(--quant-card-foreground);
+    --color-popover: var(--quant-popover);
+    --color-popover-foreground: var(--quant-popover-foreground);
+    --color-primary: var(--quant-primary);
+    --color-primary-foreground: var(--quant-primary-foreground);
+    --color-muted: var(--quant-muted);
+    --color-muted-foreground: var(--quant-muted-foreground);
+    --color-border: var(--quant-border);
+    --color-input: var(--quant-input);
+    --color-ring: var(--quant-ring);
+    --radius-sm: var(--quant-radius-small);
+    --radius-md: var(--quant-radius-medium);
+    --radius-lg: var(--quant-radius-large);
+  }
+  @layer base {
+    body { background: var(--quant-background); color: var(--quant-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--quant-background); }
+      .text-background { color: var(--quant-background); }
+      .border-background { border-color: var(--quant-background); }
+      .ring-background { --tw-ring-color: var(--quant-background); }
+      .bg-foreground { background-color: var(--quant-foreground); }
+      .text-foreground { color: var(--quant-foreground); }
+      .border-foreground { border-color: var(--quant-foreground); }
+      .ring-foreground { --tw-ring-color: var(--quant-foreground); }
+      .bg-card { background-color: var(--quant-card); }
+      .text-card { color: var(--quant-card); }
+      .border-card { border-color: var(--quant-card); }
+      .ring-card { --tw-ring-color: var(--quant-card); }
+      .bg-card-foreground { background-color: var(--quant-card-foreground); }
+      .text-card-foreground { color: var(--quant-card-foreground); }
+      .border-card-foreground { border-color: var(--quant-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--quant-card-foreground); }
+      .bg-popover { background-color: var(--quant-popover); }
+      .text-popover { color: var(--quant-popover); }
+      .border-popover { border-color: var(--quant-popover); }
+      .ring-popover { --tw-ring-color: var(--quant-popover); }
+      .bg-popover-foreground { background-color: var(--quant-popover-foreground); }
+      .text-popover-foreground { color: var(--quant-popover-foreground); }
+      .border-popover-foreground { border-color: var(--quant-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--quant-popover-foreground); }
+      .bg-primary { background-color: var(--quant-primary); }
+      .text-primary { color: var(--quant-primary); }
+      .border-primary { border-color: var(--quant-primary); }
+      .ring-primary { --tw-ring-color: var(--quant-primary); }
+      .bg-primary-foreground { background-color: var(--quant-primary-foreground); }
+      .text-primary-foreground { color: var(--quant-primary-foreground); }
+      .border-primary-foreground { border-color: var(--quant-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--quant-primary-foreground); }
+      .bg-muted { background-color: var(--quant-muted); }
+      .text-muted { color: var(--quant-muted); }
+      .border-muted { border-color: var(--quant-muted); }
+      .ring-muted { --tw-ring-color: var(--quant-muted); }
+      .bg-muted-foreground { background-color: var(--quant-muted-foreground); }
+      .text-muted-foreground { color: var(--quant-muted-foreground); }
+      .border-muted-foreground { border-color: var(--quant-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--quant-muted-foreground); }
+      .bg-border { background-color: var(--quant-border); }
+      .text-border { color: var(--quant-border); }
+      .border-border { border-color: var(--quant-border); }
+      .ring-border { --tw-ring-color: var(--quant-border); }
+      .bg-input { background-color: var(--quant-input); }
+      .text-input { color: var(--quant-input); }
+      .border-input { border-color: var(--quant-input); }
+      .ring-input { --tw-ring-color: var(--quant-input); }
+      .bg-ring { background-color: var(--quant-ring); }
+      .text-ring { color: var(--quant-ring); }
+      .border-ring { border-color: var(--quant-ring); }
+      .ring-ring { --tw-ring-color: var(--quant-ring); }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+<style id="critical-layout">
+  .quant-shell { display: flex; min-height: 100vh; flex-direction: column; }
+  .quant-top-header { position: fixed; inset: 0 0 auto 0; height: 64px; z-index: 50; }
+  .quant-sidebar { position: fixed; top: 64px; left: 0; bottom: 0; width: 240px; overflow-y: auto; z-index: 40; }
+  .quant-main { margin-left: 240px; margin-top: 64px; min-height: calc(100vh - 64px); }
+  @media (max-width: 1024px) {
+    .quant-sidebar { display: none; }
+    .quant-main { margin-left: 0; }
+  }
+</style>
+<header class="quant-top-header bg-card/95 border-b border-border flex items-center px-4 backdrop-blur-sm">
+  <a href="./index.html" class="w-60 flex items-center gap-2 shrink-0">
+    <i data-lucide="bar-chart-2" class="w-6 h-6 text-primary"></i>
+    <span class="font-semibold text-lg tracking-tight">量化教学平台</span>
+  </a>
+  <div class="flex-1 px-4">
+    <div class="relative max-w-xl">
+      <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground"></i>
+      <input type="text" placeholder="搜索标的、因子、策略..." class="w-full bg-input border border-border rounded-md pl-9 pr-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
+    </div>
+  </div>
+  <div class="flex items-center gap-3">
+    <button class="relative p-2 rounded-md hover:bg-muted transition-colors" aria-label="通知">
+      <i data-lucide="bell" class="w-5 h-5"></i>
+      <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[var(--quant-down)]"></span>
+    </button>
+    <div class="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">U</div>
+  </div>
+</header>
+<aside class="quant-sidebar bg-card border-r border-border p-3">
+  <nav class="space-y-1" aria-label="主导航">
+    <a href="./index.html" id="nav-index" data-dom-id="nav-index" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="layout-dashboard" class="w-4 h-4"></i> 工作台
+    </a>
+    <a href="./factor-library.html" id="nav-factor-library" data-dom-id="nav-factor-library" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="database" class="w-4 h-4"></i> 因子库
+    </a>
+    <a href="./strategy-editor.html" id="nav-strategy-editor" data-dom-id="nav-strategy-editor" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="code-2" class="w-4 h-4"></i> 策略编辑器
+    </a>
+    <a href="./strategy-generator.html" id="nav-strategy-generator" data-dom-id="nav-strategy-generator" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="wand-2" class="w-4 h-4"></i> 策略生成器
+    </a>
+    <a href="./market-quotes.html" id="nav-market-quotes" data-dom-id="nav-market-quotes" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="line-chart" class="w-4 h-4"></i> 实时行情
+    </a>
+    <a href="./backtest-report.html" id="nav-backtest-report" data-dom-id="nav-backtest-report" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="bar-chart-3" class="w-4 h-4"></i> 回测报告
+    </a>
+    <a href="./simulated-trading.html" id="nav-simulated-trading" data-dom-id="nav-simulated-trading" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="play-circle" class="w-4 h-4"></i> 模拟交易
+    </a>
+    <a href="./strategy-ranking.html" id="nav-strategy-ranking" data-dom-id="nav-strategy-ranking" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="trophy" class="w-4 h-4"></i> 策略排行
+    </a>
+    <a href="./performance-portfolio.html" id="nav-performance-portfolio" data-dom-id="nav-performance-portfolio" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="pie-chart" class="w-4 h-4"></i> 绩效/持仓
+    </a>
+    <a href="./teacher-grading.html" id="nav-teacher-grading" data-dom-id="nav-teacher-grading" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="clipboard-check" class="w-4 h-4"></i> 教师考核评分
+    </a>
+    <a href="./function-toolbox.html" id="nav-function-toolbox" data-dom-id="nav-function-toolbox" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="toolbox" class="w-4 h-4"></i> API 函数工具箱
+    </a>
+    <a href="./factor-analysis-report.html" id="nav-factor-analysis-report" data-dom-id="nav-factor-analysis-report" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium bg-primary/10 text-primary hover:bg-primary/15 transition-colors">
+      <i data-lucide="file-bar-chart" class="w-4 h-4"></i> 单因子分析报告
+    </a></nav>
+</aside>
+<main class="quant-main p-6">
+  <!-- Page header -->
+  <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between mb-6">
+    <div>
+      <div class="flex items-center gap-3 mb-1">
+        <a href="./factor-library.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> 因子库
+        </a>
+        <span class="text-muted-foreground">/</span>
+        <span class="text-sm text-muted-foreground">单因子分析报告</span>
+      </div>
+      <div class="flex items-center gap-3 mt-2">
+        <h1 class="text-xl font-semibold text-foreground font-mono">ROE_TTM</h1>
+        <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--quant-up)]/10 text-[var(--quant-up)]">质量因子</span>
+        <span class="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary">分层回测</span>
+      </div>
+      <p class="text-sm text-muted-foreground mt-1.5 max-w-3xl">净资产收益率 TTM 单因子分析报告。回测区间 2020-01-06 至 2024-12-31，全 A 市场月度调仓，按因子值五分位构建多空组合。</p>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="btn-export-report" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors">
+        <i data-lucide="download" class="w-4 h-4"></i> 导出报告
+      </button>
+      <button class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium bg-muted text-foreground hover:bg-muted/80 transition-colors">
+        <i data-lucide="share-2" class="w-4 h-4"></i> 分享
+      </button>
+    </div>
+  </div>
+
+  <!-- Key metrics ribbon -->
+  <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
+    <div class="bg-card border border-border rounded-lg p-4">
+      <div class="text-xs text-muted-foreground mb-1">年化收益</div>
+      <div class="text-xl font-semibold font-mono text-[var(--quant-up)]">+12.84%</div>
+      <div class="text-xs text-muted-foreground mt-1">多空组合</div>
+    </div>
+    <div class="bg-card border border-border rounded-lg p-4">
+      <div class="text-xs text-muted-foreground mb-1">最大回撤</div>
+      <div class="text-xl font-semibold font-mono text-[var(--quant-down)]">-8.73%</div>
+      <div class="text-xs text-muted-foreground mt-1">历史峰值回撤</div>
+    </div>
+    <div class="bg-card border border-border rounded-lg p-4">
+      <div class="text-xs text-muted-foreground mb-1">夏普比率</div>
+      <div class="text-xl font-semibold font-mono text-foreground">1.27</div>
+      <div class="text-xs text-muted-foreground mt-1">年化无风险 2%</div>
+    </div>
+    <div class="bg-card border border-border rounded-lg p-4">
+      <div class="text-xs text-muted-foreground mb-1">IC / IR</div>
+      <div class="text-xl font-semibold font-mono text-foreground">0.031 / 0.52</div>
+      <div class="text-xs text-muted-foreground mt-1">月度序列</div>
+    </div>
+    <div class="bg-card border border-border rounded-lg p-4">
+      <div class="text-xs text-muted-foreground mb-1">月度胜率</div>
+      <div class="text-xl font-semibold font-mono text-foreground">58.3%</div>
+      <div class="text-xs text-muted-foreground mt-1">多空收益 > 0</div>
+    </div>
+  </div>
+
+  <!-- Tab navigation -->
+  <div class="bg-card border border-border rounded-lg p-2 mb-6">
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar" id="report-tabs" role="tablist">
+      <button class="factor-report-tab active px-4 py-2 rounded-md text-sm font-medium border transition-colors whitespace-nowrap" data-tab-target="panel-performance" role="tab" aria-selected="true">
+        <i data-lucide="trending-up" class="w-4 h-4 inline-block align-text-bottom mr-1"></i>业绩走势
+      </button>
+      <button class="factor-report-tab px-4 py-2 rounded-md text-sm font-medium border transition-colors whitespace-nowrap" data-tab-target="panel-params" role="tab" aria-selected="false">
+        <i data-lucide="settings-2" class="w-4 h-4 inline-block align-text-bottom mr-1"></i>因子参数详情
+      </button>
+      <button class="factor-report-tab px-4 py-2 rounded-md text-sm font-medium border transition-colors whitespace-nowrap" data-tab-target="panel-returns" role="tab" aria-selected="false">
+        <i data-lucide="pie-chart" class="w-4 h-4 inline-block align-text-bottom mr-1"></i>收益详情
+      </button>
+      <button class="factor-report-tab px-4 py-2 rounded-md text-sm font-medium border transition-colors whitespace-nowrap" data-tab-target="panel-distribution" role="tab" aria-selected="false">
+        <i data-lucide="bar-chart" class="w-4 h-4 inline-block align-text-bottom mr-1"></i>因子分布情况
+      </button>
+      <button class="factor-report-tab px-4 py-2 rounded-md text-sm font-medium border transition-colors whitespace-nowrap" data-tab-target="panel-correlation" role="tab" aria-selected="false">
+        <i data-lucide="git-commit" class="w-4 h-4 inline-block align-text-bottom mr-1"></i>相关性分析
+      </button>
+      <button class="factor-report-tab px-4 py-2 rounded-md text-sm font-medium border transition-colors whitespace-nowrap" data-tab-target="panel-predictive" role="tab" aria-selected="false">
+        <i data-lucide="activity" class="w-4 h-4 inline-block align-text-bottom mr-1"></i>预测能力分析
+      </button>
+      <button class="factor-report-tab px-4 py-2 rounded-md text-sm font-medium border transition-colors whitespace-nowrap" data-tab-target="panel-rebalance" role="tab" aria-selected="false">
+        <i data-lucide="calendar-days" class="w-4 h-4 inline-block align-text-bottom mr-1"></i>调仓情况
+      </button>
+    </div>
+  </div>
+
+  <!-- Tab panels -->
+  <div id="panel-performance" class="tab-panel space-y-4">
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+      <div class="bg-card border border-border rounded-lg p-4">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-sm font-medium text-foreground">累计收益曲线</h3>
+          <span class="text-xs text-muted-foreground">2020.01 - 2024.12</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="chart-cumulative"></canvas>
+        </div>
+      </div>
+      <div class="bg-card border border-border rounded-lg p-4">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-sm font-medium text-foreground">回撤曲线</h3>
+          <span class="text-xs text-muted-foreground">动态最大回撤</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="chart-drawdown"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="bg-card border border-border rounded-lg p-4">
+      <h3 class="text-sm font-medium text-foreground mb-3">分年度收益</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-muted text-xs uppercase text-muted-foreground">
+            <tr>
+              <th class="px-3 py-2 font-medium">年份</th>
+              <th class="px-3 py-2 font-medium text-right">Top 分位</th>
+              <th class="px-3 py-2 font-medium text-right">Bottom 分位</th>
+              <th class="px-3 py-2 font-medium text-right">多空收益</th>
+              <th class="px-3 py-2 font-medium text-right">沪深 300</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border text-foreground">
+            <tr><td class="px-3 py-2 font-medium">2020</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+28.4%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-down)]">-2.1%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+30.5%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+27.2%</td></tr>
+            <tr><td class="px-3 py-2 font-medium">2021</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+15.2%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+6.8%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+8.4%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-down)]">-5.2%</td></tr>
+            <tr><td class="px-3 py-2 font-medium">2022</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-down)]">-8.6%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-down)]">-18.3%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+9.7%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-down)]">-21.6%</td></tr>
+            <tr><td class="px-3 py-2 font-medium">2023</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-down)]">-4.2%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-down)]">-13.5%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+9.3%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-down)]">-11.4%</td></tr>
+            <tr><td class="px-3 py-2 font-medium">2024</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+18.7%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+7.1%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+11.6%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+14.7%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-params" class="tab-panel hidden space-y-4">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="bg-card border border-border rounded-lg p-4">
+        <h3 class="text-sm font-medium text-foreground mb-3">参数配置</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <tbody class="divide-y divide-border text-foreground">
+              <tr><td class="px-3 py-2 text-muted-foreground">因子名称</td><td class="px-3 py-2 font-mono text-right">ROE_TTM</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">计算窗口</td><td class="px-3 py-2 font-mono text-right">最近 4 季度 TTM</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">极性</td><td class="px-3 py-2 text-right"><span class="text-[var(--quant-up)]">正向</span>（越大越好）</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">行业中性化</td><td class="px-3 py-2 text-right">是（申万一级行业）</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">市值中性化</td><td class="px-3 py-2 text-right">是（对数市值回归残差）</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">异常值处理</td><td class="px-3 py-2 text-right">MAD 缩尾 5%</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">分层数</td><td class="px-3 py-2 font-mono text-right">5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="bg-card border border-border rounded-lg p-4 lg:col-span-2">
+        <h3 class="text-sm font-medium text-foreground mb-3">因子公式</h3>
+        <div class="bg-muted/50 border border-border rounded-md p-4 mb-4">
+          <code class="block font-mono text-sm text-foreground">ROE_TTM = net_profit_ttm / avg(total_equity, last_2_quarters)</code>
+        </div>
+        <h3 class="text-sm font-medium text-foreground mb-2">因子说明</h3>
+        <p class="text-sm text-muted-foreground leading-relaxed mb-3">
+          净资产收益率（Return on Equity，ROE）是衡量公司股东权益回报能力的核心质量指标。本因子采用最近 4 季度滚动净利润与近两个季度平均股东权益计算，反映企业持续盈利能力。
+        </p>
+        <ul class="text-sm text-muted-foreground space-y-1 list-disc list-inside">
+          <li>高 ROE 通常代表企业具有较强的竞争优势与资本效率。</li>
+          <li>TTM 口径可平滑季度业绩波动，提升因子稳定性。</li>
+          <li>经行业与市值中性化后，ROE_TTM 在质量因子中具有较强的选股区分度。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-returns" class="tab-panel hidden space-y-4">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="bg-card border border-border rounded-lg p-4">
+        <h3 class="text-sm font-medium text-foreground mb-3">收益统计（Top 分位）</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-muted text-xs uppercase text-muted-foreground">
+              <tr><th class="px-3 py-2 font-medium">指标</th><th class="px-3 py-2 font-medium text-right">数值</th></tr>
+            </thead>
+            <tbody class="divide-y divide-border text-foreground">
+              <tr><td class="px-3 py-2 text-muted-foreground">年化收益率</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+9.73%</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">年化波动率</td><td class="px-3 py-2 text-right font-mono">19.42%</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">夏普比率</td><td class="px-3 py-2 text-right font-mono">0.50</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">最大回撤</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-down)]">-31.24%</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">卡玛比率</td><td class="px-3 py-2 text-right font-mono">0.31</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">月度胜率</td><td class="px-3 py-2 text-right font-mono">55.2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="bg-card border border-border rounded-lg p-4">
+        <h3 class="text-sm font-medium text-foreground mb-3">收益统计（多空组合）</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-muted text-xs uppercase text-muted-foreground">
+              <tr><th class="px-3 py-2 font-medium">指标</th><th class="px-3 py-2 font-medium text-right">数值</th></tr>
+            </thead>
+            <tbody class="divide-y divide-border text-foreground">
+              <tr><td class="px-3 py-2 text-muted-foreground">年化收益率</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+12.84%</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">年化波动率</td><td class="px-3 py-2 text-right font-mono">8.15%</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">夏普比率</td><td class="px-3 py-2 text-right font-mono">1.27</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">最大回撤</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-down)]">-8.73%</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">卡玛比率</td><td class="px-3 py-2 text-right font-mono">1.47</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">月度胜率</td><td class="px-3 py-2 text-right font-mono">58.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="bg-card border border-border rounded-lg p-4">
+      <h3 class="text-sm font-medium text-foreground mb-3">分位组合收益对比</h3>
+      <div class="chart-container">
+        <canvas id="chart-quantile-returns"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-distribution" class="tab-panel hidden space-y-4">
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+      <div class="bg-card border border-border rounded-lg p-4">
+        <h3 class="text-sm font-medium text-foreground mb-4">因子值分布直方图</h3>
+        <div class="chart-container">
+          <canvas id="chart-distribution"></canvas>
+        </div>
+      </div>
+      <div class="bg-card border border-border rounded-lg p-4">
+        <h3 class="text-sm font-medium text-foreground mb-4">五分位数量分布</h3>
+        <div class="chart-container">
+          <canvas id="chart-quartile"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="bg-card border border-border rounded-lg p-4">
+      <h3 class="text-sm font-medium text-foreground mb-3">分位统计摘要</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-muted text-xs uppercase text-muted-foreground">
+            <tr>
+              <th class="px-3 py-2 font-medium">分位</th>
+              <th class="px-3 py-2 font-medium text-right">股票数</th>
+              <th class="px-3 py-2 font-medium text-right">ROE_TTM 均值</th>
+              <th class="px-3 py-2 font-medium text-right">ROE_TTM 中位数</th>
+              <th class="px-3 py-2 font-medium text-right">年化收益</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border text-foreground">
+            <tr><td class="px-3 py-2 font-medium">Top（最高 20%）</td><td class="px-3 py-2 text-right font-mono">~970</td><td class="px-3 py-2 text-right font-mono">22.84%</td><td class="px-3 py-2 text-right font-mono">18.60%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+9.73%</td></tr>
+            <tr><td class="px-3 py-2 font-medium">Q2</td><td class="px-3 py-2 text-right font-mono">~970</td><td class="px-3 py-2 text-right font-mono">12.35%</td><td class="px-3 py-2 text-right font-mono">11.80%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+6.12%</td></tr>
+            <tr><td class="px-3 py-2 font-medium">Q3</td><td class="px-3 py-2 text-right font-mono">~970</td><td class="px-3 py-2 text-right font-mono">7.42%</td><td class="px-3 py-2 text-right font-mono">7.10%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+3.85%</td></tr>
+            <tr><td class="px-3 py-2 font-medium">Q4</td><td class="px-3 py-2 text-right font-mono">~970</td><td class="px-3 py-2 text-right font-mono">2.81%</td><td class="px-3 py-2 text-right font-mono">2.60%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+1.24%</td></tr>
+            <tr><td class="px-3 py-2 font-medium">Bottom（最低 20%）</td><td class="px-3 py-2 text-right font-mono">~970</td><td class="px-3 py-2 text-right font-mono">-9.56%</td><td class="px-3 py-2 text-right font-mono">-3.20%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-down)]">-3.11%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-correlation" class="tab-panel hidden space-y-4">
+    <div class="bg-card border border-border rounded-lg p-4">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-sm font-medium text-foreground">与其他因子的相关性热力图</h3>
+        <span class="text-xs text-muted-foreground">月度 IC 序列相关系数</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-center border-collapse">
+          <thead>
+            <tr>
+              <th class="px-2 py-2"></th>
+              <th class="px-2 py-2 font-mono text-xs text-muted-foreground">ROE_TTM</th>
+              <th class="px-2 py-2 font-mono text-xs text-muted-foreground">PE_TTM</th>
+              <th class="px-2 py-2 font-mono text-xs text-muted-foreground">PB_LF</th>
+              <th class="px-2 py-2 font-mono text-xs text-muted-foreground">MOM_20D</th>
+              <th class="px-2 py-2 font-mono text-xs text-muted-foreground">VOL_60D</th>
+              <th class="px-2 py-2 font-mono text-xs text-muted-foreground">TURNOVER_20D</th>
+              <th class="px-2 py-2 font-mono text-xs text-muted-foreground">EPS_GROWTH_Q</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="px-2 py-2 font-mono text-xs text-muted-foreground text-left">ROE_TTM</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/80">1.00</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/20">0.32</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/30">0.41</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-muted">0.08</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-[var(--quant-down)]/10">-0.15</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-muted">0.05</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/25">0.36</td>
+            </tr>
+            <tr>
+              <td class="px-2 py-2 font-mono text-xs text-muted-foreground text-left">PE_TTM</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/20">0.32</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/80">1.00</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/40">0.52</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-[var(--quant-down)]/10">-0.12</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-[var(--quant-down)]/10">-0.09</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-muted">0.04</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/15">0.22</td>
+            </tr>
+            <tr>
+              <td class="px-2 py-2 font-mono text-xs text-muted-foreground text-left">PB_LF</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/30">0.41</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/40">0.52</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/80">1.00</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-muted">0.07</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-[var(--quant-down)]/10">-0.11</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-muted">0.02</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/20">0.28</td>
+            </tr>
+            <tr>
+              <td class="px-2 py-2 font-mono text-xs text-muted-foreground text-left">MOM_20D</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-muted">0.08</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-[var(--quant-down)]/10">-0.12</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-muted">0.07</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/80">1.00</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-[var(--quant-down)]/20">-0.28</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/15">0.21</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/10">0.14</td>
+            </tr>
+            <tr>
+              <td class="px-2 py-2 font-mono text-xs text-muted-foreground text-left">VOL_60D</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-[var(--quant-down)]/10">-0.15</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-[var(--quant-down)]/10">-0.09</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-[var(--quant-down)]/10">-0.11</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-[var(--quant-down)]/20">-0.28</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/80">1.00</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/30">0.39</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-[var(--quant-down)]/10">-0.10</td>
+            </tr>
+            <tr>
+              <td class="px-2 py-2 font-mono text-xs text-muted-foreground text-left">TURNOVER_20D</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-muted">0.05</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-muted">0.04</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-muted">0.02</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/15">0.21</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/30">0.39</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/80">1.00</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-muted">0.06</td>
+            </tr>
+            <tr>
+              <td class="px-2 py-2 font-mono text-xs text-muted-foreground text-left">EPS_GROWTH_Q</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/25">0.36</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/15">0.22</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/20">0.28</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/10">0.14</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-[var(--quant-down)]/10">-0.10</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-muted">0.06</td>
+              <td class="heatmap-cell px-2 py-2 font-mono text-foreground bg-primary/80">1.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-muted-foreground mt-3">ROE_TTM 与 PB_LF、EPS_GROWTH_Q 存在中等正相关，与波动率、换手率相关性较低，适合与动量、波动率因子组合使用。</p>
+    </div>
+  </div>
+
+  <div id="panel-predictive" class="tab-panel hidden space-y-4">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="bg-card border border-border rounded-lg p-4">
+        <h3 class="text-sm font-medium text-foreground mb-3">IC / IR 统计</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <tbody class="divide-y divide-border text-foreground">
+              <tr><td class="px-3 py-2 text-muted-foreground">IC 均值</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">0.031</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">IC 标准差</td><td class="px-3 py-2 text-right font-mono">0.059</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">IR</td><td class="px-3 py-2 text-right font-mono">0.52</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">IC > 0 占比</td><td class="px-3 py-2 text-right font-mono">58.3%</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">|t| > 2 占比</td><td class="px-3 py-2 text-right font-mono">24.2%</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">IC 偏度</td><td class="px-3 py-2 text-right font-mono">0.12</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">IC 峰度</td><td class="px-3 py-2 text-right font-mono">3.41</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="bg-card border border-border rounded-lg p-4 lg:col-span-2">
+        <h3 class="text-sm font-medium text-foreground mb-4">IC 序列走势</h3>
+        <div class="chart-container">
+          <canvas id="chart-ic"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="bg-card border border-border rounded-lg p-4">
+      <h3 class="text-sm font-medium text-foreground mb-4">分位组合年化收益</h3>
+      <div class="chart-container">
+        <canvas id="chart-predictive-quantile"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-rebalance" class="tab-panel hidden space-y-4">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="bg-card border border-border rounded-lg p-4">
+        <h3 class="text-sm font-medium text-foreground mb-3">调仓统计</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <tbody class="divide-y divide-border text-foreground">
+              <tr><td class="px-3 py-2 text-muted-foreground">调仓频率</td><td class="px-3 py-2 text-right font-mono">月度</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">调仓日</td><td class="px-3 py-2 text-right font-mono">每月第一个交易日</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">总调仓次数</td><td class="px-3 py-2 text-right font-mono">60</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">平均换手率</td><td class="px-3 py-2 text-right font-mono">42.6%</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">单边交易成本</td><td class="px-3 py-2 text-right font-mono">0.15%</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">滑点</td><td class="px-3 py-2 text-right font-mono">0.05%</td></tr>
+              <tr><td class="px-3 py-2 text-muted-foreground">持仓股票数（每分位）</td><td class="px-3 py-2 text-right font-mono">~970</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="bg-card border border-border rounded-lg p-4 lg:col-span-2">
+        <h3 class="text-sm font-medium text-foreground mb-4">换手率变化</h3>
+        <div class="chart-container">
+          <canvas id="chart-turnover"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="bg-card border border-border rounded-lg p-4">
+      <h3 class="text-sm font-medium text-foreground mb-3">近期调仓日历</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-muted text-xs uppercase text-muted-foreground">
+            <tr>
+              <th class="px-3 py-2 font-medium">调仓日期</th>
+              <th class="px-3 py-2 font-medium">买入</th>
+              <th class="px-3 py-2 font-medium">卖出</th>
+              <th class="px-3 py-2 font-medium text-right">换手率</th>
+              <th class="px-3 py-2 font-medium text-right">Top 分位收益</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border text-foreground">
+            <tr><td class="px-3 py-2 font-mono">2024-12-02</td><td class="px-3 py-2 font-mono text-xs">128 只</td><td class="px-3 py-2 font-mono text-xs">135 只</td><td class="px-3 py-2 text-right font-mono">45.1%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+2.34%</td></tr>
+            <tr><td class="px-3 py-2 font-mono">2024-11-01</td><td class="px-3 py-2 font-mono text-xs">118 只</td><td class="px-3 py-2 font-mono text-xs">122 只</td><td class="px-3 py-2 text-right font-mono">41.3%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+1.87%</td></tr>
+            <tr><td class="px-3 py-2 font-mono">2024-10-08</td><td class="px-3 py-2 font-mono text-xs">142 只</td><td class="px-3 py-2 font-mono text-xs">139 只</td><td class="px-3 py-2 text-right font-mono">47.2%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-down)]">-1.05%</td></tr>
+            <tr><td class="px-3 py-2 font-mono">2024-09-02</td><td class="px-3 py-2 font-mono text-xs">131 只</td><td class="px-3 py-2 font-mono text-xs">128 只</td><td class="px-3 py-2 text-right font-mono">44.0%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+0.92%</td></tr>
+            <tr><td class="px-3 py-2 font-mono">2024-08-01</td><td class="px-3 py-2 font-mono text-xs">125 只</td><td class="px-3 py-2 font-mono text-xs">130 只</td><td class="px-3 py-2 text-right font-mono">42.8%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-down)]">-0.64%</td></tr>
+            <tr><td class="px-3 py-2 font-mono">2024-07-01</td><td class="px-3 py-2 font-mono text-xs">119 只</td><td class="px-3 py-2 font-mono text-xs">124 只</td><td class="px-3 py-2 text-right font-mono">40.5%</td><td class="px-3 py-2 text-right font-mono text-[var(--quant-up)]">+1.56%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="../assets/js/ui.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // Chart.js defaults for dark theme
+  Chart.defaults.color = '#94a3b8';
+  Chart.defaults.borderColor = '#2a3042';
+  Chart.defaults.font.family = '"JetBrains Mono", "Fira Code", Consolas, monospace';
+  Chart.defaults.font.size = 11;
+
+  const months = ['2020-01','2020-04','2020-07','2020-10','2021-01','2021-04','2021-07','2021-10','2022-01','2022-04','2022-07','2022-10','2023-01','2023-04','2023-07','2023-10','2024-01','2024-04','2024-07','2024-10'];
+
+  const cumTop = [1,1.09,1.18,1.29,1.35,1.42,1.51,1.55,1.48,1.45,1.52,1.61,1.58,1.66,1.74,1.82,1.91,2.01,2.12,2.25];
+  const cumBottom = [1,0.98,0.97,1.02,1.05,1.08,1.11,1.09,1.01,0.97,0.99,1.03,1.01,1.04,1.08,1.11,1.15,1.19,1.22,1.28];
+  const cumBench = [1,1.07,1.14,1.25,1.30,1.33,1.38,1.40,1.31,1.28,1.34,1.40,1.38,1.44,1.51,1.55,1.60,1.67,1.74,1.85];
+
+  const drawdownTop = [0,-0.05,-0.04,-0.02,-0.04,-0.06,-0.04,-0.08,-0.12,-0.14,-0.10,-0.07,-0.11,-0.09,-0.06,-0.04,-0.03,-0.05,-0.04,-0.02];
+  const drawdownBottom = [0,-0.08,-0.10,-0.07,-0.09,-0.11,-0.10,-0.13,-0.18,-0.21,-0.19,-0.16,-0.19,-0.17,-0.14,-0.12,-0.10,-0.12,-0.11,-0.08];
+
+  const icValues = [0.02,0.05,-0.01,0.04,0.03,0.06,0.01,-0.02,0.04,0.05,0.02,0.03,0.01,0.04,0.05,0.02,0.03,0.04,0.06,0.05];
+
+  const turnoverValues = [0.38,0.41,0.43,0.40,0.42,0.45,0.44,0.46,0.43,0.41,0.40,0.42,0.44,0.45,0.43,0.42,0.44,0.46,0.45,0.47];
+
+  function createLineChart(canvasId, labels, datasets, yTitle) {
+    const ctx = document.getElementById(canvasId).getContext('2d');
+    return new Chart(ctx, {
+      type: 'line',
+      data: { labels, datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { labels: { usePointStyle: true, boxWidth: 8 } },
+          tooltip: {
+            backgroundColor: 'rgba(17,19,26,0.95)',
+            titleColor: '#f1f5f9',
+            bodyColor: '#f1f5f9',
+            borderColor: '#2a3042',
+            borderWidth: 1
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8 } },
+          y: { title: { display: !!yTitle, text: yTitle, color: '#64748b', font: { size: 11 } }, grid: { color: '#2a3042' } }
+        }
+      }
+    });
+  }
+
+  createLineChart('chart-cumulative', months, [
+    { label: 'Top 分位', data: cumTop, borderColor: '#3b5bdb', backgroundColor: 'rgba(59,91,219,0.1)', fill: true, tension: 0.3, pointRadius: 0 },
+    { label: 'Bottom 分位', data: cumBottom, borderColor: '#ef4444', backgroundColor: 'rgba(239,68,68,0.05)', fill: true, tension: 0.3, pointRadius: 0 },
+    { label: '沪深 300', data: cumBench, borderColor: '#94a3b8', borderDash: [4,4], tension: 0.3, pointRadius: 0 }
+  ], '净值');
+
+  createLineChart('chart-drawdown', months, [
+    { label: 'Top 分位', data: drawdownTop, borderColor: '#3b5bdb', backgroundColor: 'rgba(59,91,219,0.15)', fill: true, tension: 0.3, pointRadius: 0 },
+    { label: 'Bottom 分位', data: drawdownBottom, borderColor: '#ef4444', backgroundColor: 'rgba(239,68,68,0.15)', fill: true, tension: 0.3, pointRadius: 0 }
+  ], '回撤');
+
+  // IC sequence
+  new Chart(document.getElementById('chart-ic'), {
+    type: 'bar',
+    data: {
+      labels: months,
+      datasets: [{
+        label: '月度 IC',
+        data: icValues,
+        backgroundColor: icValues.map(v => v >= 0 ? 'rgba(59,91,219,0.75)' : 'rgba(239,68,68,0.75)'),
+        borderColor: icValues.map(v => v >= 0 ? '#3b5bdb' : '#ef4444'),
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: { color: '#2a3042' }, title: { display: true, text: 'IC', color: '#64748b', font: { size: 11 } } }
+      }
+    }
+  });
+
+  // Turnover
+  new Chart(document.getElementById('chart-turnover'), {
+    type: 'line',
+    data: {
+      labels: months,
+      datasets: [{
+        label: '月度换手率',
+        data: turnoverValues,
+        borderColor: '#22c55e',
+        backgroundColor: 'rgba(34,197,94,0.1)',
+        fill: true,
+        tension: 0.3,
+        pointRadius: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: { color: '#2a3042' }, min: 0, max: 0.6, ticks: { callback: v => (v * 100).toFixed(0) + '%' } }
+      }
+    }
+  });
+
+  // Distribution histogram
+  new Chart(document.getElementById('chart-distribution'), {
+    type: 'bar',
+    data: {
+      labels: ['<-10','-10~-5','-5~0','0~5','5~10','10~15','15~20','20~30','30~50','>50'],
+      datasets: [{
+        label: '股票数量',
+        data: [86,142,318,512,678,854,620,410,156,74],
+        backgroundColor: 'rgba(59,91,219,0.75)',
+        borderColor: '#3b5bdb',
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { title: { display: true, text: 'ROE_TTM (%)', color: '#64748b', font: { size: 11 } }, grid: { display: false } },
+        y: { grid: { color: '#2a3042' } }
+      }
+    }
+  });
+
+  // Quartile bar
+  new Chart(document.getElementById('chart-quartile'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Top', 'Q2', 'Q3', 'Q4', 'Bottom'],
+      datasets: [{
+        data: [970, 970, 970, 970, 970],
+        backgroundColor: ['#3b5bdb','#5b7ef0','#94a3b8','#c27a7a','#ef4444'],
+        borderColor: '#11131a',
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'right', labels: { boxWidth: 12 } }
+      }
+    }
+  });
+
+  // Quantile returns
+  const quantileReturnData = {
+    labels: ['Top', 'Q2', 'Q3', 'Q4', 'Bottom'],
+    datasets: [{
+      label: '年化收益',
+      data: [9.73, 6.12, 3.85, 1.24, -3.11],
+      backgroundColor: ['#3b5bdb','#5b7ef0','#94a3b8','#c27a7a','#ef4444'],
+      borderColor: ['#3b5bdb','#5b7ef0','#94a3b8','#c27a7a','#ef4444'],
+      borderWidth: 1
+    }]
+  };
+
+  new Chart(document.getElementById('chart-quantile-returns'), {
+    type: 'bar',
+    data: quantileReturnData,
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: { color: '#2a3042' }, ticks: { callback: v => v + '%' } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('chart-predictive-quantile'), {
+    type: 'bar',
+    data: quantileReturnData,
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: { color: '#2a3042' }, ticks: { callback: v => v + '%' } }
+      }
+    }
+  });
+
+  // Tab switching
+  const tabButtons = document.querySelectorAll('#report-tabs [data-tab-target]');
+  const panels = document.querySelectorAll('.tab-panel');
+
+  function switchTab(targetId) {
+    tabButtons.forEach(btn => {
+      const isActive = btn.getAttribute('data-tab-target') === targetId;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', String(isActive));
+    });
+    panels.forEach(panel => {
+      panel.classList.toggle('hidden', panel.id !== targetId);
+    });
+  }
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab-target')));
+  });
+
+  // Export report toast
+  document.getElementById('btn-export-report').addEventListener('click', () => {
+    if (window.QuantUI && window.QuantUI.toast) {
+      window.QuantUI.toast('报告导出任务已创建，请留意下载列表', 'info');
+    }
+  });
+
+  if (window.lucide) lucide.createIcons();
+})();
+</script>
+<style>
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  [data-icon] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    background-color: currentColor;
+  }
+  .factor-report-tab.active {
+    background-color: var(--quant-primary);
+    color: var(--quant-primary-foreground);
+    border-color: var(--quant-primary);
+  }
+  .factor-report-tab:not(.active) {
+    background-color: var(--quant-card);
+    color: var(--quant-ink-2);
+    border-color: var(--quant-border);
+  }
+  .factor-report-tab:not(.active):hover {
+    background-color: var(--quant-muted);
+    color: var(--quant-foreground);
+  }
+  .chart-container { position: relative; height: 320px; }
+  .heatmap-cell { min-width: 64px; }
+</style>
+</body>
+</html>

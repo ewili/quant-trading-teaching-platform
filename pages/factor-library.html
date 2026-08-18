@@ -1,0 +1,1423 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>因子库</title>
+    <style id="theme-vars">
+/* Quant Trading Teaching Platform — Brand Tokens */
+/* Professional finance terminal aesthetic: cool neutral + deep indigo brand */
+
+:root {
+  /* Base surfaces */
+  --quant-background: #0b0c10;
+  --quant-foreground: #f1f5f9;
+  --quant-card: #11131a;
+  --quant-card-foreground: #f1f5f9;
+  --quant-popover: #151922;
+  --quant-popover-foreground: #f1f5f9;
+
+  /* Brand */
+  --quant-primary: #3b5bdb;
+  --quant-primary-foreground: #ffffff;
+
+  /* Muted */
+  --quant-muted: #1a1d28;
+  --quant-muted-foreground: #94a3b8;
+
+  /* Borders / inputs */
+  --quant-border: #2a3042;
+  --quant-input: #1a1d28;
+  --quant-ring: #3b5bdb;
+
+  /* Radius */
+  --quant-radius-small: 4px;
+  --quant-radius-medium: 8px;
+  --quant-radius-large: 12px;
+
+  /* Extended semantic surface */
+  --quant-surface: #151922;
+  --quant-surface-2: #1e2230;
+  --quant-ink: #f1f5f9;
+  --quant-ink-2: #94a3b8;
+  --quant-ink-3: #64748b;
+  --quant-line: #2a3042;
+
+  /* Data / status hues */
+  --state-success: #22c55e;
+  --state-warning: #f59e0b;
+  --state-error: #ef4444;
+  --state-info: #3b82f6;
+
+  /* Finance-specific accent tints */
+  --quant-up: #22c55e;
+  --quant-down: #ef4444;
+
+  /* Typography */
+  --font-sans: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, monospace;
+
+  /* Spacing */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 80px;
+
+  /* Shadows */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 1px rgba(0, 0, 0, 0.03);
+  --shadow-2: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 24px 60px -20px rgba(0, 0, 0, 0.60);
+}
+
+/* Light mode override (kept for completeness; project defaults to dark) */
+:root[data-theme="light"] {
+  --quant-background: #f8fafc;
+  --quant-foreground: #0f172a;
+  --quant-card: #ffffff;
+  --quant-card-foreground: #0f172a;
+  --quant-popover: #ffffff;
+  --quant-popover-foreground: #0f172a;
+  --quant-muted: #f1f5f9;
+  --quant-muted-foreground: #64748b;
+  --quant-border: #e2e8f0;
+  --quant-input: #ffffff;
+  --quant-surface: #ffffff;
+  --quant-surface-2: #f1f5f9;
+  --quant-ink: #0f172a;
+  --quant-ink-2: #475569;
+  --quant-ink-3: #94a3b8;
+  --quant-line: #e2e8f0;
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
+  --shadow-2: 0 8px 24px -8px rgba(15, 23, 42, 0.18);
+  --shadow-3: 0 24px 60px -20px rgba(15, 23, 42, 0.30);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--quant-background);
+    color: var(--quant-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--quant-background);
+    color: var(--quant-foreground);
+    line-height: 1.6;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+    </style>
+    
+  <script>
+    window.addEventListener('error', function (e) {
+      if (e && e.message && e.message.includes && e.message.includes('cross-origin frame')) {
+        e.preventDefault();
+        return false;
+      }
+    });
+  </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--quant-background);
+    --color-foreground: var(--quant-foreground);
+    --color-card: var(--quant-card);
+    --color-card-foreground: var(--quant-card-foreground);
+    --color-popover: var(--quant-popover);
+    --color-popover-foreground: var(--quant-popover-foreground);
+    --color-primary: var(--quant-primary);
+    --color-primary-foreground: var(--quant-primary-foreground);
+    --color-muted: var(--quant-muted);
+    --color-muted-foreground: var(--quant-muted-foreground);
+    --color-border: var(--quant-border);
+    --color-input: var(--quant-input);
+    --color-ring: var(--quant-ring);
+    --radius-sm: var(--quant-radius-small);
+    --radius-md: var(--quant-radius-medium);
+    --radius-lg: var(--quant-radius-large);
+  }
+  @layer base {
+    body { background: var(--quant-background); color: var(--quant-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--quant-background); }
+      .text-background { color: var(--quant-background); }
+      .border-background { border-color: var(--quant-background); }
+      .ring-background { --tw-ring-color: var(--quant-background); }
+      .bg-foreground { background-color: var(--quant-foreground); }
+      .text-foreground { color: var(--quant-foreground); }
+      .border-foreground { border-color: var(--quant-foreground); }
+      .ring-foreground { --tw-ring-color: var(--quant-foreground); }
+      .bg-card { background-color: var(--quant-card); }
+      .text-card { color: var(--quant-card); }
+      .border-card { border-color: var(--quant-card); }
+      .ring-card { --tw-ring-color: var(--quant-card); }
+      .bg-card-foreground { background-color: var(--quant-card-foreground); }
+      .text-card-foreground { color: var(--quant-card-foreground); }
+      .border-card-foreground { border-color: var(--quant-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--quant-card-foreground); }
+      .bg-popover { background-color: var(--quant-popover); }
+      .text-popover { color: var(--quant-popover); }
+      .border-popover { border-color: var(--quant-popover); }
+      .ring-popover { --tw-ring-color: var(--quant-popover); }
+      .bg-popover-foreground { background-color: var(--quant-popover-foreground); }
+      .text-popover-foreground { color: var(--quant-popover-foreground); }
+      .border-popover-foreground { border-color: var(--quant-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--quant-popover-foreground); }
+      .bg-primary { background-color: var(--quant-primary); }
+      .text-primary { color: var(--quant-primary); }
+      .border-primary { border-color: var(--quant-primary); }
+      .ring-primary { --tw-ring-color: var(--quant-primary); }
+      .bg-primary-foreground { background-color: var(--quant-primary-foreground); }
+      .text-primary-foreground { color: var(--quant-primary-foreground); }
+      .border-primary-foreground { border-color: var(--quant-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--quant-primary-foreground); }
+      .bg-muted { background-color: var(--quant-muted); }
+      .text-muted { color: var(--quant-muted); }
+      .border-muted { border-color: var(--quant-muted); }
+      .ring-muted { --tw-ring-color: var(--quant-muted); }
+      .bg-muted-foreground { background-color: var(--quant-muted-foreground); }
+      .text-muted-foreground { color: var(--quant-muted-foreground); }
+      .border-muted-foreground { border-color: var(--quant-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--quant-muted-foreground); }
+      .bg-border { background-color: var(--quant-border); }
+      .text-border { color: var(--quant-border); }
+      .border-border { border-color: var(--quant-border); }
+      .ring-border { --tw-ring-color: var(--quant-border); }
+      .bg-input { background-color: var(--quant-input); }
+      .text-input { color: var(--quant-input); }
+      .border-input { border-color: var(--quant-input); }
+      .ring-input { --tw-ring-color: var(--quant-input); }
+      .bg-ring { background-color: var(--quant-ring); }
+      .text-ring { color: var(--quant-ring); }
+      .border-ring { border-color: var(--quant-ring); }
+      .ring-ring { --tw-ring-color: var(--quant-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+<style id="critical-layout">
+  .quant-shell { display: flex; min-height: 100vh; flex-direction: column; }
+  .quant-top-header { position: fixed; inset: 0 0 auto 0; height: 64px; z-index: 50; }
+  .quant-sidebar { position: fixed; top: 64px; left: 0; bottom: 0; width: 240px; overflow-y: auto; z-index: 40; }
+  .quant-main { margin-left: 240px; margin-top: 64px; min-height: calc(100vh - 64px); }
+  @media (max-width: 1024px) {
+    .quant-sidebar { display: none; }
+    .quant-main { margin-left: 0; }
+  }
+</style>
+<header class="quant-top-header bg-card/95 border-b border-border flex items-center px-4 backdrop-blur-sm">
+  <a href="./index.html" class="w-60 flex items-center gap-2 shrink-0">
+    <i data-lucide="bar-chart-2" class="w-6 h-6 text-primary"></i>
+    <span class="font-semibold text-lg tracking-tight">量化教学平台</span>
+  </a>
+  <div class="flex-1 px-4">
+    <div class="relative max-w-xl">
+      <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground"></i>
+      <input type="text" placeholder="搜索标的、因子、策略..." class="w-full bg-input border border-border rounded-md pl-9 pr-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
+    </div>
+  </div>
+  <div class="flex items-center gap-3">
+    <button class="relative p-2 rounded-md hover:bg-muted transition-colors" aria-label="通知">
+      <i data-lucide="bell" class="w-5 h-5"></i>
+      <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[var(--quant-down)]"></span>
+    </button>
+    <div class="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">U</div>
+  </div>
+</header>
+<aside class="quant-sidebar bg-card border-r border-border p-3">
+  <nav class="space-y-1" aria-label="主导航">
+    <a href="./index.html" id="nav-index" data-dom-id="nav-index" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="layout-dashboard" class="w-4 h-4"></i> 工作台
+    </a>
+    <a href="./factor-library.html" id="nav-factor-library" data-dom-id="nav-factor-library" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium bg-primary/10 text-primary hover:bg-primary/15 transition-colors">
+      <i data-lucide="database" class="w-4 h-4"></i> 因子库
+    </a>
+    <a href="./strategy-editor.html" id="nav-strategy-editor" data-dom-id="nav-strategy-editor" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="code-2" class="w-4 h-4"></i> 策略编辑器
+    </a>
+    <a href="./strategy-generator.html" id="nav-strategy-generator" data-dom-id="nav-strategy-generator" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="wand-2" class="w-4 h-4"></i> 策略生成器
+    </a>
+    <a href="./market-quotes.html" id="nav-market-quotes" data-dom-id="nav-market-quotes" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="line-chart" class="w-4 h-4"></i> 实时行情
+    </a>
+    <a href="./backtest-report.html" id="nav-backtest-report" data-dom-id="nav-backtest-report" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="bar-chart-3" class="w-4 h-4"></i> 回测报告
+    </a>
+    <a href="./simulated-trading.html" id="nav-simulated-trading" data-dom-id="nav-simulated-trading" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="play-circle" class="w-4 h-4"></i> 模拟交易
+    </a>
+    <a href="./strategy-ranking.html" id="nav-strategy-ranking" data-dom-id="nav-strategy-ranking" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="trophy" class="w-4 h-4"></i> 策略排行
+    </a>
+    <a href="./performance-portfolio.html" id="nav-performance-portfolio" data-dom-id="nav-performance-portfolio" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="pie-chart" class="w-4 h-4"></i> 绩效/持仓
+    </a>
+    <a href="./teacher-grading.html" id="nav-teacher-grading" data-dom-id="nav-teacher-grading" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="clipboard-check" class="w-4 h-4"></i> 教师考核评分
+    </a>
+    <a href="./function-toolbox.html" id="nav-function-toolbox" data-dom-id="nav-function-toolbox" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="toolbox" class="w-4 h-4"></i> API 函数工具箱
+    </a>
+    <a href="./factor-analysis-report.html" id="nav-factor-analysis-report" data-dom-id="nav-factor-analysis-report" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="file-bar-chart" class="w-4 h-4"></i> 单因子分析报告
+    </a></nav>
+</aside>
+<main class="quant-main p-6">
+  <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between mb-5">
+    <div>
+      <div class="flex items-center gap-3">
+        <h1 class="text-xl font-semibold text-foreground">因子库</h1>
+        <span class="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary">共 550+ 因子</span>
+      </div>
+      <p class="text-sm text-muted-foreground mt-0.5">已收录 587 量化因子，支持多维筛选、自定义因子、多因子对比与单因子回测</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="btn-create-factor" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium bg-[var(--quant-up)] text-primary-foreground hover:bg-[var(--quant-up)]/90 transition-colors" data-ui-modal-target="create-factor-modal">
+        <i data-lucide="plus" class="w-4 h-4"></i> 新建因子
+      </button>
+      <button id="btn-factor-backtest" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors">
+        <i data-lucide="play" class="w-4 h-4"></i> 单因子回测
+      </button>
+      <button class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium bg-muted text-foreground hover:bg-muted/80 transition-colors">
+        <i data-lucide="download" class="w-4 h-4"></i> 导出
+      </button>
+    </div>
+  </div>
+
+  <div class="factor-grid">
+    <!-- Left panel -->
+    <aside class="bg-card border border-border rounded-lg p-4 h-fit">
+      <div class="mb-4">
+        <label class="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1.5 block">因子搜索</label>
+        <div class="relative">
+          <i data-lucide="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground"></i>
+          <input id="factor-search" type="text" placeholder="输入因子名称 / 说明..." class="w-full bg-input border border-border rounded-md pl-8 pr-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <div class="flex items-center justify-between mb-2">
+          <label class="text-xs font-medium text-muted-foreground uppercase tracking-wider">类别筛选</label>
+          <span class="text-xs text-muted-foreground">16 大类</span>
+        </div>
+        <ul class="space-y-0.5 text-sm" data-ui-tabs>
+          <li><button data-tab-target="all" class="category-tab w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-foreground bg-muted border border-transparent"><i data-lucide="layers" class="w-4 h-4 text-primary"></i> 全部因子 <span class="ml-auto text-xs text-muted-foreground">587</span></button></li>
+          <li><button data-tab-target="valuation" class="category-tab w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border border-transparent"><i data-lucide="tag" class="w-4 h-4"></i> 估值因子 <span class="ml-auto text-xs text-muted-foreground">86</span></button></li>
+          <li><button data-tab-target="growth" class="category-tab w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border border-transparent"><i data-lucide="tag" class="w-4 h-4"></i> 成长因子 <span class="ml-auto text-xs text-muted-foreground">64</span></button></li>
+          <li><button data-tab-target="quality" class="category-tab w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border border-transparent"><i data-lucide="tag" class="w-4 h-4"></i> 质量因子 <span class="ml-auto text-xs text-muted-foreground">52</span></button></li>
+          <li><button data-tab-target="momentum" class="category-tab w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border border-transparent"><i data-lucide="tag" class="w-4 h-4"></i> 动量因子 <span class="ml-auto text-xs text-muted-foreground">71</span></button></li>
+          <li><button data-tab-target="volatility" class="category-tab w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border border-transparent"><i data-lucide="tag" class="w-4 h-4"></i> 波动率因子 <span class="ml-auto text-xs text-muted-foreground">48</span></button></li>
+          <li><button data-tab-target="liquidity" class="category-tab w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border border-transparent"><i data-lucide="tag" class="w-4 h-4"></i> 流动性因子 <span class="ml-auto text-xs text-muted-foreground">55</span></button></li>
+          <li><button data-tab-target="sentiment" class="category-tab w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border border-transparent"><i data-lucide="tag" class="w-4 h-4"></i> 情绪因子 <span class="ml-auto text-xs text-muted-foreground">39</span></button></li>
+          <li><button data-tab-target="technical" class="category-tab w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border border-transparent"><i data-lucide="tag" class="w-4 h-4"></i> 技术因子 <span class="ml-auto text-xs text-muted-foreground">78</span></button></li>
+          <li><button data-tab-target="macro" class="category-tab w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border border-transparent"><i data-lucide="tag" class="w-4 h-4"></i> 宏观因子 <span class="ml-auto text-xs text-muted-foreground">24</span></button></li>
+          <li><button data-tab-target="alternative" class="category-tab w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border border-transparent"><i data-lucide="tag" class="w-4 h-4"></i> 另类数据 <span class="ml-auto text-xs text-muted-foreground">35</span></button></li>
+          <li><button data-tab-target="reversal" class="category-tab w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border border-transparent"><i data-lucide="tag" class="w-4 h-4"></i> 反转类 <span class="ml-auto text-xs text-muted-foreground">8</span></button></li>
+          <li><button data-tab-target="energy" class="category-tab w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border border-transparent"><i data-lucide="tag" class="w-4 h-4"></i> 能量类 <span class="ml-auto text-xs text-muted-foreground">6</span></button></li>
+          <li><button data-tab-target="operation" class="category-tab w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border border-transparent"><i data-lucide="tag" class="w-4 h-4"></i> 营运能力类 <span class="ml-auto text-xs text-muted-foreground">7</span></button></li>
+          <li><button data-tab-target="cashflow" class="category-tab w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border border-transparent"><i data-lucide="tag" class="w-4 h-4"></i> 现金流衍生类 <span class="ml-auto text-xs text-muted-foreground">9</span></button></li>
+          <li><button data-tab-target="triple_growth" class="category-tab w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border border-transparent"><i data-lucide="tag" class="w-4 h-4"></i> 三大增长类 <span class="ml-auto text-xs text-muted-foreground">5</span></button></li>
+          <li><button data-tab-target="quant" class="category-tab w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border border-transparent"><i data-lucide="tag" class="w-4 h-4"></i> 量化类 <span class="ml-auto text-xs text-muted-foreground">12</span></button></li>
+          <li><button data-tab-target="asset_quality" class="category-tab w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border border-transparent"><i data-lucide="tag" class="w-4 h-4"></i> 资产质量类 <span class="ml-auto text-xs text-muted-foreground">5</span></button></li>
+        </ul>
+      </div>
+
+      <div class="mt-4 pt-4 border-t border-border">
+        <label class="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2 block">快速指标过滤</label>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-muted-foreground">IC &gt; 0.03</span>
+            <input type="checkbox" class="accent-primary w-4 h-4" checked>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-muted-foreground">IR &gt; 0.5</span>
+            <input type="checkbox" class="accent-primary w-4 h-4">
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-muted-foreground">多头年化 &gt; 5%</span>
+            <input type="checkbox" class="accent-primary w-4 h-4">
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right main area -->
+    <section class="flex flex-col gap-4 min-w-0">
+      <!-- Factor table -->
+      <div class="bg-card border border-border rounded-lg overflow-hidden">
+        <div class="flex items-center justify-between px-4 py-3 border-b border-border">
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-medium text-foreground">因子列表</span>
+            <span id="factor-count-badge" class="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary">15</span>
+          </div>
+          <div class="flex items-center gap-2" id="compare-actions">
+            <span id="compare-count" class="text-xs text-muted-foreground hidden">已选 <strong class="text-foreground">0</strong> 个因子</span>
+            <button id="btn-compare" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-muted text-foreground hover:bg-muted/80 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+              <i data-lucide="git-compare" class="w-3.5 h-3.5"></i> 对比分析
+            </button>
+            <button id="btn-clear-compare" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--quant-down)]/10 text-[var(--quant-down)] hover:bg-[var(--quant-down)]/20 transition-colors">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i> 清空
+            </button>
+          </div>
+          <div class="flex items-center gap-2 text-sm">
+            <span class="text-muted-foreground">排序:</span>
+            <select class="bg-input border border-border rounded-md px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-ring">
+              <option>IC 降序</option>
+              <option>IR 降序</option>
+              <option>更新日期</option>
+              <option>名称</option>
+            </select>
+          </div>
+        </div>
+        <div class="factor-table-wrap">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-muted text-xs uppercase text-muted-foreground sticky top-0 z-10">
+              <tr>
+                <th class="px-3 py-2 font-medium text-center w-10"><input type="checkbox" id="select-all-factors" class="accent-primary w-4 h-4" title="全选当前页"></th>
+                <th class="px-3 py-2 font-medium">因子名称</th>
+                <th class="px-3 py-2 font-medium">类别</th>
+                <th class="px-3 py-2 font-medium">说明</th>
+                <th class="px-3 py-2 font-medium">参数</th>
+                <th class="px-3 py-2 font-medium text-right">IC</th>
+                <th class="px-3 py-2 font-medium text-right">IR</th>
+                <th class="px-3 py-2 font-medium text-center">操作</th>
+              </tr>
+            </thead>
+            <tbody id="factor-table-body" class="divide-y divide-border text-foreground">
+              <tr class="factor-row active cursor-pointer transition-colors" data-category="valuation" data-name="PE_TTM" data-desc="滚动市盈率倒数，衡量股价相对盈利水平" data-ic="0.042" data-ir="0.68" data-params="window=20" data-formula="PE_TTM = price / eps_ttm" data-persistence="IC 在近 12 个月中 9 个月为正，月度胜率 75%，收益延续性良好">
+                <td class="px-3 py-2 text-center"><input type="checkbox" class="factor-compare-checkbox accent-primary w-4 h-4" data-name="PE_TTM"></td>
+                <td class="px-3 py-2 font-medium font-mono">PE_TTM</td>
+                <td class="px-3 py-2"><span class="category-badge text-xs px-1.5 py-0.5 rounded bg-[var(--quant-primary)]/10 text-[var(--quant-primary)]">估值</span></td>
+                <td class="px-3 py-2 text-muted-foreground truncate max-w-[200px]">滚动市盈率倒数，衡量股价相对盈利水平</td>
+                <td class="px-3 py-2 font-mono text-xs text-muted-foreground">window=20</td>
+                <td class="px-3 py-2 text-right font-mono">0.042</td>
+                <td class="px-3 py-2 text-right font-mono">0.68</td>
+                <td class="px-3 py-2 text-center">
+                  <div class="inline-flex items-center gap-1">
+                    <button class="btn-factor-detail p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" data-ui-modal-target="factor-detail-modal" aria-label="查看详情"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                    <button class="btn-favorite p-1 rounded hover:bg-muted text-muted-foreground hover:text-[var(--quant-down)] transition-colors" aria-label="加入收藏"><i data-lucide="heart" class="w-4 h-4"></i></button>
+                    <button class="btn-row-backtest p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="单因子回测"><i data-lucide="play" class="w-4 h-4"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="factor-row cursor-pointer transition-colors" data-category="quality" data-name="ROE_TTM" data-desc="净资产收益率 TTM，反映股东回报能力" data-ic="0.031" data-ir="0.52" data-params="—" data-formula="ROE_TTM = net_profit_ttm / equity" data-persistence="高 ROE 组合收益在财报季后 1-3 个月延续性较强">
+                <td class="px-3 py-2 text-center"><input type="checkbox" class="factor-compare-checkbox accent-primary w-4 h-4" data-name="ROE_TTM"></td>
+                <td class="px-3 py-2 font-medium font-mono">ROE_TTM</td>
+                <td class="px-3 py-2"><span class="category-badge text-xs px-1.5 py-0.5 rounded bg-[var(--quant-up)]/10 text-[var(--quant-up)]">质量</span></td>
+                <td class="px-3 py-2 text-muted-foreground truncate max-w-[200px]">净资产收益率 TTM，反映股东回报能力</td>
+                <td class="px-3 py-2 font-mono text-xs text-muted-foreground">—</td>
+                <td class="px-3 py-2 text-right font-mono">0.031</td>
+                <td class="px-3 py-2 text-right font-mono">0.52</td>
+                <td class="px-3 py-2 text-center">
+                  <div class="inline-flex items-center gap-1">
+                    <button class="btn-factor-detail p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" data-ui-modal-target="factor-detail-modal" aria-label="查看详情"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                    <button class="btn-favorite p-1 rounded hover:bg-muted text-muted-foreground hover:text-[var(--quant-down)] transition-colors" aria-label="加入收藏"><i data-lucide="heart" class="w-4 h-4"></i></button>
+                    <button class="btn-row-backtest p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="单因子回测"><i data-lucide="play" class="w-4 h-4"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="factor-row cursor-pointer transition-colors" data-category="momentum" data-name="MOM_20D" data-desc="20 日收益动量，趋势延续性代理变量" data-ic="0.055" data-ir="0.81" data-params="lookback=20" data-formula="MOM_20D = close(t) / close(t-20) - 1" data-persistence="短期动量在 1-4 周窗口内存在显著延续，反转风险在第 5 周后上升">
+                <td class="px-3 py-2 text-center"><input type="checkbox" class="factor-compare-checkbox accent-primary w-4 h-4" data-name="MOM_20D"></td>
+                <td class="px-3 py-2 font-medium font-mono">MOM_20D</td>
+                <td class="px-3 py-2"><span class="category-badge text-xs px-1.5 py-0.5 rounded bg-[var(--state-warning)]/10 text-[var(--state-warning)]">动量</span></td>
+                <td class="px-3 py-2 text-muted-foreground truncate max-w-[200px]">20 日收益动量，趋势延续性代理变量</td>
+                <td class="px-3 py-2 font-mono text-xs text-muted-foreground">lookback=20</td>
+                <td class="px-3 py-2 text-right font-mono">0.055</td>
+                <td class="px-3 py-2 text-right font-mono">0.81</td>
+                <td class="px-3 py-2 text-center">
+                  <div class="inline-flex items-center gap-1">
+                    <button class="btn-factor-detail p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" data-ui-modal-target="factor-detail-modal" aria-label="查看详情"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                    <button class="btn-favorite p-1 rounded hover:bg-muted text-muted-foreground hover:text-[var(--quant-down)] transition-colors" aria-label="加入收藏"><i data-lucide="heart" class="w-4 h-4"></i></button>
+                    <button class="btn-row-backtest p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="单因子回测"><i data-lucide="play" class="w-4 h-4"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="factor-row cursor-pointer transition-colors" data-category="liquidity" data-name="TURNOVER_20D" data-desc="20 日平均换手率，衡量交投活跃度" data-ic="-0.038" data-ir="0.47" data-params="window=20" data-formula="TURNOVER_20D = mean(volume / float_shares, 20)" data-persistence="高换手因子 IC 为负，收益持续性较弱，适合作为反向剔除条件">
+                <td class="px-3 py-2 text-center"><input type="checkbox" class="factor-compare-checkbox accent-primary w-4 h-4" data-name="TURNOVER_20D"></td>
+                <td class="px-3 py-2 font-medium font-mono">TURNOVER_20D</td>
+                <td class="px-3 py-2"><span class="category-badge text-xs px-1.5 py-0.5 rounded bg-[var(--state-info)]/10 text-[var(--state-info)]">流动性</span></td>
+                <td class="px-3 py-2 text-muted-foreground truncate max-w-[200px]">20 日平均换手率，衡量交投活跃度</td>
+                <td class="px-3 py-2 font-mono text-xs text-muted-foreground">window=20</td>
+                <td class="px-3 py-2 text-right font-mono">-0.038</td>
+                <td class="px-3 py-2 text-right font-mono">0.47</td>
+                <td class="px-3 py-2 text-center">
+                  <div class="inline-flex items-center gap-1">
+                    <button class="btn-factor-detail p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" data-ui-modal-target="factor-detail-modal" aria-label="查看详情"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                    <button class="btn-favorite p-1 rounded hover:bg-muted text-muted-foreground hover:text-[var(--quant-down)] transition-colors" aria-label="加入收藏"><i data-lucide="heart" class="w-4 h-4"></i></button>
+                    <button class="btn-row-backtest p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="单因子回测"><i data-lucide="play" class="w-4 h-4"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="factor-row cursor-pointer transition-colors" data-category="volatility" data-name="VOLATILITY_60D" data-desc="60 日收益率标准差，低波动异象因子" data-ic="-0.045" data-ir="0.63" data-params="window=60" data-formula="VOL_60D = std(returns, 60)" data-persistence="低波动组合在长周期（6-12 月）内收益延续性显著">
+                <td class="px-3 py-2 text-center"><input type="checkbox" class="factor-compare-checkbox accent-primary w-4 h-4" data-name="VOLATILITY_60D"></td>
+                <td class="px-3 py-2 font-medium font-mono">VOLATILITY_60D</td>
+                <td class="px-3 py-2"><span class="category-badge text-xs px-1.5 py-0.5 rounded bg-[var(--quant-down)]/10 text-[var(--quant-down)]">波动率</span></td>
+                <td class="px-3 py-2 text-muted-foreground truncate max-w-[200px]">60 日收益率标准差，低波动异象因子</td>
+                <td class="px-3 py-2 font-mono text-xs text-muted-foreground">window=60</td>
+                <td class="px-3 py-2 text-right font-mono">-0.045</td>
+                <td class="px-3 py-2 text-right font-mono">0.63</td>
+                <td class="px-3 py-2 text-center">
+                  <div class="inline-flex items-center gap-1">
+                    <button class="btn-factor-detail p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" data-ui-modal-target="factor-detail-modal" aria-label="查看详情"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                    <button class="btn-favorite p-1 rounded hover:bg-muted text-muted-foreground hover:text-[var(--quant-down)] transition-colors" aria-label="加入收藏"><i data-lucide="heart" class="w-4 h-4"></i></button>
+                    <button class="btn-row-backtest p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="单因子回测"><i data-lucide="play" class="w-4 h-4"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="factor-row cursor-pointer transition-colors" data-category="growth" data-name="EPS_GROWTH_Q" data-desc="单季度 EPS 同比增长率" data-ic="0.028" data-ir="0.41" data-params="—" data-formula="EPS_GROWTH_Q = (eps_q - eps_q-4) / abs(eps_q-4)" data-persistence="业绩超预期在财报披露后 1 个月内延续，随后衰减">
+                <td class="px-3 py-2 text-center"><input type="checkbox" class="factor-compare-checkbox accent-primary w-4 h-4" data-name="EPS_GROWTH_Q"></td>
+                <td class="px-3 py-2 font-medium font-mono">EPS_GROWTH_Q</td>
+                <td class="px-3 py-2"><span class="category-badge text-xs px-1.5 py-0.5 rounded bg-[var(--state-warning)]/10 text-[var(--state-warning)]">成长</span></td>
+                <td class="px-3 py-2 text-muted-foreground truncate max-w-[200px]">单季度 EPS 同比增长率</td>
+                <td class="px-3 py-2 font-mono text-xs text-muted-foreground">—</td>
+                <td class="px-3 py-2 text-right font-mono">0.028</td>
+                <td class="px-3 py-2 text-right font-mono">0.41</td>
+                <td class="px-3 py-2 text-center">
+                  <div class="inline-flex items-center gap-1">
+                    <button class="btn-factor-detail p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" data-ui-modal-target="factor-detail-modal" aria-label="查看详情"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                    <button class="btn-favorite p-1 rounded hover:bg-muted text-muted-foreground hover:text-[var(--quant-down)] transition-colors" aria-label="加入收藏"><i data-lucide="heart" class="w-4 h-4"></i></button>
+                    <button class="btn-row-backtest p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="单因子回测"><i data-lucide="play" class="w-4 h-4"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="factor-row cursor-pointer transition-colors" data-category="sentiment" data-name="SENTI_NLP_NEWS" data-desc="财经新闻 NLP 情感得分，另类情绪因子" data-ic="0.019" data-ir="0.33" data-params="window=5" data-formula="SENTI = mean(nlp_score(news), 5)" data-persistence="情绪因子衰减较快，建议与基本面因子叠加使用">
+                <td class="px-3 py-2 text-center"><input type="checkbox" class="factor-compare-checkbox accent-primary w-4 h-4" data-name="SENTI_NLP_NEWS"></td>
+                <td class="px-3 py-2 font-medium font-mono">SENTI_NLP_NEWS</td>
+                <td class="px-3 py-2"><span class="category-badge text-xs px-1.5 py-0.5 rounded bg-[var(--quant-primary)]/10 text-[var(--quant-primary)]">情绪</span></td>
+                <td class="px-3 py-2 text-muted-foreground truncate max-w-[200px]">财经新闻 NLP 情感得分，另类情绪因子</td>
+                <td class="px-3 py-2 font-mono text-xs text-muted-foreground">window=5</td>
+                <td class="px-3 py-2 text-right font-mono">0.019</td>
+                <td class="px-3 py-2 text-right font-mono">0.33</td>
+                <td class="px-3 py-2 text-center">
+                  <div class="inline-flex items-center gap-1">
+                    <button class="btn-factor-detail p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" data-ui-modal-target="factor-detail-modal" aria-label="查看详情"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                    <button class="btn-favorite p-1 rounded hover:bg-muted text-muted-foreground hover:text-[var(--quant-down)] transition-colors" aria-label="加入收藏"><i data-lucide="heart" class="w-4 h-4"></i></button>
+                    <button class="btn-row-backtest p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="单因子回测"><i data-lucide="play" class="w-4 h-4"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="factor-row cursor-pointer transition-colors" data-category="technical" data-name="MACD_HIST" data-desc="MACD 柱状线，技术分析动量信号" data-ic="0.022" data-ir="0.39" data-params="fast=12,slow=26" data-formula="MACD_HIST = EMA(close,12) - EMA(close,26) - signal" data-persistence="技术面动量信号在震荡市中延续性弱，趋势市较强">
+                <td class="px-3 py-2 text-center"><input type="checkbox" class="factor-compare-checkbox accent-primary w-4 h-4" data-name="MACD_HIST"></td>
+                <td class="px-3 py-2 font-medium font-mono">MACD_HIST</td>
+                <td class="px-3 py-2"><span class="category-badge text-xs px-1.5 py-0.5 rounded bg-[var(--quant-muted-foreground)]/20 text-[var(--quant-muted-foreground)]">技术</span></td>
+                <td class="px-3 py-2 text-muted-foreground truncate max-w-[200px]">MACD 柱状线，技术分析动量信号</td>
+                <td class="px-3 py-2 font-mono text-xs text-muted-foreground">fast=12,slow=26</td>
+                <td class="px-3 py-2 text-right font-mono">0.022</td>
+                <td class="px-3 py-2 text-right font-mono">0.39</td>
+                <td class="px-3 py-2 text-center">
+                  <div class="inline-flex items-center gap-1">
+                    <button class="btn-factor-detail p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" data-ui-modal-target="factor-detail-modal" aria-label="查看详情"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                    <button class="btn-favorite p-1 rounded hover:bg-muted text-muted-foreground hover:text-[var(--quant-down)] transition-colors" aria-label="加入收藏"><i data-lucide="heart" class="w-4 h-4"></i></button>
+                    <button class="btn-row-backtest p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="单因子回测"><i data-lucide="play" class="w-4 h-4"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="factor-row cursor-pointer transition-colors" data-category="valuation" data-name="PB_LF" data-desc="市净率倒数，价值型因子" data-ic="0.036" data-ir="0.59" data-params="—" data-formula="PB_LF = price / book_value_per_share" data-persistence="价值因子在熊市与复苏期延续性强，过热市场易回撤">
+                <td class="px-3 py-2 text-center"><input type="checkbox" class="factor-compare-checkbox accent-primary w-4 h-4" data-name="PB_LF"></td>
+                <td class="px-3 py-2 font-medium font-mono">PB_LF</td>
+                <td class="px-3 py-2"><span class="category-badge text-xs px-1.5 py-0.5 rounded bg-[var(--quant-primary)]/10 text-[var(--quant-primary)]">估值</span></td>
+                <td class="px-3 py-2 text-muted-foreground truncate max-w-[200px]">市净率倒数，价值型因子</td>
+                <td class="px-3 py-2 font-mono text-xs text-muted-foreground">—</td>
+                <td class="px-3 py-2 text-right font-mono">0.036</td>
+                <td class="px-3 py-2 text-right font-mono">0.59</td>
+                <td class="px-3 py-2 text-center">
+                  <div class="inline-flex items-center gap-1">
+                    <button class="btn-factor-detail p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" data-ui-modal-target="factor-detail-modal" aria-label="查看详情"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                    <button class="btn-favorite p-1 rounded hover:bg-muted text-muted-foreground hover:text-[var(--quant-down)] transition-colors" aria-label="加入收藏"><i data-lucide="heart" class="w-4 h-4"></i></button>
+                    <button class="btn-row-backtest p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="单因子回测"><i data-lucide="play" class="w-4 h-4"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="factor-row cursor-pointer transition-colors" data-category="quality" data-name="DEBT_TO_ASSET" data-desc="资产负债率，财务稳健性负向指标" data-ic="-0.015" data-ir="0.27" data-params="—" data-formula="DEBT_TO_ASSET = total_liabilities / total_assets" data-persistence="杠杆风险对收益的影响偏长期，短期波动较大">
+                <td class="px-3 py-2 text-center"><input type="checkbox" class="factor-compare-checkbox accent-primary w-4 h-4" data-name="DEBT_TO_ASSET"></td>
+                <td class="px-3 py-2 font-medium font-mono">DEBT_TO_ASSET</td>
+                <td class="px-3 py-2"><span class="category-badge text-xs px-1.5 py-0.5 rounded bg-[var(--quant-up)]/10 text-[var(--quant-up)]">质量</span></td>
+                <td class="px-3 py-2 text-muted-foreground truncate max-w-[200px]">资产负债率，财务稳健性负向指标</td>
+                <td class="px-3 py-2 font-mono text-xs text-muted-foreground">—</td>
+                <td class="px-3 py-2 text-right font-mono">-0.015</td>
+                <td class="px-3 py-2 text-right font-mono">0.27</td>
+                <td class="px-3 py-2 text-center">
+                  <div class="inline-flex items-center gap-1">
+                    <button class="btn-factor-detail p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" data-ui-modal-target="factor-detail-modal" aria-label="查看详情"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                    <button class="btn-favorite p-1 rounded hover:bg-muted text-muted-foreground hover:text-[var(--quant-down)] transition-colors" aria-label="加入收藏"><i data-lucide="heart" class="w-4 h-4"></i></button>
+                    <button class="btn-row-backtest p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="单因子回测"><i data-lucide="play" class="w-4 h-4"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="factor-row cursor-pointer transition-colors" data-category="technical" data-name="RSI_14" data-desc="14 日相对强弱指标，超买超卖信号" data-ic="0.017" data-ir="0.31" data-params="period=14" data-formula="RSI_14 = 100 - 100 / (1 + RS)" data-persistence="RSI 为均值回复型信号，收益延续性差，适合短期择时">
+                <td class="px-3 py-2 text-center"><input type="checkbox" class="factor-compare-checkbox accent-primary w-4 h-4" data-name="RSI_14"></td>
+                <td class="px-3 py-2 font-medium font-mono">RSI_14</td>
+                <td class="px-3 py-2"><span class="category-badge text-xs px-1.5 py-0.5 rounded bg-[var(--quant-muted-foreground)]/20 text-[var(--quant-muted-foreground)]">技术</span></td>
+                <td class="px-3 py-2 text-muted-foreground truncate max-w-[200px]">14 日相对强弱指标，超买超卖信号</td>
+                <td class="px-3 py-2 font-mono text-xs text-muted-foreground">period=14</td>
+                <td class="px-3 py-2 text-right font-mono">0.017</td>
+                <td class="px-3 py-2 text-right font-mono">0.31</td>
+                <td class="px-3 py-2 text-center">
+                  <div class="inline-flex items-center gap-1">
+                    <button class="btn-factor-detail p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" data-ui-modal-target="factor-detail-modal" aria-label="查看详情"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                    <button class="btn-favorite p-1 rounded hover:bg-muted text-muted-foreground hover:text-[var(--quant-down)] transition-colors" aria-label="加入收藏"><i data-lucide="heart" class="w-4 h-4"></i></button>
+                    <button class="btn-row-backtest p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="单因子回测"><i data-lucide="play" class="w-4 h-4"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="factor-row cursor-pointer transition-colors" data-category="macro" data-name="CPI_MOM" data-desc="CPI 环比变化，宏观通胀因子" data-ic="0.012" data-ir="0.22" data-params="lag=1M" data-formula="CPI_MOM = CPI(t) / CPI(t-1) - 1" data-persistence="宏观因子对权益资产影响具有时滞，建议作为风险调整项">
+                <td class="px-3 py-2 text-center"><input type="checkbox" class="factor-compare-checkbox accent-primary w-4 h-4" data-name="CPI_MOM"></td>
+                <td class="px-3 py-2 font-medium font-mono">CPI_MOM</td>
+                <td class="px-3 py-2"><span class="category-badge text-xs px-1.5 py-0.5 rounded bg-[var(--state-info)]/10 text-[var(--state-info)]">宏观</span></td>
+                <td class="px-3 py-2 text-muted-foreground truncate max-w-[200px]">CPI 环比变化，宏观通胀因子</td>
+                <td class="px-3 py-2 font-mono text-xs text-muted-foreground">lag=1M</td>
+                <td class="px-3 py-2 text-right font-mono">0.012</td>
+                <td class="px-3 py-2 text-right font-mono">0.22</td>
+                <td class="px-3 py-2 text-center">
+                  <div class="inline-flex items-center gap-1">
+                    <button class="btn-factor-detail p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" data-ui-modal-target="factor-detail-modal" aria-label="查看详情"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                    <button class="btn-favorite p-1 rounded hover:bg-muted text-muted-foreground hover:text-[var(--quant-down)] transition-colors" aria-label="加入收藏"><i data-lucide="heart" class="w-4 h-4"></i></button>
+                    <button class="btn-row-backtest p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="单因子回测"><i data-lucide="play" class="w-4 h-4"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="factor-row cursor-pointer transition-colors" data-category="alternative" data-name="FUND_HOLDING_CHG" data-desc="基金重仓股持股比例季度变化" data-ic="0.024" data-ir="0.44" data-params="lag=1Q" data-formula="FUND_CHG = fund_holding_ratio(t) - fund_holding_ratio(t-1)" data-persistence="机构资金流入信号在季度披露后 1-2 个月延续">
+                <td class="px-3 py-2 text-center"><input type="checkbox" class="factor-compare-checkbox accent-primary w-4 h-4" data-name="FUND_HOLDING_CHG"></td>
+                <td class="px-3 py-2 font-medium font-mono">FUND_HOLDING_CHG</td>
+                <td class="px-3 py-2"><span class="category-badge text-xs px-1.5 py-0.5 rounded bg-[var(--quant-primary)]/10 text-[var(--quant-primary)]">另类</span></td>
+                <td class="px-3 py-2 text-muted-foreground truncate max-w-[200px]">基金重仓股持股比例季度变化</td>
+                <td class="px-3 py-2 font-mono text-xs text-muted-foreground">lag=1Q</td>
+                <td class="px-3 py-2 text-right font-mono">0.024</td>
+                <td class="px-3 py-2 text-right font-mono">0.44</td>
+                <td class="px-3 py-2 text-center">
+                  <div class="inline-flex items-center gap-1">
+                    <button class="btn-factor-detail p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" data-ui-modal-target="factor-detail-modal" aria-label="查看详情"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                    <button class="btn-favorite p-1 rounded hover:bg-muted text-muted-foreground hover:text-[var(--quant-down)] transition-colors" aria-label="加入收藏"><i data-lucide="heart" class="w-4 h-4"></i></button>
+                    <button class="btn-row-backtest p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="单因子回测"><i data-lucide="play" class="w-4 h-4"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="factor-row cursor-pointer transition-colors" data-category="momentum" data-name="REVERSAL_5D" data-desc="5 日价格反转，短期过度反应因子" data-ic="-0.041" data-ir="0.58" data-params="window=5" data-formula="REV_5D = -(close(t) / close(t-5) - 1)" data-persistence="短期反转在 1-2 周内延续，资金容量有限">
+                <td class="px-3 py-2 text-center"><input type="checkbox" class="factor-compare-checkbox accent-primary w-4 h-4" data-name="REVERSAL_5D"></td>
+                <td class="px-3 py-2 font-medium font-mono">REVERSAL_5D</td>
+                <td class="px-3 py-2"><span class="category-badge text-xs px-1.5 py-0.5 rounded bg-[var(--state-warning)]/10 text-[var(--state-warning)]">动量</span></td>
+                <td class="px-3 py-2 text-muted-foreground truncate max-w-[200px]">5 日价格反转，短期过度反应因子</td>
+                <td class="px-3 py-2 font-mono text-xs text-muted-foreground">window=5</td>
+                <td class="px-3 py-2 text-right font-mono">-0.041</td>
+                <td class="px-3 py-2 text-right font-mono">0.58</td>
+                <td class="px-3 py-2 text-center">
+                  <div class="inline-flex items-center gap-1">
+                    <button class="btn-factor-detail p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" data-ui-modal-target="factor-detail-modal" aria-label="查看详情"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                    <button class="btn-favorite p-1 rounded hover:bg-muted text-muted-foreground hover:text-[var(--quant-down)] transition-colors" aria-label="加入收藏"><i data-lucide="heart" class="w-4 h-4"></i></button>
+                    <button class="btn-row-backtest p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="单因子回测"><i data-lucide="play" class="w-4 h-4"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="factor-row cursor-pointer transition-colors" data-category="growth" data-name="REVENUE_GROWTH_Q" data-desc="单季度营业收入同比增长率" data-ic="0.033" data-ir="0.49" data-params="—" data-formula="REV_GROWTH_Q = (revenue_q - revenue_q-4) / abs(revenue_q-4)" data-persistence="营收增长因子在业绩真空期延续性一般，财报季更强">
+                <td class="px-3 py-2 text-center"><input type="checkbox" class="factor-compare-checkbox accent-primary w-4 h-4" data-name="REVENUE_GROWTH_Q"></td>
+                <td class="px-3 py-2 font-medium font-mono">REVENUE_GROWTH_Q</td>
+                <td class="px-3 py-2"><span class="category-badge text-xs px-1.5 py-0.5 rounded bg-[var(--state-warning)]/10 text-[var(--state-warning)]">成长</span></td>
+                <td class="px-3 py-2 text-muted-foreground truncate max-w-[200px]">单季度营业收入同比增长率</td>
+                <td class="px-3 py-2 font-mono text-xs text-muted-foreground">—</td>
+                <td class="px-3 py-2 text-right font-mono">0.033</td>
+                <td class="px-3 py-2 text-right font-mono">0.49</td>
+                <td class="px-3 py-2 text-center">
+                  <div class="inline-flex items-center gap-1">
+                    <button class="btn-factor-detail p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" data-ui-modal-target="factor-detail-modal" aria-label="查看详情"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                    <button class="btn-favorite p-1 rounded hover:bg-muted text-muted-foreground hover:text-[var(--quant-down)] transition-colors" aria-label="加入收藏"><i data-lucide="heart" class="w-4 h-4"></i></button>
+                    <button class="btn-row-backtest p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="单因子回测"><i data-lucide="play" class="w-4 h-4"></i></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex items-center justify-between px-4 py-2 border-t border-border text-xs text-muted-foreground">
+          <span id="factor-table-info">显示 1-15 / 587</span>
+          <div class="flex items-center gap-1">
+            <button class="px-2 py-1 rounded hover:bg-muted disabled:opacity-40" disabled>上一页</button>
+            <button class="px-2 py-1 rounded bg-primary text-primary-foreground">1</button>
+            <button class="px-2 py-1 rounded hover:bg-muted">2</button>
+            <button class="px-2 py-1 rounded hover:bg-muted">3</button>
+            <span>...</span>
+            <button class="px-2 py-1 rounded hover:bg-muted">46</button>
+            <button class="px-2 py-1 rounded hover:bg-muted">下一页</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected factor summary -->
+      <div id="selected-factor-summary" class="bg-card border border-border rounded-lg p-4">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+              <i data-lucide="activity" class="w-5 h-5 text-primary"></i>
+            </div>
+            <div>
+              <h2 id="summary-name" class="text-base font-semibold text-foreground font-mono">PE_TTM</h2>
+              <p id="summary-meta" class="text-xs text-muted-foreground">滚动市盈率倒数 · 估值因子</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-summary-favorite" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-muted text-foreground hover:bg-muted/80 transition-colors">
+              <i data-lucide="heart" class="w-3.5 h-3.5"></i> 加入收藏
+            </button>
+            <button id="btn-factor-backtest-summary" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i> 单因子回测
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+          <div class="bg-muted/50 border border-border rounded-md p-3">
+            <div class="text-xs text-muted-foreground mb-1">IC (近12月)</div>
+            <div id="summary-ic" class="text-lg font-semibold font-mono text-foreground">0.042</div>
+          </div>
+          <div class="bg-muted/50 border border-border rounded-md p-3">
+            <div class="text-xs text-muted-foreground mb-1">IR</div>
+            <div id="summary-ir" class="text-lg font-semibold font-mono text-foreground">0.68</div>
+          </div>
+          <div class="bg-muted/50 border border-border rounded-md p-3">
+            <div class="text-xs text-muted-foreground mb-1">多空年化收益</div>
+            <div class="text-lg font-semibold font-mono text-[var(--quant-up)]">8.4%</div>
+          </div>
+          <div class="bg-muted/50 border border-border rounded-md p-3">
+            <div class="text-xs text-muted-foreground mb-1">最大回撤</div>
+            <div class="text-lg font-semibold font-mono text-[var(--quant-down)]">-4.2%</div>
+          </div>
+        </div>
+
+        <div class="border border-border rounded-md overflow-hidden">
+          <div class="flex border-b border-border bg-muted">
+            <button class="px-4 py-2 text-xs font-medium text-foreground border-b-2 border-primary bg-card">收益延续性</button>
+            <button class="px-4 py-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors">参数说明</button>
+            <button class="px-4 py-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors">IC 序列</button>
+          </div>
+          <div class="p-4 h-40 flex items-center justify-center bg-card">
+            <div class="text-center text-muted-foreground max-w-md">
+              <i data-lucide="bar-chart-2" class="w-8 h-8 mx-auto mb-2 opacity-40"></i>
+              <p id="summary-persistence" class="text-sm">IC 在近 12 个月中 9 个月为正，月度胜率 75%，收益延续性良好</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+<!-- Create custom factor modal -->
+<div id="create-factor-modal" class="ui-modal hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+  <div class="bg-card border border-border rounded-lg shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-border">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-[var(--quant-up)]/10 flex items-center justify-center">
+          <i data-lucide="plus-circle" class="w-5 h-5 text-[var(--quant-up)]"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-semibold text-foreground">新建自定义因子</h3>
+          <p class="text-xs text-muted-foreground">填写因子定义并保存到个人因子库</p>
+        </div>
+      </div>
+      <button data-ui-modal-close class="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="关闭">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div class="p-5 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1.5 block">因子名称</label>
+          <input id="custom-factor-name" type="text" placeholder="例如 MY_MOMENTUM" class="w-full bg-input border border-border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring font-mono">
+        </div>
+        <div>
+          <label class="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1.5 block">所属分类</label>
+          <select id="custom-factor-category" class="w-full bg-input border border-border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
+            <option value="valuation">估值因子</option>
+            <option value="growth">成长因子</option>
+            <option value="quality">质量因子</option>
+            <option value="momentum">动量因子</option>
+            <option value="volatility">波动率因子</option>
+            <option value="liquidity">流动性因子</option>
+            <option value="sentiment">情绪因子</option>
+            <option value="technical">技术因子</option>
+            <option value="macro">宏观因子</option>
+            <option value="alternative">另类数据</option>
+            <option value="reversal">反转类</option>
+            <option value="energy">能量类</option>
+            <option value="operation">营运能力类</option>
+            <option value="cashflow">现金流衍生类</option>
+            <option value="triple_growth">三大增长类</option>
+            <option value="quant">量化类</option>
+            <option value="asset_quality">资产质量类</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1.5 block">公式 / 表达式</label>
+        <textarea id="custom-factor-formula" rows="3" placeholder="例如 MY_MOMENTUM = close(t) / close(t-20) - 1" class="w-full bg-input border border-border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring font-mono"></textarea>
+      </div>
+      <div>
+        <label class="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1.5 block">参数</label>
+        <input id="custom-factor-params" type="text" placeholder="例如 lookback=20, smooth=5" class="w-full bg-input border border-border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring font-mono">
+      </div>
+      <div>
+        <label class="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1.5 block">说明</label>
+        <textarea id="custom-factor-desc" rows="2" placeholder="简要描述因子的经济含义与使用场景" class="w-full bg-input border border-border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"></textarea>
+      </div>
+    </div>
+    <div class="flex items-center justify-end gap-2 px-5 py-4 border-t border-border">
+      <button data-ui-modal-close class="px-3 py-1.5 rounded-md text-sm font-medium bg-muted text-foreground hover:bg-muted/80 transition-colors">取消</button>
+      <button id="btn-save-custom-factor" class="px-3 py-1.5 rounded-md text-sm font-medium bg-[var(--quant-up)] text-primary-foreground hover:bg-[var(--quant-up)]/90 transition-colors inline-flex items-center gap-1.5">
+        <i data-lucide="save" class="w-4 h-4"></i> 保存因子
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Factor comparison panel -->
+<div id="compare-panel" class="fixed inset-y-0 right-0 z-[70] w-full max-w-2xl bg-card border-l border-border shadow-3 translate-x-full transition-transform duration-300 ease-in-out">
+  <div class="flex flex-col h-full">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-border">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center">
+          <i data-lucide="git-compare" class="w-5 h-5 text-primary"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-semibold text-foreground">因子对比分析</h3>
+          <p class="text-xs text-muted-foreground">对比选中因子的 IC、IR、收益与相关性</p>
+        </div>
+      </div>
+      <button id="btn-close-compare" class="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="关闭">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <div id="compare-empty" class="flex flex-col items-center justify-center h-40 text-muted-foreground">
+        <i data-lucide="bar-chart-2" class="w-10 h-10 mb-3 opacity-40"></i>
+        <p class="text-sm">请在因子列表中选择至少 2 个因子进行对比</p>
+      </div>
+      <div id="compare-content" class="hidden space-y-5">
+        <div class="bg-muted/50 border border-border rounded-md p-3 overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="text-xs uppercase text-muted-foreground">
+              <tr>
+                <th class="px-2 py-2 text-left">因子</th>
+                <th class="px-2 py-2 text-right">IC</th>
+                <th class="px-2 py-2 text-right">IR</th>
+                <th class="px-2 py-2 text-right">多空收益</th>
+                <th class="px-2 py-2 text-right">最大回撤</th>
+              </tr>
+            </thead>
+            <tbody id="compare-table-body" class="divide-y divide-border"></tbody>
+          </table>
+        </div>
+        <div class="bg-card border border-border rounded-md p-4">
+          <h4 class="text-sm font-medium text-foreground mb-3">IC 对比</h4>
+          <div class="h-48">
+            <canvas id="compare-ic-chart"></canvas>
+          </div>
+        </div>
+        <div class="bg-card border border-border rounded-md p-4">
+          <h4 class="text-sm font-medium text-foreground mb-3">IR 对比</h4>
+          <div class="h-48">
+            <canvas id="compare-ir-chart"></canvas>
+          </div>
+        </div>
+        <div class="bg-muted/50 border border-border rounded-md p-4">
+          <h4 class="text-sm font-medium text-foreground mb-2">相关性矩阵（模拟）</h4>
+          <p class="text-xs text-muted-foreground mb-3">基于近 12 个月因子收益序列估算的截面相关性。</p>
+          <div id="compare-correlation" class="grid grid-cols-2 md:grid-cols-3 gap-2 text-xs"></div>
+        </div>
+      </div>
+    </div>
+    <div class="px-5 py-4 border-t border-border flex items-center justify-end gap-2">
+      <button id="btn-compare-clear" class="px-3 py-1.5 rounded-md text-sm font-medium bg-muted text-foreground hover:bg-muted/80 transition-colors">清空选择</button>
+      <button id="btn-compare-close" class="px-3 py-1.5 rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors">完成</button>
+    </div>
+  </div>
+</div>
+<!-- Factor detail modal -->
+<div id="factor-detail-modal" class="ui-modal hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+  <div class="bg-card border border-border rounded-lg shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-border">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center">
+          <i data-lucide="activity" class="w-5 h-5 text-primary"></i>
+        </div>
+        <div>
+          <h3 id="modal-title" class="text-base font-semibold text-foreground font-mono">PE_TTM</h3>
+          <p id="modal-subtitle" class="text-xs text-muted-foreground">估值因子</p>
+        </div>
+      </div>
+      <button data-ui-modal-close class="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="关闭">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div class="p-5 space-y-4">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-muted/50 border border-border rounded-md p-3">
+          <div class="text-xs text-muted-foreground mb-1">IC</div>
+          <div id="modal-ic" class="text-lg font-semibold font-mono text-foreground">0.042</div>
+        </div>
+        <div class="bg-muted/50 border border-border rounded-md p-3">
+          <div class="text-xs text-muted-foreground mb-1">IR</div>
+          <div id="modal-ir" class="text-lg font-semibold font-mono text-foreground">0.68</div>
+        </div>
+        <div class="bg-muted/50 border border-border rounded-md p-3">
+          <div class="text-xs text-muted-foreground mb-1">多空收益</div>
+          <div class="text-lg font-semibold font-mono text-[var(--quant-up)]">8.4%</div>
+        </div>
+        <div class="bg-muted/50 border border-border rounded-md p-3">
+          <div class="text-xs text-muted-foreground mb-1">最大回撤</div>
+          <div class="text-lg font-semibold font-mono text-[var(--quant-down)]">-4.2%</div>
+        </div>
+      </div>
+      <div class="border border-border rounded-md p-3">
+        <div class="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1.5">参数</div>
+        <div id="modal-params" class="font-mono text-sm text-foreground">window=20</div>
+      </div>
+      <div class="border border-border rounded-md p-3">
+        <div class="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1.5">公式</div>
+        <code id="modal-formula" class="block font-mono text-sm text-foreground bg-muted/30 rounded px-2 py-1.5">PE_TTM = price / eps_ttm</code>
+      </div>
+      <div class="border border-border rounded-md p-3">
+        <div class="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1.5">说明</div>
+        <p id="modal-desc" class="text-sm text-foreground">滚动市盈率倒数，衡量股价相对盈利水平</p>
+      </div>
+      <div class="border border-border rounded-md p-3">
+        <div class="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1.5">IC / IR 与收益延续性</div>
+        <p id="modal-persistence" class="text-sm text-foreground">IC 在近 12 个月中 9 个月为正，月度胜率 75%，收益延续性良好</p>
+      </div>
+    </div>
+    <div class="flex items-center justify-end gap-2 px-5 py-4 border-t border-border">
+      <button data-ui-modal-close class="px-3 py-1.5 rounded-md text-sm font-medium bg-muted text-foreground hover:bg-muted/80 transition-colors">关闭</button>
+      <button id="btn-factor-backtest-modal" class="px-3 py-1.5 rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors inline-flex items-center gap-1.5">
+        <i data-lucide="play" class="w-4 h-4"></i> 单因子回测
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/ui.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const rows = Array.from(document.querySelectorAll('.factor-row'));
+  const searchInput = document.getElementById('factor-search');
+  const categoryButtons = document.querySelectorAll('[data-ui-tabs] [data-tab-target]');
+  const countBadge = document.getElementById('factor-count-badge');
+  const tableInfo = document.getElementById('factor-table-info');
+  let activeCategory = 'all';
+
+  function updateSummary(row) {
+    const name = row.dataset.name || '';
+    const desc = row.dataset.desc || '';
+    const categoryLabel = row.querySelector('.category-badge')?.textContent?.trim() || '';
+    const ic = row.dataset.ic || '';
+    const ir = row.dataset.ir || '';
+    const persistence = row.dataset.persistence || '';
+
+    document.getElementById('summary-name').textContent = name;
+    document.getElementById('summary-meta').textContent = `${desc} · ${categoryLabel}`;
+    document.getElementById('summary-ic').textContent = ic;
+    document.getElementById('summary-ir').textContent = ir;
+    document.getElementById('summary-persistence').textContent = persistence;
+
+    const summaryFav = document.getElementById('btn-summary-favorite');
+    const rowFav = row.querySelector('.btn-favorite');
+    const isFav = rowFav && rowFav.classList.contains('text-[var(--quant-down)]');
+    const icon = summaryFav.querySelector('i');
+    if (isFav) {
+      summaryFav.classList.add('text-[var(--quant-down)]');
+      icon.classList.add('fill-current');
+    } else {
+      summaryFav.classList.remove('text-[var(--quant-down)]');
+      icon.classList.remove('fill-current');
+    }
+    if (window.lucide) lucide.createIcons();
+  }
+
+  function filterRows(category, keyword) {
+    activeCategory = category;
+    const term = (keyword || '').toLowerCase().trim();
+    let visible = 0;
+    rows.forEach(row => {
+      const cat = row.dataset.category;
+      const name = (row.dataset.name || '').toLowerCase();
+      const desc = (row.dataset.desc || '').toLowerCase();
+      const matchesCat = category === 'all' || cat === category;
+      const matchesTerm = !term || name.includes(term) || desc.includes(term);
+      const show = matchesCat && matchesTerm;
+      row.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    if (countBadge) countBadge.textContent = String(visible);
+    if (tableInfo) tableInfo.textContent = `显示 ${visible} 条 / 587`;
+  }
+
+  categoryButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-tab-target');
+      filterRows(target, searchInput ? searchInput.value : '');
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      filterRows(activeCategory, searchInput.value);
+    });
+  }
+
+  rows.forEach(row => {
+    row.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      rows.forEach(r => r.classList.remove('active'));
+      row.classList.add('active');
+      updateSummary(row);
+    });
+  });
+
+  document.querySelectorAll('.btn-factor-detail').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const row = btn.closest('.factor-row');
+      if (!row) return;
+      document.getElementById('modal-title').textContent = row.dataset.name || '';
+      document.getElementById('modal-subtitle').textContent = row.querySelector('.category-badge')?.textContent?.trim() + ' 因子' || '';
+      document.getElementById('modal-ic').textContent = row.dataset.ic || '';
+      document.getElementById('modal-ir').textContent = row.dataset.ir || '';
+      document.getElementById('modal-params').textContent = row.dataset.params || '';
+      document.getElementById('modal-formula').textContent = row.dataset.formula || '';
+      document.getElementById('modal-desc').textContent = row.dataset.desc || '';
+      document.getElementById('modal-persistence').textContent = row.dataset.persistence || '';
+      rows.forEach(r => r.classList.remove('active'));
+      row.classList.add('active');
+      updateSummary(row);
+      if (window.lucide) lucide.createIcons();
+    });
+  });
+
+  function toggleFavorite(btn, name) {
+    const icon = btn.querySelector('i');
+    const isFav = btn.classList.contains('text-[var(--quant-down)]');
+    if (isFav) {
+      btn.classList.remove('text-[var(--quant-down)]');
+      icon.classList.remove('fill-current');
+      QuantUI.toast(`已取消收藏 ${name}`, 'info');
+    } else {
+      btn.classList.add('text-[var(--quant-down)]');
+      icon.classList.add('fill-current');
+      QuantUI.toast(`已加入收藏 ${name}`, 'success');
+    }
+    if (window.lucide) lucide.createIcons();
+  }
+
+  document.querySelectorAll('.btn-favorite').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const row = btn.closest('.factor-row');
+      const name = row ? row.dataset.name : '该因子';
+      toggleFavorite(btn, name);
+      if (row && row.classList.contains('active')) {
+        updateSummary(row);
+      }
+    });
+  });
+
+  document.getElementById('btn-summary-favorite')?.addEventListener('click', () => {
+    const activeRow = document.querySelector('.factor-row.active');
+    if (!activeRow) {
+      QuantUI.toast('请先从列表选择一个因子', 'warning');
+      return;
+    }
+    const btn = activeRow.querySelector('.btn-favorite');
+    if (btn) toggleFavorite(btn, activeRow.dataset.name || '该因子');
+  });
+
+  function runBacktest(btn) {
+    QuantUI.setLoading(btn, true);
+    QuantUI.toast('单因子回测启动，正在计算 IC / IR...', 'info');
+    setTimeout(() => {
+      QuantUI.setLoading(btn, false);
+      QuantUI.toast('单因子回测完成，请查看回测报告', 'success');
+    }, 2000);
+  }
+
+  document.getElementById('btn-factor-backtest')?.addEventListener('click', function () {
+    runBacktest(this);
+  });
+
+  document.getElementById('btn-factor-backtest-summary')?.addEventListener('click', function () {
+    runBacktest(this);
+  });
+
+  document.getElementById('btn-factor-backtest-modal')?.addEventListener('click', function () {
+    runBacktest(this);
+  });
+
+  document.querySelectorAll('.btn-row-backtest').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const row = btn.closest('.factor-row');
+      const name = row ? row.dataset.name : '该因子';
+      QuantUI.setLoading(btn, true);
+      QuantUI.toast(`正在对 ${name} 执行单因子回测...`, 'info');
+      setTimeout(() => {
+        QuantUI.setLoading(btn, false);
+        QuantUI.toast(`${name} 回测完成`, 'success');
+      }, 2000);
+    });
+  });
+
+  filterRows('all', '');
+  const firstRow = rows[0];
+  if (firstRow) updateSummary(firstRow);
+
+
+  // ===== Enhanced features: custom factor + comparison =====
+  const compareCheckboxes = document.querySelectorAll('.factor-compare-checkbox');
+  const selectAllCheckbox = document.getElementById('select-all-factors');
+  const compareCountEl = document.getElementById('compare-count');
+  const compareCountNum = compareCountEl ? compareCountEl.querySelector('strong') : null;
+  const btnCompare = document.getElementById('btn-compare');
+  const btnClearCompare = document.getElementById('btn-clear-compare');
+  const comparePanel = document.getElementById('compare-panel');
+  const btnCloseCompare = document.getElementById('btn-close-compare');
+  const btnCompareClose = document.getElementById('btn-compare-close');
+  const btnCompareClear = document.getElementById('btn-compare-clear');
+  const compareEmpty = document.getElementById('compare-empty');
+  const compareContent = document.getElementById('compare-content');
+  const compareTableBody = document.getElementById('compare-table-body');
+  const compareCorrelation = document.getElementById('compare-correlation');
+  let selectedForCompare = new Set();
+  let icChart = null;
+  let irChart = null;
+
+  function updateCompareUI() {
+    const count = selectedForCompare.size;
+    if (compareCountEl) compareCountEl.classList.toggle('hidden', count === 0);
+    if (compareCountNum) compareCountNum.textContent = String(count);
+    if (btnCompare) {
+      btnCompare.disabled = count < 2;
+      btnCompare.classList.toggle('bg-primary', count >= 2);
+      btnCompare.classList.toggle('text-primary-foreground', count >= 2);
+      btnCompare.classList.toggle('bg-muted', count < 2);
+      btnCompare.classList.toggle('text-foreground', count < 2);
+    }
+    if (btnClearCompare) btnClearCompare.classList.toggle('hidden', count === 0);
+    compareCheckboxes.forEach(cb => {
+      cb.checked = selectedForCompare.has(cb.dataset.name);
+    });
+    if (selectAllCheckbox) {
+      const visibleCbs = Array.from(compareCheckboxes).filter(cb => !cb.closest('.factor-row').classList.contains('hidden'));
+      selectAllCheckbox.checked = visibleCbs.length > 0 && visibleCbs.every(cb => selectedForCompare.has(cb.dataset.name));
+    }
+  }
+
+  function toggleSelection(name, checked) {
+    if (checked) selectedForCompare.add(name);
+    else selectedForCompare.delete(name);
+    updateCompareUI();
+  }
+
+  compareCheckboxes.forEach(cb => {
+    cb.addEventListener('change', () => {
+      toggleSelection(cb.dataset.name, cb.checked);
+    });
+  });
+
+  selectAllCheckbox?.addEventListener('change', () => {
+    const visibleRows = Array.from(document.querySelectorAll('.factor-row:not(.hidden)'));
+    visibleRows.forEach(row => {
+      const cb = row.querySelector('.factor-compare-checkbox');
+      if (!cb) return;
+      if (selectAllCheckbox.checked) selectedForCompare.add(cb.dataset.name);
+      else selectedForCompare.delete(cb.dataset.name);
+    });
+    updateCompareUI();
+  });
+
+  btnClearCompare?.addEventListener('click', () => {
+    selectedForCompare.clear();
+    updateCompareUI();
+  });
+
+  function openComparePanel() {
+    if (selectedForCompare.size < 2) {
+      QuantUI.toast('请至少选择 2 个因子进行对比', 'warning');
+      return;
+    }
+    renderComparison();
+    comparePanel.classList.remove('translate-x-full');
+  }
+
+  function closeComparePanel() {
+    comparePanel.classList.add('translate-x-full');
+  }
+
+  btnCompare?.addEventListener('click', openComparePanel);
+  btnCloseCompare?.addEventListener('click', closeComparePanel);
+  btnCompareClose?.addEventListener('click', closeComparePanel);
+  btnCompareClear?.addEventListener('click', () => {
+    selectedForCompare.clear();
+    updateCompareUI();
+    renderComparison();
+  });
+
+  function getFactorData(name) {
+    const row = document.querySelector(`.factor-row[data-name="' + name + '"]`);
+    if (!row) return null;
+    return {
+      name,
+      category: row.querySelector('.category-badge')?.textContent?.trim() || '',
+      ic: parseFloat(row.dataset.ic || 0),
+      ir: parseFloat(row.dataset.ir || 0),
+      desc: row.dataset.desc || ''
+    };
+  }
+
+  function randBetween(a, b) {
+    return a + Math.random() * (b - a);
+  }
+
+  function renderComparison() {
+    const items = Array.from(selectedForCompare).map(getFactorData).filter(Boolean);
+    if (items.length < 2) {
+      compareEmpty?.classList.remove('hidden');
+      compareContent?.classList.add('hidden');
+      return;
+    }
+    compareEmpty?.classList.add('hidden');
+    compareContent?.classList.remove('hidden');
+
+    // Build metrics table
+    compareTableBody.innerHTML = items.map(item => {
+      const longShort = (item.ic * 200).toFixed(1);
+      const maxDrawdown = (-Math.abs(item.ic) * 100 - randBetween(0, 2)).toFixed(1);
+      return `<tr>
+        <td class="px-2 py-2 font-mono">${item.name}<div class="text-xs text-muted-foreground font-sans">${item.category}</div></td>
+        <td class="px-2 py-2 text-right font-mono ${item.ic >= 0 ? 'text-[var(--quant-up)]' : 'text-[var(--quant-down)]'}">${item.ic.toFixed(3)}</td>
+        <td class="px-2 py-2 text-right font-mono">${item.ir.toFixed(2)}</td>
+        <td class="px-2 py-2 text-right font-mono text-[var(--quant-up)]">${longShort}%</td>
+        <td class="px-2 py-2 text-right font-mono text-[var(--quant-down)]">${maxDrawdown}%</td>
+      </tr>`;
+    }).join('');
+
+    // Correlation matrix (simulated)
+    const pairs = [];
+    for (let i = 0; i < items.length; i++) {
+      for (let j = i + 1; j < items.length; j++) {
+        const a = items[i], b = items[j];
+        const corr = Math.max(-0.95, Math.min(0.95, (a.ic * b.ic) * 80 + randBetween(-0.25, 0.25)));
+        pairs.push({ a: a.name, b: b.name, corr: corr.toFixed(2) });
+      }
+    }
+    compareCorrelation.innerHTML = pairs.map(p => {
+      const val = parseFloat(p.corr);
+      const color = Math.abs(val) > 0.7 ? (val > 0 ? 'text-[var(--quant-down)]' : 'text-[var(--quant-up)]') : 'text-foreground';
+      return `<div class="bg-card border border-border rounded px-2 py-1.5 flex items-center justify-between"><span class="text-muted-foreground">${p.a} ↔ ${p.b}</span><span class="font-mono font-medium ${color}">${p.corr}</span></div>`;
+    }).join('');
+
+    // Charts
+    const labels = items.map(i => i.name);
+    const icData = items.map(i => i.ic);
+    const irData = items.map(i => i.ir);
+    const colors = items.map((_, idx) => ['#3b5bdb', '#22c55e', '#f59e0b', '#ef4444', '#3b82f6', '#8b5cf6', '#ec4899'][idx % 7]);
+
+    if (icChart) icChart.destroy();
+    if (irChart) irChart.destroy();
+
+    icChart = new Chart(document.getElementById('compare-ic-chart'), {
+      type: 'bar',
+      data: { labels, datasets: [{ label: 'IC', data: icData, backgroundColor: colors, borderRadius: 4 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { grid: { color: 'rgba(255,255,255,0.08)' }, ticks: { color: '#94a3b8' } }, x: { grid: { display: false }, ticks: { color: '#94a3b8' } } } }
+    });
+
+    irChart = new Chart(document.getElementById('compare-ir-chart'), {
+      type: 'bar',
+      data: { labels, datasets: [{ label: 'IR', data: irData, backgroundColor: colors, borderRadius: 4 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { grid: { color: 'rgba(255,255,255,0.08)' }, ticks: { color: '#94a3b8' } }, x: { grid: { display: false }, ticks: { color: '#94a3b8' } } } }
+    });
+
+    if (window.lucide) lucide.createIcons();
+  }
+
+  // Custom factor modal
+  const btnCreateFactor = document.getElementById('btn-create-factor');
+  const createFactorModal = document.getElementById('create-factor-modal');
+  const btnSaveCustomFactor = document.getElementById('btn-save-custom-factor');
+  const customName = document.getElementById('custom-factor-name');
+  const customCategory = document.getElementById('custom-factor-category');
+  const customFormula = document.getElementById('custom-factor-formula');
+  const customParams = document.getElementById('custom-factor-params');
+  const customDesc = document.getElementById('custom-factor-desc');
+
+  btnSaveCustomFactor?.addEventListener('click', () => {
+    const name = (customName.value || '').trim();
+    const category = customCategory.value;
+    const formula = (customFormula.value || '').trim();
+    const params = (customParams.value || '').trim() || '—';
+    const desc = (customDesc.value || '').trim();
+    if (!name) { QuantUI.toast('请填写因子名称', 'warning'); return; }
+    if (!formula) { QuantUI.toast('请填写公式/表达式', 'warning'); return; }
+
+    // Simulate persistence by adding a row to the table
+    const categoryLabels = {
+      valuation: '估值', growth: '成长', quality: '质量', momentum: '动量', volatility: '波动率',
+      liquidity: '流动性', sentiment: '情绪', technical: '技术', macro: '宏观', alternative: '另类',
+      reversal: '反转', energy: '能量', operation: '营运', cashflow: '现金流', triple_growth: '三大增长',
+      quant: '量化', asset_quality: '资产质量'
+    };
+    const badgeColor = {
+      valuation: 'var(--quant-primary)', growth: 'var(--state-warning)', quality: 'var(--quant-up)',
+      momentum: 'var(--state-warning)', volatility: 'var(--quant-down)', liquidity: 'var(--state-info)',
+      sentiment: 'var(--quant-primary)', technical: 'var(--quant-muted-foreground)', macro: 'var(--state-info)',
+      alternative: 'var(--quant-primary)', reversal: 'var(--state-warning)', energy: 'var(--state-warning)',
+      operation: 'var(--quant-up)', cashflow: 'var(--quant-primary)', triple_growth: 'var(--state-warning)',
+      quant: 'var(--state-info)', asset_quality: 'var(--quant-up)'
+    };
+    const tbody = document.getElementById('factor-table-body');
+    const tr = document.createElement('tr');
+    tr.className = 'factor-row cursor-pointer transition-colors';
+    tr.dataset.category = category;
+    tr.dataset.name = name;
+    tr.dataset.desc = desc;
+    tr.dataset.ic = '0.000';
+    tr.dataset.ir = '0.00';
+    tr.dataset.params = params;
+    tr.dataset.formula = formula;
+    tr.dataset.persistence = '自定义因子，建议在样本外进行回测验证';
+    tr.innerHTML = `
+      <td class="px-3 py-2 text-center"><input type="checkbox" class="factor-compare-checkbox accent-primary w-4 h-4" data-name="${name}"></td>
+      <td class="px-3 py-2 font-medium font-mono">${name}</td>
+      <td class="px-3 py-2"><span class="category-badge text-xs px-1.5 py-0.5 rounded" style="background-color: ${badgeColor[category]}1a; color: ${badgeColor[category]};">${categoryLabels[category]}</span></td>
+      <td class="px-3 py-2 text-muted-foreground truncate max-w-[200px]">${desc}</td>
+      <td class="px-3 py-2 font-mono text-xs text-muted-foreground">${params}</td>
+      <td class="px-3 py-2 text-right font-mono">0.000</td>
+      <td class="px-3 py-2 text-right font-mono">0.00</td>
+      <td class="px-3 py-2 text-center">
+        <div class="inline-flex items-center gap-1">
+          <button class="btn-factor-detail p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" data-ui-modal-target="factor-detail-modal" aria-label="查看详情"><i data-lucide="eye" class="w-4 h-4"></i></button>
+          <button class="btn-favorite p-1 rounded hover:bg-muted text-muted-foreground hover:text-[var(--quant-down)] transition-colors" aria-label="加入收藏"><i data-lucide="heart" class="w-4 h-4"></i></button>
+          <button class="btn-row-backtest p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="单因子回测"><i data-lucide="play" class="w-4 h-4"></i></button>
+        </div>
+      </td>
+    `;
+    tbody.insertBefore(tr, tbody.firstChild);
+    rows.push(tr);
+
+    // Rebind events for new row
+    const newCb = tr.querySelector('.factor-compare-checkbox');
+    newCb.addEventListener('change', () => toggleSelection(newCb.dataset.name, newCb.checked));
+    tr.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      rows.forEach(r => r.classList.remove('active'));
+      tr.classList.add('active');
+      updateSummary(tr);
+    });
+    tr.querySelector('.btn-factor-detail').addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('modal-title').textContent = tr.dataset.name || '';
+      document.getElementById('modal-subtitle').textContent = tr.querySelector('.category-badge')?.textContent?.trim() + ' 因子' || '';
+      document.getElementById('modal-ic').textContent = tr.dataset.ic || '';
+      document.getElementById('modal-ir').textContent = tr.dataset.ir || '';
+      document.getElementById('modal-params').textContent = tr.dataset.params || '';
+      document.getElementById('modal-formula').textContent = tr.dataset.formula || '';
+      document.getElementById('modal-desc').textContent = tr.dataset.desc || '';
+      document.getElementById('modal-persistence').textContent = tr.dataset.persistence || '';
+      rows.forEach(r => r.classList.remove('active'));
+      tr.classList.add('active');
+      updateSummary(tr);
+      if (window.lucide) lucide.createIcons();
+    });
+    tr.querySelector('.btn-favorite').addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleFavorite(tr.querySelector('.btn-favorite'), tr.dataset.name);
+      if (tr.classList.contains('active')) updateSummary(tr);
+    });
+    tr.querySelector('.btn-row-backtest').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const btn = tr.querySelector('.btn-row-backtest');
+      QuantUI.setLoading(btn, true);
+      QuantUI.toast(`正在对 ${tr.dataset.name} 执行单因子回测...`, 'info');
+      setTimeout(() => { QuantUI.setLoading(btn, false); QuantUI.toast(`${tr.dataset.name} 回测完成`, 'success'); }, 2000);
+    });
+
+    // Reset form and close modal
+    customName.value = '';
+    customFormula.value = '';
+    customParams.value = '';
+    customDesc.value = '';
+    if (createFactorModal) {
+      createFactorModal.classList.add('hidden');
+      createFactorModal.classList.remove('flex');
+    }
+    QuantUI.toast(`自定义因子 ${name} 已保存`, 'success');
+    filterRows(activeCategory, searchInput ? searchInput.value : '');
+    if (window.lucide) lucide.createIcons();
+  });
+
+  updateCompareUI();
+
+})();
+</script>
+<script>lucide.createIcons();</script>
+
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+      .factor-grid { display: grid; grid-template-columns: 260px 1fr; gap: 1.5rem; }
+      @media (max-width: 1280px) { .factor-grid { grid-template-columns: 1fr; } }
+      .factor-table-wrap { max-height: calc(100vh - 260px); overflow-y: auto; }
+      .factor-table-wrap::-webkit-scrollbar { width: 6px; height: 6px; }
+      .factor-table-wrap::-webkit-scrollbar-track { background: transparent; }
+      .factor-table-wrap::-webkit-scrollbar-thumb { background: var(--quant-border); border-radius: 3px; }
+      .factor-row:hover { background-color: var(--quant-muted); }
+      .factor-row.active { background-color: rgba(59, 91, 219, 0.12); }
+      #compare-panel { box-shadow: var(--shadow-3); }
+      #compare-panel.translate-x-full { transform: translateX(100%); }
+      .category-tab { transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
+    </style>
+</body>
+</html>
+

@@ -1,0 +1,978 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API 函数工具箱</title>
+    <style id="theme-vars">
+/* Quant Trading Teaching Platform — Brand Tokens */
+/* Professional finance terminal aesthetic: cool neutral + deep indigo brand */
+
+:root {
+  /* Base surfaces */
+  --quant-background: #0b0c10;
+  --quant-foreground: #f1f5f9;
+  --quant-card: #11131a;
+  --quant-card-foreground: #f1f5f9;
+  --quant-popover: #151922;
+  --quant-popover-foreground: #f1f5f9;
+
+  /* Brand */
+  --quant-primary: #3b5bdb;
+  --quant-primary-foreground: #ffffff;
+
+  /* Muted */
+  --quant-muted: #1a1d28;
+  --quant-muted-foreground: #94a3b8;
+
+  /* Borders / inputs */
+  --quant-border: #2a3042;
+  --quant-input: #1a1d28;
+  --quant-ring: #3b5bdb;
+
+  /* Radius */
+  --quant-radius-small: 4px;
+  --quant-radius-medium: 8px;
+  --quant-radius-large: 12px;
+
+  /* Extended semantic surface */
+  --quant-surface: #151922;
+  --quant-surface-2: #1e2230;
+  --quant-ink: #f1f5f9;
+  --quant-ink-2: #94a3b8;
+  --quant-ink-3: #64748b;
+  --quant-line: #2a3042;
+
+  /* Data / status hues */
+  --state-success: #22c55e;
+  --state-warning: #f59e0b;
+  --state-error: #ef4444;
+  --state-info: #3b82f6;
+
+  /* Finance-specific accent tints */
+  --quant-up: #22c55e;
+  --quant-down: #ef4444;
+
+  /* Code syntax highlighting (One Dark inspired) */
+  --code-keyword: #c678dd;
+  --code-string: #98c379;
+  --code-comment: #5c6370;
+  --code-number: #d19a66;
+  --code-func: #61afef;
+  --code-builtin: #e5c07b;
+  --code-scrollbar-thumb-hover: #3f4860;
+
+  /* Typography */
+  --font-sans: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, monospace;
+
+  /* Spacing */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 80px;
+
+  /* Shadows */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 1px rgba(0, 0, 0, 0.03);
+  --shadow-2: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 24px 60px -20px rgba(0, 0, 0, 0.60);
+}
+
+/* Light mode override (kept for completeness; project defaults to dark) */
+:root[data-theme="light"] {
+  --quant-background: #f8fafc;
+  --quant-foreground: #0f172a;
+  --quant-card: #ffffff;
+  --quant-card-foreground: #0f172a;
+  --quant-popover: #ffffff;
+  --quant-popover-foreground: #0f172a;
+  --quant-muted: #f1f5f9;
+  --quant-muted-foreground: #64748b;
+  --quant-border: #e2e8f0;
+  --quant-input: #ffffff;
+  --quant-surface: #ffffff;
+  --quant-surface-2: #f1f5f9;
+  --quant-ink: #0f172a;
+  --quant-ink-2: #475569;
+  --quant-ink-3: #94a3b8;
+  --quant-line: #e2e8f0;
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
+  --shadow-2: 0 8px 24px -8px rgba(15, 23, 42, 0.18);
+  --shadow-3: 0 24px 60px -20px rgba(15, 23, 42, 0.30);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--quant-background);
+    color: var(--quant-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--quant-background);
+    color: var(--quant-foreground);
+    line-height: 1.6;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+    </style>
+    
+  <script>
+    window.addEventListener('error', function (e) {
+      if (e && e.message && e.message.includes && e.message.includes('cross-origin frame')) {
+        e.preventDefault();
+        return false;
+      }
+    });
+  </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--quant-background);
+    --color-foreground: var(--quant-foreground);
+    --color-card: var(--quant-card);
+    --color-card-foreground: var(--quant-card-foreground);
+    --color-popover: var(--quant-popover);
+    --color-popover-foreground: var(--quant-popover-foreground);
+    --color-primary: var(--quant-primary);
+    --color-primary-foreground: var(--quant-primary-foreground);
+    --color-muted: var(--quant-muted);
+    --color-muted-foreground: var(--quant-muted-foreground);
+    --color-border: var(--quant-border);
+    --color-input: var(--quant-input);
+    --color-ring: var(--quant-ring);
+    --radius-sm: var(--quant-radius-small);
+    --radius-md: var(--quant-radius-medium);
+    --radius-lg: var(--quant-radius-large);
+  }
+  @layer base {
+    body { background: var(--quant-background); color: var(--quant-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--quant-background); }
+      .text-background { color: var(--quant-background); }
+      .border-background { border-color: var(--quant-background); }
+      .ring-background { --tw-ring-color: var(--quant-background); }
+      .bg-foreground { background-color: var(--quant-foreground); }
+      .text-foreground { color: var(--quant-foreground); }
+      .border-foreground { border-color: var(--quant-foreground); }
+      .ring-foreground { --tw-ring-color: var(--quant-foreground); }
+      .bg-card { background-color: var(--quant-card); }
+      .text-card { color: var(--quant-card); }
+      .border-card { border-color: var(--quant-card); }
+      .ring-card { --tw-ring-color: var(--quant-card); }
+      .bg-card-foreground { background-color: var(--quant-card-foreground); }
+      .text-card-foreground { color: var(--quant-card-foreground); }
+      .border-card-foreground { border-color: var(--quant-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--quant-card-foreground); }
+      .bg-popover { background-color: var(--quant-popover); }
+      .text-popover { color: var(--quant-popover); }
+      .border-popover { border-color: var(--quant-popover); }
+      .ring-popover { --tw-ring-color: var(--quant-popover); }
+      .bg-popover-foreground { background-color: var(--quant-popover-foreground); }
+      .text-popover-foreground { color: var(--quant-popover-foreground); }
+      .border-popover-foreground { border-color: var(--quant-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--quant-popover-foreground); }
+      .bg-primary { background-color: var(--quant-primary); }
+      .text-primary { color: var(--quant-primary); }
+      .border-primary { border-color: var(--quant-primary); }
+      .ring-primary { --tw-ring-color: var(--quant-primary); }
+      .bg-primary-foreground { background-color: var(--quant-primary-foreground); }
+      .text-primary-foreground { color: var(--quant-primary-foreground); }
+      .border-primary-foreground { border-color: var(--quant-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--quant-primary-foreground); }
+      .bg-muted { background-color: var(--quant-muted); }
+      .text-muted { color: var(--quant-muted); }
+      .border-muted { border-color: var(--quant-muted); }
+      .ring-muted { --tw-ring-color: var(--quant-muted); }
+      .bg-muted-foreground { background-color: var(--quant-muted-foreground); }
+      .text-muted-foreground { color: var(--quant-muted-foreground); }
+      .border-muted-foreground { border-color: var(--quant-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--quant-muted-foreground); }
+      .bg-border { background-color: var(--quant-border); }
+      .text-border { color: var(--quant-border); }
+      .border-border { border-color: var(--quant-border); }
+      .ring-border { --tw-ring-color: var(--quant-border); }
+      .bg-input { background-color: var(--quant-input); }
+      .text-input { color: var(--quant-input); }
+      .border-input { border-color: var(--quant-input); }
+      .ring-input { --tw-ring-color: var(--quant-input); }
+      .bg-ring { background-color: var(--quant-ring); }
+      .text-ring { color: var(--quant-ring); }
+      .border-ring { border-color: var(--quant-ring); }
+      .ring-ring { --tw-ring-color: var(--quant-ring); }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+  <style id="critical-layout">
+    .quant-shell { display: flex; min-height: 100vh; flex-direction: column; }
+    .quant-top-header { position: fixed; inset: 0 0 auto 0; height: 64px; z-index: 50; }
+    .quant-sidebar { position: fixed; top: 64px; left: 0; bottom: 0; width: 240px; overflow-y: auto; z-index: 40; }
+    .quant-main { margin-left: 240px; margin-top: 64px; min-height: calc(100vh - 64px); }
+    @media (max-width: 1024px) {
+      .quant-sidebar { display: none; }
+      .quant-main { margin-left: 0; }
+    }
+  </style>
+  <header class="quant-top-header bg-card/95 border-b border-border flex items-center px-4 backdrop-blur-sm">
+    <a href="./index.html" class="w-60 flex items-center gap-2 shrink-0">
+      <i data-lucide="bar-chart-2" class="w-6 h-6 text-primary"></i>
+      <span class="font-semibold text-lg tracking-tight">量化教学平台</span>
+    </a>
+    <div class="flex-1 px-4">
+      <div class="relative max-w-xl">
+        <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground"></i>
+        <input type="text" placeholder="搜索标的、因子、策略..." class="w-full bg-input border border-border rounded-md pl-9 pr-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <button class="relative p-2 rounded-md hover:bg-muted transition-colors" aria-label="通知">
+        <i data-lucide="bell" class="w-5 h-5"></i>
+        <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
+      </button>
+      <div class="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">U</div>
+    </div>
+  </header>
+  <aside class="quant-sidebar bg-card border-r border-border p-3">
+  <nav class="space-y-1" aria-label="主导航">
+    <a href="./index.html" id="nav-index" data-dom-id="nav-index" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="layout-dashboard" class="w-4 h-4"></i> 工作台
+    </a>
+    <a href="./factor-library.html" id="nav-factor-library" data-dom-id="nav-factor-library" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="database" class="w-4 h-4"></i> 因子库
+    </a>
+    <a href="./strategy-editor.html" id="nav-strategy-editor" data-dom-id="nav-strategy-editor" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="code-2" class="w-4 h-4"></i> 策略编辑器
+    </a>
+    <a href="./strategy-generator.html" id="nav-strategy-generator" data-dom-id="nav-strategy-generator" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="wand-2" class="w-4 h-4"></i> 策略生成器
+    </a>
+    <a href="./market-quotes.html" id="nav-market-quotes" data-dom-id="nav-market-quotes" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="line-chart" class="w-4 h-4"></i> 实时行情
+    </a>
+    <a href="./backtest-report.html" id="nav-backtest-report" data-dom-id="nav-backtest-report" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="bar-chart-3" class="w-4 h-4"></i> 回测报告
+    </a>
+    <a href="./simulated-trading.html" id="nav-simulated-trading" data-dom-id="nav-simulated-trading" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="play-circle" class="w-4 h-4"></i> 模拟交易
+    </a>
+    <a href="./strategy-ranking.html" id="nav-strategy-ranking" data-dom-id="nav-strategy-ranking" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="trophy" class="w-4 h-4"></i> 策略排行
+    </a>
+    <a href="./performance-portfolio.html" id="nav-performance-portfolio" data-dom-id="nav-performance-portfolio" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="pie-chart" class="w-4 h-4"></i> 绩效/持仓
+    </a>
+    <a href="./teacher-grading.html" id="nav-teacher-grading" data-dom-id="nav-teacher-grading" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="clipboard-check" class="w-4 h-4"></i> 教师考核评分
+    </a>
+    <a href="./function-toolbox.html" id="nav-function-toolbox" data-dom-id="nav-function-toolbox" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium bg-primary/10 text-primary hover:bg-primary/15 transition-colors">
+      <i data-lucide="toolbox" class="w-4 h-4"></i> API 函数工具箱
+    </a>
+    <a href="./factor-analysis-report.html" id="nav-factor-analysis-report" data-dom-id="nav-factor-analysis-report" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="file-bar-chart" class="w-4 h-4"></i> 单因子分析报告
+    </a></nav>
+</aside>
+
+  <main class="quant-main bg-background">
+    <div class="flex flex-col h-[calc(100vh-64px)]">
+      <!-- Page header -->
+      <div class="px-6 py-5 border-b border-border shrink-0">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <h1 class="text-2xl font-semibold tracking-tight flex items-center gap-2">
+              <i data-lucide="toolbox" class="w-6 h-6 text-primary"></i>
+              API 函数工具箱
+            </h1>
+            <p class="text-sm text-muted-foreground mt-1">
+              量化策略开发常用 API 速查 · 共 <span id="total-count" class="font-mono text-primary">0</span> 个函数
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="relative w-full lg:w-72">
+              <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground"></i>
+              <input id="search-input" type="text" placeholder="搜索函数名、中文描述..." class="w-full bg-input border border-border rounded-md pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
+            </div>
+          </div>
+        </div>
+        <div id="category-chips" class="flex flex-wrap gap-2 mt-4"></div>
+      </div>
+
+      <!-- Content area -->
+      <div class="flex flex-1 overflow-hidden">
+        <!-- Category sidebar -->
+        <aside class="w-56 border-r border-border bg-card flex flex-col shrink-0">
+          <div class="p-3 border-b border-border">
+            <div class="text-xs font-medium text-muted-foreground uppercase tracking-wider px-3 py-1">函数分类</div>
+          </div>
+          <nav id="category-nav" class="p-3 space-y-1 overflow-y-auto custom-scroll flex-1"></nav>
+        </aside>
+
+        <!-- Function list -->
+        <section id="function-list" class="flex-1 overflow-y-auto custom-scroll p-5"></section>
+
+        <!-- Detail panel -->
+        <aside id="detail-panel" class="w-[420px] border-l border-border bg-card overflow-y-auto custom-scroll p-5 shrink-0">
+          <div id="detail-empty" class="h-full flex flex-col items-center justify-center text-muted-foreground text-sm text-center min-h-[300px]">
+            <i data-lucide="mouse-pointer-2" class="w-10 h-10 mb-3 opacity-40"></i>
+            <p>点击左侧函数查看完整签名、参数与示例</p>
+          </div>
+          <div id="detail-content" class="hidden"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // ===== API function data =====
+    const categories = [
+      { id: 'calendar', name: '交易日历', icon: 'calendar-days' },
+      { id: 'order', name: '下单交易', icon: 'arrow-right-left' },
+      { id: 'order_mgmt', name: '订单管理', icon: 'clipboard-list' },
+      { id: 'risk', name: '风控', icon: 'shield-alert' },
+      { id: 'data', name: '数据调用', icon: 'database' },
+      { id: 'backtest', name: '回测报告', icon: 'pie-chart' },
+      { id: 'indicator', name: '技术指标', icon: 'activity' },
+      { id: 'processing', name: '数据处理', icon: 'table-2' }
+    ];
+
+    const catMap = Object.fromEntries(categories.map(c => [c.id, c]));
+
+    const namesByCategory = {
+      calendar: [
+        'get_trading_days','get_trade_dates','get_all_trade_dates','is_trading_day','is_trade_date',
+        'next_trading_day','previous_trading_day','get_trading_day_offset','get_trading_week_days','get_trading_month_days',
+        'get_calendar_date_range','get_holidays','is_holiday','get_holiday_list','get_exchange_calendar',
+        'get_sse_calendar','get_szse_calendar','get_bse_calendar','get_future_calendar','get_option_calendar',
+        'get_trading_sessions','get_market_open_time','get_market_close_time','get_auction_call_time','get_trading_day_index',
+        'days_between_trades','count_trading_days','get_quarter_end_dates','get_year_end_trading_day','roll_trading_date'
+      ],
+      order: [
+        'order','order_value','order_target','order_target_value','order_target_percent','order_percent',
+        'buy','sell','order_limit','order_market','order_stop','order_stop_limit','order_iceberg','order_twap',
+        'order_vwap','order_pov','close_position','close_all_positions','reduce_position','add_position',
+        'set_order_timeout','set_order_algo','send_basket_order','send_one_cancels_other','send_bracket_order',
+        'send_peg_order','send_algo_order','send_batch_orders'
+      ],
+      order_mgmt: [
+        'get_orders','get_open_orders','get_filled_orders','get_canceled_orders','get_order','cancel_order',
+        'cancel_all_orders','update_order','replace_order','get_order_status','get_order_fills','get_order_book',
+        'get_deal_list','get_today_orders','get_history_orders','wait_for_order','set_order_callback','get_order_id',
+        'get_order_value','get_order_volume','get_order_avg_price','get_order_reason','get_order_errors',
+        'batch_cancel_orders','hold_order_until','split_order','get_pending_volume'
+      ],
+      risk: [
+        'set_stop_loss','set_take_profit','set_trailing_stop','set_max_drawdown','set_risk_limit',
+        'get_position_risk','get_account_risk','get_portfolio_risk','set_position_limit','set_sector_exposure',
+        'set_single_stock_limit','set_leverage_limit','set_daily_loss_limit','set_order_size_limit','set_price_limit',
+        'check_risk_before_order','get_risk_events','enable_risk_guard','disable_risk_guard','set_risk_notify',
+        'get_var','get_expected_shortfall','get_beta','get_correlation_matrix','get_volatility','set_concentration_limit',
+        'set_turnover_limit'
+      ],
+      data: [
+        'get_current_data','get_price','get_prices','get_bars','get_minute_bars','get_tick_data','get_fundamentals',
+        'get_balance_sheet','get_income_statement','get_cash_flow','get_valuation','get_industry','get_concept',
+        'get_index_components','get_sector_stocks','get_all_securities','get_security_info','get_history_data',
+        'get_dividend','get_split','get_rights_issue','get_money_flow','get_margin_data','get_future_contracts',
+        'get_option_chain','get_etf_list','get_index_list','get_macro_data','get_news','get_announcement'
+      ],
+      backtest: [
+        'run_daily','run_weekly','run_monthly','run_once','record','log','log_info','log_warn','log_error',
+        'set_benchmark','set_slippage','set_commission','set_tax','get_backtest_results','get_returns',
+        'get_cumulative_returns','get_sharpe','get_max_drawdown','get_volatility','get_alpha','get_beta_metric',
+        'get_sortino','get_calmar','get_win_rate','get_profit_loss_ratio','get_trade_list','get_daily_returns',
+        'plot_returns','plot_drawdowns','print_report'
+      ],
+      indicator: [
+        'ta_macd','ta_rsi','ta_bollinger','ta_sma','ta_ema','ta_wma','ta_kdj','ta_cci','ta_atr','ta_obv',
+        'ta_adx','ta_dmi','ta_momentum','ta_roc','ta_williams_r','ta_stochastic','ta_psar','ta_ichimoku',
+        'ta_fibonacci_retracement','ta_volume_profile','ta_vwap','ta_trix','ta_tema','ta_dema','ta_cmo','ta_mfi',
+        'ta_aroon','ta_ultimate_oscillator','ta_balance_of_power','ta_chaikin_oscillator','ta_keltner_channel'
+      ],
+      processing: [
+        'rolling_mean','rolling_std','rolling_max','rolling_min','rolling_sum','rolling_count','rolling_corr',
+        'rolling_cov','pct_change','diff','cumsum','cumprod','normalize','standardize','zscore','rank','quantile',
+        'fillna','dropna','resample','interpolate','clip','winsorize','detrend','seasonal_decompose','fft',
+        'apply_filter','cross_sectional_rank','time_series_split','train_test_split','build_features'
+      ]
+    };
+
+    const explicitDesc = {
+      get_trading_days: '返回指定日期区间内的全部交易日列表',
+      is_trading_day: '判断给定日期是否为交易日',
+      next_trading_day: '返回指定日期之后的第 n 个交易日',
+      order_target_value: '将目标证券持仓市值调整至指定金额',
+      order_target_percent: '将目标证券持仓比例调整至指定百分比',
+      get_current_data: '获取当前时刻的实时行情快照',
+      set_stop_loss: '为持仓设置止损价或止损比例',
+      get_price: '获取指定证券的历史价格序列',
+      run_daily: '按日频率运行策略回调函数',
+      ta_macd: '计算 MACD 指标（异同移动平均线）',
+      rolling_mean: '计算滚动窗口均值'
+    };
+
+    function inferDescription(catId, name) {
+      if (explicitDesc[name]) return explicitDesc[name];
+      const actionMap = {
+        get: '获取', set: '设置', is: '判断', check: '检查', send: '发送', run: '运行',
+        close: '平仓', cancel: '撤销', update: '更新', replace: '替换', wait: '等待',
+        enable: '启用', disable: '关闭', record: '记录', plot: '绘制', print: '打印',
+        build: '构建', apply: '应用', cross_sectional: '计算横截面', time_series: '时间序列'
+      };
+      const parts = name.split('_');
+      const prefix = parts[0];
+      const verb = actionMap[prefix] || '调用';
+      const label = catMap[catId].name;
+      if (name.startsWith('ta_')) return `计算技术指标 ${name.slice(3).toUpperCase()}`;
+      if (name.startsWith('get_') || name.startsWith('is_')) return `${verb} ${label} 相关数据：${name}`;
+      return `${verb}${label}接口：${name}`;
+    }
+
+    function p(name, type, required, desc, def) {
+      const param = { name, type, required, desc };
+      if (def !== undefined) param.default = def;
+      return param;
+    }
+
+    function inferParams(catId, name) {
+      const sec = p('security', 'str', true, '证券代码，如 000001.XSHE');
+      const date = p('date', 'str', true, '日期，格式 YYYY-MM-DD');
+      const start = p('start_date', 'str', true, '开始日期');
+      const end = p('end_date', 'str', true, '结束日期');
+
+      if (catId === 'calendar') {
+        if (name.startsWith('is_')) return [date];
+        if (name.includes('next_') || name.includes('previous_') || name.includes('offset') || name.includes('roll'))
+          return [date, p('n', 'int', false, '偏移交易日数量', 1)];
+        if (name.includes('range') || name.includes('days') || name.includes('dates') || name.includes('between') || name.includes('count') || name.includes('quarter') || name.includes('year'))
+          return [start, end, p('exchange', 'str', false, '交易所代码', 'SSE')];
+        if (name.includes('sessions') || name.includes('open_time') || name.includes('close_time') || name.includes('auction'))
+          return [p('exchange', 'str', false, '交易所代码', 'SSE'), p('date', 'str', false, '日期，默认当天', 'None')];
+        if (name.includes('index') || name.includes('week') || name.includes('month'))
+          return [date, p('exchange', 'str', false, '交易所代码', 'SSE')];
+        return [date];
+      }
+
+      if (catId === 'order') {
+        if (name === 'order_target_value') return [sec, p('value', 'float', true, '目标持仓市值'), p('limit_price', 'float', false, '限价', 'None'), p('style', 'OrderStyle', false, '订单风格', 'MarketOrder')];
+        if (name === 'order_target_percent') return [sec, p('percent', 'float', true, '目标持仓比例 0-1'), p('limit_price', 'float', false, '限价', 'None'), p('style', 'OrderStyle', false, '订单风格', 'MarketOrder')];
+        if (name.includes('target')) return [sec, p('target', 'float', true, '目标值'), p('limit_price', 'float', false, '限价', 'None')];
+        if (name === 'order_value') return [sec, p('value', 'float', true, '下单金额'), p('limit_price', 'float', false, '限价', 'None'), p('style', 'OrderStyle', false, '订单风格', 'MarketOrder')];
+        if (name === 'order_percent') return [sec, p('percent', 'float', true, '账户资金比例 0-1'), p('limit_price', 'float', false, '限价', 'None')];
+        if (name === 'buy' || name === 'sell') return [sec, p('amount', 'int', true, '下单数量'), p('limit_price', 'float', false, '限价', 'None')];
+        if (name.includes('limit')) return [sec, p('amount', 'int', true, '下单数量'), p('limit_price', 'float', true, '限价')];
+        if (name.includes('market')) return [sec, p('amount', 'int', true, '下单数量')];
+        if (name.includes('stop_limit')) return [sec, p('amount', 'int', true, '下单数量'), p('stop_price', 'float', true, '触发价'), p('limit_price', 'float', true, '限价')];
+        if (name.includes('stop')) return [sec, p('amount', 'int', true, '下单数量'), p('stop_price', 'float', true, '触发价')];
+        if (['order_iceberg','order_twap','order_vwap','order_pov'].includes(name)) return [sec, p('total_amount', 'int', true, '总下单量'), p('params', 'dict', false, '算法参数', '{}')];
+        if (name === 'close_all_positions') return [p('security', 'str', false, '限定证券，为空则全部平仓', 'None')];
+        if (name === 'close_position') return [sec];
+        if (name.includes('reduce') || name.includes('add')) return [sec, p('amount', 'int', true, '调整数量')];
+        if (name.includes('basket') || name.includes('batch')) return [p('orders', 'List[dict]', true, '订单列表'), p('timeout', 'int', false, '超时秒数', 60)];
+        if (name === 'send_one_cancels_other') return [p('orders', 'List[dict]', true, '订单列表')];
+        if (name === 'send_bracket_order') return [sec, p('amount', 'int', true, '数量'), p('entry_price', 'float', true, '入场价'), p('stop_price', 'float', true, '止损价'), p('profit_price', 'float', true, '止盈价')];
+        return [sec, p('amount', 'int', true, '下单数量'), p('limit_price', 'float', false, '限价', 'None'), p('style', 'OrderStyle', false, '订单风格', 'MarketOrder')];
+      }
+
+      if (catId === 'order_mgmt') {
+        if (name === 'get_order' || name === 'cancel_order' || name === 'get_order_status' || name === 'get_order_fills' || name === 'wait_for_order' || name === 'hold_order_until')
+          return [p('order_id', 'str', true, '订单ID')];
+        if (['get_orders','get_open_orders','get_filled_orders','get_canceled_orders','get_today_orders','get_history_orders'].includes(name))
+          return [p('status', 'str', false, '订单状态过滤', 'None'), p('security', 'str', false, '证券过滤', 'None'), p('start', 'str', false, '开始日期', 'None'), p('end', 'str', false, '结束日期', 'None')];
+        if (name === 'cancel_all_orders') return [p('security', 'str', false, '限定证券', 'None')];
+        if (name === 'update_order' || name === 'replace_order') return [p('order_id', 'str', true, '订单ID'), p('params', 'dict', true, '更新参数')];
+        if (name === 'set_order_callback') return [p('callback', 'Callable', true, '回调函数')];
+        if (name === 'get_order_book') return [sec, p('limit', 'int', false, '档位数', 5)];
+        if (name === 'get_deal_list' || name === 'get_order_errors') return [p('order_id', 'str', false, '订单ID', 'None')];
+        if (name === 'batch_cancel_orders') return [p('order_ids', 'List[str]', true, '订单ID列表')];
+        if (name === 'split_order') return [p('order_id', 'str', true, '订单ID'), p('slices', 'int', true, '拆单笔数')];
+        return [p('order_id', 'str', true, '订单ID')];
+      }
+
+      if (catId === 'risk') {
+        if (name === 'set_stop_loss') return [sec, p('percent', 'float', false, '止损比例', 0.05), p('price', 'float', false, '止损价', 'None')];
+        if (name === 'set_take_profit') return [sec, p('percent', 'float', false, '止盈比例', 0.10), p('price', 'float', false, '止盈价', 'None')];
+        if (name === 'set_trailing_stop') return [sec, p('trailing_pct', 'float', true, '回撤触发比例')];
+        if (name === 'set_max_drawdown') return [p('max_dd', 'float', true, '最大回撤阈值 0-1')];
+        if (name === 'set_risk_limit') return [p('name', 'str', true, '风控项名称'), p('limit', 'float', true, '限额')];
+        if (name === 'set_position_limit') return [sec, p('max_amount', 'int', true, '最大持仓数量')];
+        if (name === 'set_sector_exposure') return [p('sector', 'str', true, '行业代码'), p('max_percent', 'float', true, '最大行业暴露比例')];
+        if (name === 'set_single_stock_limit') return [sec, p('max_percent', 'float', true, '最大个股仓位比例')];
+        if (name === 'set_leverage_limit') return [p('max_leverage', 'float', true, '最大杠杆倍数')];
+        if (name === 'set_daily_loss_limit') return [p('max_loss', 'float', true, '单日最大亏损金额')];
+        if (name === 'set_order_size_limit') return [p('max_amount', 'int', true, '单笔最大数量')];
+        if (name === 'set_price_limit') return [sec, p('price_range', 'float', true, '价格偏离比例')];
+        if (name === 'set_concentration_limit') return [p('max_percent', 'float', true, '持仓集中度上限')];
+        if (name === 'set_turnover_limit') return [p('max_turnover', 'float', true, '日换手率上限')];
+        if (name === 'check_risk_before_order') return [sec, p('amount', 'int', true, '下单数量'), p('price', 'float', true, '下单价格')];
+        if (name === 'get_var' || name === 'get_expected_shortfall') return [p('returns', 'Series', true, '收益率序列'), p('confidence', 'float', false, '置信水平', 0.95), p('window', 'int', false, '滚动窗口', 252)];
+        if (name === 'get_beta') return [sec, p('benchmark', 'str', true, '基准代码'), p('window', 'int', false, '窗口', 252)];
+        if (name === 'get_correlation_matrix') return [p('securities', 'List[str]', true, '证券列表'), p('window', 'int', false, '窗口', 252)];
+        if (name === 'get_volatility') return [p('returns', 'Series', true, '收益率序列'), p('window', 'int', false, '窗口', 20)];
+        if (name === 'get_risk_events') return [p('start', 'str', false, '开始日期', 'None'), p('end', 'str', false, '结束日期', 'None')];
+        if (name.startsWith('get_')) return [sec];
+        return [sec, p('value', 'float', true, '风控阈值')];
+      }
+
+      if (catId === 'data') {
+        if (name === 'get_current_data') return [sec, p('fields', 'List[str]', false, '字段列表', 'None')];
+        if (name === 'get_price' || name === 'get_prices') return [sec, p('start_date', 'str', true, '开始日期'), p('end_date', 'str', true, '结束日期'), p('frequency', 'str', false, '频率', '1d'), p('fields', 'List[str]', false, '字段', "['close']")];
+        if (name === 'get_bars' || name === 'get_minute_bars') return [sec, p('count', 'int', true, 'K线数量'), p('unit', 'str', false, '周期', '1m')];
+        if (name === 'get_tick_data') return [sec, p('date', 'str', true, '日期'), p('limit', 'int', false, '最大条数', 1000)];
+        if (['get_fundamentals','get_balance_sheet','get_income_statement','get_cash_flow','get_valuation'].includes(name))
+          return [sec, p('fields', 'List[str]', false, '财务字段', 'None'), p('date', 'str', false, '报告期', 'None'), p('count', 'int', false, '期数', 1)];
+        if (name === 'get_industry' || name === 'get_concept') return [p('security', 'str', false, '证券代码', 'None'), p('code', 'str', false, '行业/概念代码', 'None')];
+        if (['get_index_components','get_sector_stocks','get_all_securities','get_etf_list','get_index_list'].includes(name))
+          return [p('code', 'str', false, '指数/板块代码', 'None'), p('date', 'str', false, '日期', 'None')];
+        if (name === 'get_security_info') return [sec];
+        if (name === 'get_history_data') return [sec, p('fields', 'List[str]', true, '字段列表'), p('count', 'int', false, '条数', 60)];
+        if (['get_dividend','get_split','get_rights_issue'].includes(name)) return [sec, p('start_date', 'str', true, '开始日期'), p('end_date', 'str', true, '结束日期')];
+        if (name === 'get_money_flow' || name === 'get_margin_data') return [sec, p('count', 'int', false, '条数', 60)];
+        if (name === 'get_future_contracts' || name === 'get_option_chain') return [p('underlying', 'str', true, '标的代码'), p('date', 'str', false, '日期', 'None')];
+        if (['get_macro_data','get_news','get_announcement'].includes(name)) return [p('start', 'str', false, '开始日期', 'None'), p('end', 'str', false, '结束日期', 'None'), p('limit', 'int', false, '最大条数', 100)];
+        return [sec, p('count', 'int', false, '条数', 20)];
+      }
+
+      if (catId === 'backtest') {
+        if (['run_daily','run_weekly','run_monthly'].includes(name)) return [p('func', 'Callable', true, '回调函数'), p('time', 'str', false, '运行时间', '9:30'), p('reference_security', 'str', false, '参考标的', 'None')];
+        if (name === 'run_once') return [p('func', 'Callable', true, '回调函数')];
+        if (name === 'record') return [p('key', 'str', true, '记录键'), p('value', 'any', true, '记录值')];
+        if (['log','log_info','log_warn','log_error'].includes(name)) return [p('message', 'str', true, '日志内容')];
+        if (['set_benchmark','set_slippage','set_commission','set_tax'].includes(name)) return [p('value', 'float', true, '设置值')];
+        if (name === 'get_backtest_results') return [];
+        if (['get_sharpe','get_max_drawdown','get_volatility','get_alpha','get_beta_metric','get_sortino','get_calmar','get_win_rate','get_profit_loss_ratio'].includes(name))
+          return [p('returns', 'Series', false, '收益率序列', 'None')];
+        if (name === 'get_trade_list') return [];
+        if (name === 'get_daily_returns') return [];
+        if (name === 'plot_returns' || name === 'plot_drawdowns') return [p('ax', 'any', false, 'matplotlib 轴对象', 'None')];
+        return [];
+      }
+
+      if (catId === 'indicator') {
+        const close = p('close', 'Series', true, '收盘价序列');
+        const high = p('high', 'Series', true, '最高价序列');
+        const low = p('low', 'Series', true, '最低价序列');
+        const volume = p('volume', 'Series', true, '成交量序列');
+        if (name === 'ta_macd') return [close, p('fastperiod', 'int', false, '快线周期', 12), p('slowperiod', 'int', false, '慢线周期', 26), p('signalperiod', 'int', false, '信号周期', 9)];
+        if (name === 'ta_bollinger') return [close, p('timeperiod', 'int', false, '周期', 20), p('nbdevup', 'int', false, '上轨道数', 2), p('nbdevdn', 'int', false, '下轨道数', 2)];
+        if (name === 'ta_kdj') return [high, low, close, p('n', 'int', false, 'RSV周期', 9), p('m1', 'int', false, 'K平滑', 3), p('m2', 'int', false, 'D平滑', 3)];
+        if (name === 'ta_stochastic') return [high, low, close, p('fastk_period', 'int', false, 'K周期', 14), p('slowk_period', 'int', false, 'D周期', 3)];
+        if (name === 'ta_ichimoku') return [high, low, close];
+        if (name === 'ta_volume_profile') return [close, volume, p('bins', 'int', false, '分箱数', 20)];
+        if (name === 'ta_fibonacci_retracement') return [high, low];
+        if (name === 'ta_vwap') return [high, low, close, volume];
+        if (['ta_rsi','ta_cci','ta_momentum','ta_roc','ta_williams_r','ta_cmo','ta_mfi','ta_aroon','ta_ultimate_oscillator','ta_balance_of_power','ta_chaikin_oscillator'].includes(name)) {
+          const needHLO = ['ta_cci','ta_aroon','ta_ultimate_oscillator'];
+          if (needHLO.includes(name)) return [high, low, close, p('timeperiod', 'int', false, '周期', 14)];
+          if (name === 'ta_mfi') return [high, low, close, volume, p('timeperiod', 'int', false, '周期', 14)];
+          return [close, p('timeperiod', 'int', false, '周期', 14)];
+        }
+        if (name === 'ta_obv') return [close, volume];
+        if (name === 'ta_adx' || name === 'ta_dmi') return [high, low, close, p('timeperiod', 'int', false, '周期', 14)];
+        if (['ta_sma','ta_ema','ta_wma','ta_tema','ta_dema','ta_trix'].includes(name)) return [close, p('timeperiod', 'int', false, '周期', name.includes('trix') ? 15 : 20)];
+        if (name === 'ta_psar') return [high, low, p('acceleration', 'float', false, '加速因子', 0.02), p('maximum', 'float', false, '最大加速因子', 0.2)];
+        if (name === 'ta_atr') return [high, low, close, p('timeperiod', 'int', false, '周期', 14)];
+        if (name === 'ta_keltner_channel') return [high, low, close, p('timeperiod', 'int', false, '周期', 20)];
+        return [close, p('timeperiod', 'int', false, '周期', 14)];
+      }
+
+      if (catId === 'processing') {
+        const data = p('data', 'DataFrame|Series', true, '输入数据');
+        if (name.startsWith('rolling_')) return [data, p('window', 'int', false, '窗口大小', 20), p('min_periods', 'int', false, '最小周期', 'None')];
+        if (name === 'pct_change' || name === 'diff') return [data, p('periods', 'int', false, '差分/变化周期', 1)];
+        if (['cumsum','cumprod'].includes(name)) return [data];
+        if (['normalize','standardize','zscore','rank','quantile'].includes(name)) return [data, p('axis', 'int', false, '计算轴', 0)];
+        if (name === 'fillna') return [data, p('value', 'any', false, '填充值', 0)];
+        if (name === 'dropna') return [data, p('axis', 'int', false, '计算轴', 0)];
+        if (name === 'resample') return [data, p('rule', 'str', true, '重采样规则'), p('how', 'str', false, '聚合方式', 'last')];
+        if (name === 'interpolate') return [data, p('method', 'str', false, '插值方法', 'linear')];
+        if (name === 'clip') return [data, p('lower', 'float', false, '下限', 'None'), p('upper', 'float', false, '上限', 'None')];
+        if (name === 'winsorize') return [data, p('limits', 'tuple', false, '截尾比例', '(0.05, 0.05)')];
+        if (name === 'detrend') return [data, p('order', 'int', false, '趋势阶数', 1)];
+        if (name === 'seasonal_decompose') return [data, p('model', 'str', false, '分解模型', 'additive'), p('period', 'int', false, '周期长度', 252)];
+        if (name === 'fft') return [data];
+        if (name === 'apply_filter') return [data, p('filter_type', 'str', true, '滤波器类型'), p('window', 'int', true, '窗口')];
+        if (name === 'cross_sectional_rank') return [data, p('date_col', 'str', false, '日期列', 'date')];
+        if (name === 'time_series_split') return [data, p('n_splits', 'int', false, '折数', 5)];
+        if (name === 'train_test_split') return [p('X', 'DataFrame', true, '特征矩阵'), p('y', 'Series', true, '标签'), p('test_size', 'float', false, '测试集比例', 0.2)];
+        if (name === 'build_features') return [p('df', 'DataFrame', true, '原始数据'), p('feature_list', 'List[str]', true, '特征名列表')];
+        return [data];
+      }
+
+      return [];
+    }
+
+    function inferReturns(catId, name) {
+      const typeMap = {
+        calendar: { type: 'List[str]', desc: '日期列表或交易日信息' },
+        order: { type: 'Order', desc: '订单对象，包含订单ID与状态' },
+        order_mgmt: { type: 'Order|List[Order]', desc: '订单对象或订单列表' },
+        risk: { type: 'dict', desc: '风控指标或设置结果' },
+        data: { type: 'DataFrame', desc: '金融数据表' },
+        backtest: { type: 'any', desc: '回测结果、指标或 None' },
+        indicator: { type: 'DataFrame|Series', desc: '指标计算结果' },
+        processing: { type: 'DataFrame|Series', desc: '处理后的数据' }
+      };
+      if (name.startsWith('is_')) return { type: 'bool', desc: '判断结果' };
+      if (name.startsWith('set_')) return { type: 'None', desc: '无返回值' };
+      if (['run_daily','run_weekly','run_monthly','run_once','record','log','log_info','log_warn','log_error','set_benchmark','set_slippage','set_commission','set_tax','plot_returns','plot_drawdowns','print_report','enable_risk_guard','disable_risk_guard','set_risk_notify','set_order_callback','set_order_timeout','set_order_algo','close_all_positions'].includes(name))
+        return { type: 'None', desc: '无返回值' };
+      if (name === 'get_order_book') return { type: 'dict', desc: '盘口五档数据' };
+      if (name === 'get_security_info') return { type: 'dict', desc: '证券基本信息' };
+      if (name === 'get_var') return { type: 'float', desc: '风险价值' };
+      if (name === 'get_expected_shortfall') return { type: 'float', desc: '期望损失' };
+      if (name === 'get_beta' || name === 'get_volatility' || name === 'get_sharpe' || name === 'get_max_drawdown' || name === 'get_alpha' || name === 'get_sortino' || name === 'get_calmar' || name === 'get_win_rate' || name === 'get_profit_loss_ratio')
+        return { type: 'float', desc: '风险/绩效指标数值' };
+      if (name === 'check_risk_before_order') return { type: 'dict', desc: '风控检查结果' };
+      if (name === 'cancel_order') return { type: 'bool', desc: '是否撤销成功' };
+      return typeMap[catId] || { type: 'any', desc: '结果数据' };
+    }
+
+    function formatDefault(def) {
+      if (def === null || def === 'None') return 'None';
+      if (typeof def === 'boolean') return def ? 'True' : 'False';
+      if (typeof def === 'number') return String(def);
+      if (typeof def === 'string') return def.startsWith('[') || def.startsWith('{') || def.startsWith('(') ? def : "'" + def + "'";
+      return String(def);
+    }
+
+    function placeholder(type) {
+      switch(type) {
+        case 'str': return "'000001.XSHE'";
+        case 'int': return 100;
+        case 'float': return 0.05;
+        case 'bool': return 'True';
+        case 'List[str]': return "['close','volume']";
+        case 'List': return "['000001.XSHE']";
+        case 'dict': return '{}';
+        case 'DataFrame': return 'df';
+        case 'Series': return 's';
+        case 'ndarray': return 'arr';
+        case 'Order': return 'order';
+        case 'Callable': return 'handle_data';
+        case 'DataFrame|Series': return 'df';
+        default: return 'None';
+      }
+    }
+
+    function buildExample(name, params, short) {
+      const args = params.map(p => {
+        if (p.default !== undefined) return p.name + '=' + formatDefault(p.default);
+        return p.name + '=' + placeholder(p.type);
+      }).join(', ');
+      const call = name + '(' + args + ')';
+      if (short) return call;
+      return '# 示例调用\nresult = ' + call + '\nprint(result)';
+    }
+
+    const functions = [];
+    for (const catId in namesByCategory) {
+      namesByCategory[catId].forEach(name => {
+        const params = inferParams(catId, name);
+        const returns = inferReturns(catId, name);
+        functions.push({
+          id: catId + '--' + name,
+          category: catId,
+          name,
+          description: inferDescription(catId, name),
+          params,
+          returns,
+          example: buildExample(name, params, false)
+        });
+      });
+    }
+
+    // ===== UI state =====
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let selectedId = null;
+    let collapsed = {};
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightCode(code) {
+      let html = escapeHtml(code);
+      html = html.replace(/(#.*$)/gm, '<span class="code-comment">$1</span>');
+      html = html.replace(/('[^']*'|"[^"]*")/g, '<span class="code-string">$1</span>');
+      html = html.replace(/\b(def|return|import|from|as|for|in|if|else|elif|True|False|None|class|and|or|not|lambda|try|except|with|yield|pass|break|continue)\b/g, '<span class="code-keyword">$1</span>');
+      html = html.replace(/\b(print|len|range|list|dict|set|tuple|str|int|float|bool|abs|sum|max|min|round)\b/g, '<span class="code-builtin">$1</span>');
+      html = html.replace(/\b([A-Za-z_][A-Za-z0-9_]*)(?=\()/g, '<span class="code-func">$1</span>');
+      html = html.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="code-number">$1</span>');
+      return html;
+    }
+
+    function buildSignature(func) {
+      const args = func.params.map(p => {
+        let s = p.name + ': ' + p.type;
+        if (p.default !== undefined) s += ' = ' + formatDefault(p.default);
+        return s;
+      }).join(', ');
+      return func.name + '(' + args + ') -> ' + func.returns.type;
+    }
+
+    function filterFunctions() {
+      const q = searchQuery.trim().toLowerCase();
+      return functions.filter(f => {
+        const matchCat = activeCategory === 'all' || f.category === activeCategory;
+        if (!matchCat) return false;
+        if (!q) return true;
+        return f.name.toLowerCase().includes(q) || f.description.toLowerCase().includes(q) || catMap[f.category].name.includes(q);
+      });
+    }
+
+    function renderChips() {
+      const container = document.getElementById('category-chips');
+      const chips = [{ id: 'all', name: '全部' }, ...categories];
+      container.innerHTML = chips.map(c => {
+        const active = activeCategory === c.id;
+        return `<button data-cat="${c.id}" class="category-chip px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${active ? 'bg-primary text-primary-foreground border-primary' : 'bg-card border-border text-muted-foreground hover:border-primary hover:text-primary'}">${c.name}</button>`;
+      }).join('');
+    }
+
+    function renderCategoryNav() {
+      const nav = document.getElementById('category-nav');
+      const counts = {};
+      functions.forEach(f => { counts[f.category] = (counts[f.category] || 0) + 1; });
+      const items = [{ id: 'all', name: '全部函数', icon: 'layers' }, ...categories];
+      nav.innerHTML = items.map(c => {
+        const count = c.id === 'all' ? functions.length : (counts[c.id] || 0);
+        const active = activeCategory === c.id;
+        return `<button data-cat="${c.id}" class="cat-nav-item w-full flex items-center justify-between px-3 py-2 rounded-md text-sm transition-colors ${active ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-muted hover:text-foreground'}">
+          <span class="flex items-center gap-2"><i data-lucide="${c.icon || 'circle'}" class="w-4 h-4"></i> ${c.name}</span>
+          <span class="text-xs px-1.5 py-0.5 rounded bg-muted text-muted-foreground">${count}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function renderFunctionList() {
+      const list = document.getElementById('function-list');
+      const filtered = filterFunctions();
+      document.getElementById('total-count').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-muted-foreground text-sm"><i data-lucide="search-x" class="w-10 h-10 mb-3 opacity-40"></i><p>未找到匹配的函数</p></div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      const grouped = {};
+      filtered.forEach(f => { grouped[f.category] = grouped[f.category] || []; grouped[f.category].push(f); });
+
+      list.innerHTML = Object.keys(grouped).map(catId => {
+        const cat = catMap[catId];
+        const items = grouped[catId];
+        const isCollapsed = !!collapsed[catId];
+        return `<div class="mb-4 border border-border rounded-lg overflow-hidden bg-card" data-group="${catId}">
+          <button class="cat-header w-full flex items-center justify-between px-4 py-3 bg-surface hover:bg-surface-2 text-left transition-colors">
+            <div class="flex items-center gap-2">
+              <i data-lucide="chevron-down" class="w-4 h-4 text-muted-foreground transition-transform ${isCollapsed ? '-rotate-90' : ''}"></i>
+              <span class="font-medium text-sm">${cat.name}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-muted text-muted-foreground">${items.length}</span>
+            </div>
+          </button>
+          <div class="cat-body ${isCollapsed ? 'hidden' : ''}">
+            ${items.map(f => renderFunctionItem(f)).join('')}
+          </div>
+        </div>`;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderFunctionItem(f) {
+      const shortExample = buildExample(f.name, f.params, true);
+      const paramsText = f.params.map(p => p.name + (p.default !== undefined ? '?' : '')).join(', ') || '无';
+      const activeClass = selectedId === f.id ? 'active' : '';
+      return `<div class="func-item px-4 py-3 border-b border-border last:border-b-0 cursor-pointer transition-colors hover:bg-surface-2 ${activeClass}" data-id="${f.id}">
+        <div class="flex items-center gap-2 mb-1">
+          <i data-lucide="code" class="w-4 h-4 text-primary"></i>
+          <code class="font-mono text-sm font-semibold text-foreground">${f.name}</code>
+          <span class="ml-auto text-xs px-2 py-0.5 rounded bg-muted text-muted-foreground font-mono">${f.returns.type}</span>
+        </div>
+        <p class="text-sm text-muted-foreground line-clamp-1 mb-1">${f.description}</p>
+        <div class="text-xs text-muted-foreground mb-2">参数：${paramsText}</div>
+        <pre class="text-xs bg-background border border-border rounded px-2 py-1 overflow-x-auto"><code>${highlightCode(shortExample)}</code></pre>
+      </div>`;
+    }
+
+    function renderDetail() {
+      const empty = document.getElementById('detail-empty');
+      const content = document.getElementById('detail-content');
+      if (!selectedId) {
+        empty.classList.remove('hidden');
+        content.classList.add('hidden');
+        return;
+      }
+      const f = functions.find(x => x.id === selectedId);
+      if (!f) return;
+      const cat = catMap[f.category];
+      const signature = buildSignature(f);
+      const paramsRows = f.params.map(p => `<tr class="border-b border-border last:border-b-0">
+        <td class="py-2 pr-4 font-mono text-sm text-primary align-top">${p.name}</td>
+        <td class="py-2 pr-4 text-xs text-muted-foreground align-top">${p.type}${p.required ? '' : ' <span class="text-primary">可选</span>'}</td>
+        <td class="py-2 text-sm text-muted-foreground align-top">${p.desc}${p.default !== undefined ? ' <span class="text-xs font-mono text-foreground">默认: ' + formatDefault(p.default) + '</span>' : ''}</td>
+      </tr>`).join('');
+
+      content.innerHTML = `<div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-xs px-2 py-0.5 rounded bg-primary/10 text-primary font-medium">${cat.name}</span>
+        </div>
+        <h2 class="text-xl font-semibold font-mono mb-1">${f.name}</h2>
+        <p class="text-sm text-muted-foreground mb-5">${f.description}</p>
+
+        <div class="mb-5">
+          <div class="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">函数签名</div>
+          <pre class="bg-background border border-border rounded-md p-3 overflow-x-auto text-sm"><code>${highlightCode(signature)}</code></pre>
+        </div>
+
+        <div class="mb-5">
+          <div class="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">参数</div>
+          <div class="border border-border rounded-md overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-surface">
+                  <th class="py-2 px-3 text-xs font-medium text-muted-foreground">名称</th>
+                  <th class="py-2 px-3 text-xs font-medium text-muted-foreground">类型</th>
+                  <th class="py-2 px-3 text-xs font-medium text-muted-foreground">说明</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                ${paramsRows || '<tr><td colspan="3" class="py-3 px-3 text-sm text-muted-foreground">无参数</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mb-5">
+          <div class="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">返回值</div>
+          <div class="text-sm"><span class="font-mono text-primary">${f.returns.type}</span><span class="text-muted-foreground"> — ${f.returns.desc}</span></div>
+        </div>
+
+        <div>
+          <div class="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">示例代码</div>
+          <pre class="bg-background border border-border rounded-md p-3 overflow-x-auto text-sm"><code>${highlightCode(f.example)}</code></pre>
+        </div>
+      </div>`;
+
+      empty.classList.add('hidden');
+      content.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function bindEvents() {
+      document.getElementById('category-chips').addEventListener('click', e => {
+        const chip = e.target.closest('.category-chip');
+        if (!chip) return;
+        activeCategory = chip.dataset.cat;
+        renderChips();
+        renderCategoryNav();
+        renderFunctionList();
+      });
+
+      document.getElementById('category-nav').addEventListener('click', e => {
+        const item = e.target.closest('.cat-nav-item');
+        if (!item) return;
+        activeCategory = item.dataset.cat;
+        renderChips();
+        renderCategoryNav();
+        renderFunctionList();
+      });
+
+      document.getElementById('search-input').addEventListener('input', e => {
+        searchQuery = e.target.value;
+        renderFunctionList();
+      });
+
+      document.getElementById('function-list').addEventListener('click', e => {
+        const header = e.target.closest('.cat-header');
+        if (header) {
+          const group = header.closest('[data-group]');
+          const catId = group.dataset.group;
+          collapsed[catId] = !collapsed[catId];
+          const body = group.querySelector('.cat-body');
+          const icon = header.querySelector('[data-lucide="chevron-down"]');
+          body.classList.toggle('hidden');
+          icon.classList.toggle('-rotate-90');
+          return;
+        }
+        const item = e.target.closest('.func-item');
+        if (item) {
+          selectedId = item.dataset.id;
+          document.querySelectorAll('.func-item').forEach(el => el.classList.remove('active'));
+          item.classList.add('active');
+          renderDetail();
+        }
+      });
+    }
+
+    function init() {
+      renderChips();
+      renderCategoryNav();
+      renderFunctionList();
+      renderDetail();
+      bindEvents();
+      lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    [data-icon] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      background-color: currentColor;
+    }
+
+    /* Page-specific styles */
+    .line-clamp-1 {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .code-keyword { color: var(--code-keyword); }
+    .code-string { color: var(--code-string); }
+    .code-comment { color: var(--code-comment); font-style: italic; }
+    .code-number { color: var(--code-number); }
+    .code-func { color: var(--code-func); }
+    .code-builtin { color: var(--code-builtin); }
+
+    pre code { white-space: pre-wrap; word-break: break-word; }
+
+    .func-item.active { background-color: var(--quant-surface-2); border-left: 3px solid var(--quant-primary); }
+
+    /* Custom scrollbar for code-heavy panels */
+    .custom-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: var(--quant-border); border-radius: 4px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: var(--code-scrollbar-thumb-hover); }
+  </style>
+</body>
+</html>
+

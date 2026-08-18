@@ -1,0 +1,51 @@
+{
+  "success": true,
+  "check": "all",
+  "errors": [],
+  "warnings": [],
+  "artifact": {
+    "designFiles": [
+      "quant-trading-teaching-platform.design"
+    ],
+    "registeredPages": [
+      "pages/backtest-report-enhanced.html",
+      "pages/backtest-report.html",
+      "pages/factor-analysis-report.html",
+      "pages/factor-library-enhanced.html",
+      "pages/factor-library.html",
+      "pages/function-toolbox.html",
+      "pages/index.html",
+      "pages/manual-trading.html",
+      "pages/market-quotes-futures.html",
+      "pages/market-quotes.html",
+      "pages/performance-portfolio.html",
+      "pages/simulated-trading.html",
+      "pages/strategy-editor.html",
+      "pages/strategy-generator.html",
+      "pages/strategy-ranking.html",
+      "pages/teacher-grading.html"
+    ],
+    "registeredImages": [],
+    "pageFiles": [
+      "pages/backtest-report-enhanced.html",
+      "pages/backtest-report.html",
+      "pages/factor-analysis-report.html",
+      "pages/factor-library-enhanced.html",
+      "pages/factor-library.html",
+      "pages/function-toolbox.html",
+      "pages/index.html",
+      "pages/manual-trading.html",
+      "pages/market-quotes-futures.html",
+      "pages/market-quotes.html",
+      "pages/performance-portfolio.html",
+      "pages/simulated-trading.html",
+      "pages/strategy-editor.html",
+      "pages/strategy-generator.html",
+      "pages/strategy-ranking.html",
+      "pages/teacher-grading.html"
+    ],
+    "assetFiles": []
+  },
+  "restoreFinalGateEvidence": null,
+  "finalResponseEvidence": null
+}

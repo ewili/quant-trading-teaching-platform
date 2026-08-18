@@ -1,0 +1,984 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师考核评分</title>
+    <style id="theme-vars">
+/* Quant Trading Teaching Platform — Brand Tokens */
+/* Professional finance terminal aesthetic: cool neutral + deep indigo brand */
+
+:root {
+  /* Base surfaces */
+  --quant-background: #0b0c10;
+  --quant-foreground: #f1f5f9;
+  --quant-card: #11131a;
+  --quant-card-foreground: #f1f5f9;
+  --quant-popover: #151922;
+  --quant-popover-foreground: #f1f5f9;
+
+  /* Brand */
+  --quant-primary: #3b5bdb;
+  --quant-primary-foreground: #ffffff;
+
+  /* Muted */
+  --quant-muted: #1a1d28;
+  --quant-muted-foreground: #94a3b8;
+
+  /* Borders / inputs */
+  --quant-border: #2a3042;
+  --quant-input: #1a1d28;
+  --quant-ring: #3b5bdb;
+
+  /* Radius */
+  --quant-radius-small: 4px;
+  --quant-radius-medium: 8px;
+  --quant-radius-large: 12px;
+
+  /* Extended semantic surface */
+  --quant-surface: #151922;
+  --quant-surface-2: #1e2230;
+  --quant-ink: #f1f5f9;
+  --quant-ink-2: #94a3b8;
+  --quant-ink-3: #64748b;
+  --quant-line: #2a3042;
+
+  /* Data / status hues */
+  --state-success: #22c55e;
+  --state-warning: #f59e0b;
+  --state-error: #ef4444;
+  --state-info: #3b82f6;
+
+  /* Finance-specific accent tints */
+  --quant-up: #22c55e;
+  --quant-down: #ef4444;
+
+  /* Typography */
+  --font-sans: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, monospace;
+
+  /* Spacing */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 80px;
+
+  /* Shadows */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 1px rgba(0, 0, 0, 0.03);
+  --shadow-2: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 24px 60px -20px rgba(0, 0, 0, 0.60);
+}
+
+/* Light mode override (kept for completeness; project defaults to dark) */
+:root[data-theme="light"] {
+  --quant-background: #f8fafc;
+  --quant-foreground: #0f172a;
+  --quant-card: #ffffff;
+  --quant-card-foreground: #0f172a;
+  --quant-popover: #ffffff;
+  --quant-popover-foreground: #0f172a;
+  --quant-muted: #f1f5f9;
+  --quant-muted-foreground: #64748b;
+  --quant-border: #e2e8f0;
+  --quant-input: #ffffff;
+  --quant-surface: #ffffff;
+  --quant-surface-2: #f1f5f9;
+  --quant-ink: #0f172a;
+  --quant-ink-2: #475569;
+  --quant-ink-3: #94a3b8;
+  --quant-line: #e2e8f0;
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
+  --shadow-2: 0 8px 24px -8px rgba(15, 23, 42, 0.18);
+  --shadow-3: 0 24px 60px -20px rgba(15, 23, 42, 0.30);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--quant-background);
+    color: var(--quant-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--quant-background);
+    color: var(--quant-foreground);
+    line-height: 1.6;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+    </style>
+    
+  <script>
+    window.addEventListener('error', function (e) {
+      if (e && e.message && e.message.includes && e.message.includes('cross-origin frame')) {
+        e.preventDefault();
+        return false;
+      }
+    });
+  </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--quant-background);
+    --color-foreground: var(--quant-foreground);
+    --color-card: var(--quant-card);
+    --color-card-foreground: var(--quant-card-foreground);
+    --color-popover: var(--quant-popover);
+    --color-popover-foreground: var(--quant-popover-foreground);
+    --color-primary: var(--quant-primary);
+    --color-primary-foreground: var(--quant-primary-foreground);
+    --color-muted: var(--quant-muted);
+    --color-muted-foreground: var(--quant-muted-foreground);
+    --color-border: var(--quant-border);
+    --color-input: var(--quant-input);
+    --color-ring: var(--quant-ring);
+    --radius-sm: var(--quant-radius-small);
+    --radius-md: var(--quant-radius-medium);
+    --radius-lg: var(--quant-radius-large);
+  }
+  @layer base {
+    body { background: var(--quant-background); color: var(--quant-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--quant-background); }
+      .text-background { color: var(--quant-background); }
+      .border-background { border-color: var(--quant-background); }
+      .ring-background { --tw-ring-color: var(--quant-background); }
+      .bg-foreground { background-color: var(--quant-foreground); }
+      .text-foreground { color: var(--quant-foreground); }
+      .border-foreground { border-color: var(--quant-foreground); }
+      .ring-foreground { --tw-ring-color: var(--quant-foreground); }
+      .bg-card { background-color: var(--quant-card); }
+      .text-card { color: var(--quant-card); }
+      .border-card { border-color: var(--quant-card); }
+      .ring-card { --tw-ring-color: var(--quant-card); }
+      .bg-card-foreground { background-color: var(--quant-card-foreground); }
+      .text-card-foreground { color: var(--quant-card-foreground); }
+      .border-card-foreground { border-color: var(--quant-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--quant-card-foreground); }
+      .bg-popover { background-color: var(--quant-popover); }
+      .text-popover { color: var(--quant-popover); }
+      .border-popover { border-color: var(--quant-popover); }
+      .ring-popover { --tw-ring-color: var(--quant-popover); }
+      .bg-popover-foreground { background-color: var(--quant-popover-foreground); }
+      .text-popover-foreground { color: var(--quant-popover-foreground); }
+      .border-popover-foreground { border-color: var(--quant-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--quant-popover-foreground); }
+      .bg-primary { background-color: var(--quant-primary); }
+      .text-primary { color: var(--quant-primary); }
+      .border-primary { border-color: var(--quant-primary); }
+      .ring-primary { --tw-ring-color: var(--quant-primary); }
+      .bg-primary-foreground { background-color: var(--quant-primary-foreground); }
+      .text-primary-foreground { color: var(--quant-primary-foreground); }
+      .border-primary-foreground { border-color: var(--quant-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--quant-primary-foreground); }
+      .bg-muted { background-color: var(--quant-muted); }
+      .text-muted { color: var(--quant-muted); }
+      .border-muted { border-color: var(--quant-muted); }
+      .ring-muted { --tw-ring-color: var(--quant-muted); }
+      .bg-muted-foreground { background-color: var(--quant-muted-foreground); }
+      .text-muted-foreground { color: var(--quant-muted-foreground); }
+      .border-muted-foreground { border-color: var(--quant-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--quant-muted-foreground); }
+      .bg-border { background-color: var(--quant-border); }
+      .text-border { color: var(--quant-border); }
+      .border-border { border-color: var(--quant-border); }
+      .ring-border { --tw-ring-color: var(--quant-border); }
+      .bg-input { background-color: var(--quant-input); }
+      .text-input { color: var(--quant-input); }
+      .border-input { border-color: var(--quant-input); }
+      .ring-input { --tw-ring-color: var(--quant-input); }
+      .bg-ring { background-color: var(--quant-ring); }
+      .text-ring { color: var(--quant-ring); }
+      .border-ring { border-color: var(--quant-ring); }
+      .ring-ring { --tw-ring-color: var(--quant-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+<style id="critical-layout">
+  .quant-shell { display: flex; min-height: 100vh; flex-direction: column; }
+  .quant-top-header { position: fixed; inset: 0 0 auto 0; height: 64px; z-index: 50; }
+  .quant-sidebar { position: fixed; top: 64px; left: 0; bottom: 0; width: 240px; overflow-y: auto; z-index: 40; }
+  .quant-main { margin-left: 240px; margin-top: 64px; min-height: calc(100vh - 64px); }
+  @media (max-width: 1024px) {
+    .quant-sidebar { display: none; }
+    .quant-main { margin-left: 0; }
+  }
+</style>
+<header class="quant-top-header bg-card/95 border-b border-border flex items-center px-4 backdrop-blur-sm">
+  <a href="./index.html" class="w-60 flex items-center gap-2 shrink-0">
+    <i data-lucide="bar-chart-2" class="w-6 h-6 text-primary"></i>
+    <span class="font-semibold text-lg tracking-tight">量化教学平台</span>
+  </a>
+  <div class="flex-1 px-4">
+    <div class="relative max-w-xl">
+      <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground"></i>
+      <input type="text" placeholder="搜索标的、因子、策略..." class="w-full bg-input border border-border rounded-md pl-9 pr-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
+    </div>
+  </div>
+  <div class="flex items-center gap-3">
+    <button class="relative p-2 rounded-md hover:bg-muted transition-colors" aria-label="通知">
+      <i data-lucide="bell" class="w-5 h-5"></i>
+      <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
+    </button>
+    <div class="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">U</div>
+  </div>
+</header>
+<aside class="quant-sidebar bg-card border-r border-border p-3">
+  <nav class="space-y-1" aria-label="主导航">
+    <a href="./index.html" id="nav-index" data-dom-id="nav-index" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="layout-dashboard" class="w-4 h-4"></i> 工作台
+    </a>
+    <a href="./factor-library.html" id="nav-factor-library" data-dom-id="nav-factor-library" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="database" class="w-4 h-4"></i> 因子库
+    </a>
+    <a href="./strategy-editor.html" id="nav-strategy-editor" data-dom-id="nav-strategy-editor" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="code-2" class="w-4 h-4"></i> 策略编辑器
+    </a>
+    <a href="./strategy-generator.html" id="nav-strategy-generator" data-dom-id="nav-strategy-generator" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="wand-2" class="w-4 h-4"></i> 策略生成器
+    </a>
+    <a href="./market-quotes.html" id="nav-market-quotes" data-dom-id="nav-market-quotes" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="line-chart" class="w-4 h-4"></i> 实时行情
+    </a>
+    <a href="./backtest-report.html" id="nav-backtest-report" data-dom-id="nav-backtest-report" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="bar-chart-3" class="w-4 h-4"></i> 回测报告
+    </a>
+    <a href="./simulated-trading.html" id="nav-simulated-trading" data-dom-id="nav-simulated-trading" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="play-circle" class="w-4 h-4"></i> 模拟交易
+    </a>
+    <a href="./strategy-ranking.html" id="nav-strategy-ranking" data-dom-id="nav-strategy-ranking" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="trophy" class="w-4 h-4"></i> 策略排行
+    </a>
+    <a href="./performance-portfolio.html" id="nav-performance-portfolio" data-dom-id="nav-performance-portfolio" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="pie-chart" class="w-4 h-4"></i> 绩效/持仓
+    </a>
+    <a href="./teacher-grading.html" id="nav-teacher-grading" data-dom-id="nav-teacher-grading" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium bg-primary/10 text-primary hover:bg-primary/15 transition-colors">
+      <i data-lucide="clipboard-check" class="w-4 h-4"></i> 教师考核评分
+    </a>
+    <a href="./function-toolbox.html" id="nav-function-toolbox" data-dom-id="nav-function-toolbox" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="toolbox" class="w-4 h-4"></i> API 函数工具箱
+    </a>
+    <a href="./factor-analysis-report.html" id="nav-factor-analysis-report" data-dom-id="nav-factor-analysis-report" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="file-bar-chart" class="w-4 h-4"></i> 单因子分析报告
+    </a></nav>
+</aside>
+<main class="quant-main p-6">
+  <!-- Page header -->
+  <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+    <div>
+      <h1 class="text-2xl font-semibold text-foreground">教师考核评分</h1>
+      <p class="text-sm text-muted-foreground mt-1">对学员量化策略回测结果进行综合评分与评语反馈</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <div class="relative" data-ui-dropdown>
+        <button data-ui-dropdown-toggle class="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-card border border-border text-sm text-foreground hover:bg-muted transition-colors">
+          <i data-lucide="users" class="w-4 h-4 text-muted-foreground"></i>
+          <span id="class-label">2024 量化投资一班</span>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-muted-foreground"></i>
+        </button>
+        <div data-ui-dropdown-menu class="hidden absolute right-0 mt-2 w-56 bg-card border border-border rounded-lg shadow-2 z-50 py-1">
+          <button class="class-option w-full text-left px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors" data-class="2024 量化投资一班">2024 量化投资一班</button>
+          <button class="class-option w-full text-left px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors" data-class="2024 量化投资二班">2024 量化投资二班</button>
+          <button class="class-option w-full text-left px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors" data-class="2023 金融工程班">2023 金融工程班</button>
+        </div>
+      </div>
+      <div class="relative" data-ui-dropdown>
+        <button data-ui-dropdown-toggle class="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-card border border-border text-sm text-foreground hover:bg-muted transition-colors">
+          <i data-lucide="file-text" class="w-4 h-4 text-muted-foreground"></i>
+          <span id="assignment-label">作业：双均线动量策略</span>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-muted-foreground"></i>
+        </button>
+        <div data-ui-dropdown-menu class="hidden absolute right-0 mt-2 w-56 bg-card border border-border rounded-lg shadow-2 z-50 py-1">
+          <button class="assignment-option w-full text-left px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors" data-assignment="作业：双均线动量策略">作业：双均线动量策略</button>
+          <button class="assignment-option w-full text-left px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors" data-assignment="作业：多因子选股模型">作业：多因子选股模型</button>
+          <button class="assignment-option w-full text-left px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors" data-assignment="作业：波动率突破策略">作业：波动率突破策略</button>
+        </div>
+      </div>
+      <button id="btn-export-grades" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-card border border-border text-sm font-medium text-foreground hover:bg-muted transition-colors">
+        <i data-lucide="download" class="w-4 h-4"></i> 导出成绩
+      </button>
+    </div>
+  </section>
+
+  <!-- Summary cards -->
+  <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+    <div class="bg-card border border-border rounded-lg p-5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm text-muted-foreground">平均收益</span>
+        <i data-lucide="trending-up" class="w-4 h-4 text-muted-foreground"></i>
+      </div>
+      <div class="text-2xl font-bold font-mono text-[var(--quant-up)]" id="avg-return">+24.63%</div>
+      <p class="text-xs text-muted-foreground mt-2">基于 10 份已提交回测</p>
+    </div>
+    <div class="bg-card border border-border rounded-lg p-5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm text-muted-foreground">平均夏普</span>
+        <i data-lucide="activity" class="w-4 h-4 text-muted-foreground"></i>
+      </div>
+      <div class="text-2xl font-bold font-mono text-foreground" id="avg-sharpe">1.42</div>
+      <p class="text-xs text-muted-foreground mt-2">年化无风险利率 2%</p>
+    </div>
+    <div class="bg-card border border-border rounded-lg p-5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm text-muted-foreground">提交人数</span>
+        <i data-lucide="users" class="w-4 h-4 text-muted-foreground"></i>
+      </div>
+      <div class="text-2xl font-bold font-mono text-foreground" id="submitted-count">10 / 12</div>
+      <p class="text-xs text-muted-foreground mt-2">班级总人数 12 人</p>
+    </div>
+    <div class="bg-card border border-border rounded-lg p-5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm text-muted-foreground">待评人数</span>
+        <i data-lucide="clipboard-list" class="w-4 h-4 text-muted-foreground"></i>
+      </div>
+      <div class="text-2xl font-bold font-mono text-[var(--state-warning)]" id="pending-count">4</div>
+      <p class="text-xs text-muted-foreground mt-2">含未评分与待完善</p>
+    </div>
+  </section>
+
+  <!-- Bulk action bar -->
+  <section class="bg-card border border-border rounded-lg p-4 mb-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <label class="inline-flex items-center gap-2 text-sm text-muted-foreground cursor-pointer">
+          <input type="checkbox" id="select-all" class="w-4 h-4 rounded border-border bg-input text-primary focus:ring-ring">
+          全选
+        </label>
+        <span class="text-sm text-muted-foreground" id="selected-count">已选择 0 人</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="btn-bulk-score" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
+          <i data-lucide="pen-tool" class="w-4 h-4"></i> 批量评分
+        </button>
+        <button id="btn-export-selected" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-card border border-border text-sm font-medium text-foreground hover:bg-muted transition-colors">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> 导出选中
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main content grid -->
+  <section class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+    <!-- Student strategy table -->
+    <div class="xl:col-span-2 bg-card border border-border rounded-lg overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-border">
+        <h2 class="text-base font-semibold text-foreground">学生策略列表</h2>
+        <div class="flex items-center gap-2">
+          <span class="text-xs px-2 py-1 rounded-md bg-muted text-muted-foreground cursor-pointer hover:text-foreground" data-filter="all">全部</span>
+          <span class="text-xs px-2 py-1 rounded-md border border-border text-muted-foreground cursor-pointer hover:text-foreground" data-filter="pending">待评</span>
+          <span class="text-xs px-2 py-1 rounded-md border border-border text-muted-foreground cursor-pointer hover:text-foreground" data-filter="scored">已评</span>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm" id="grading-table">
+          <thead class="bg-muted text-muted-foreground">
+            <tr>
+              <th class="text-left px-4 py-3 font-medium w-10">
+                <span class="sr-only">选择</span>
+              </th>
+              <th class="text-left px-4 py-3 font-medium">学生姓名</th>
+              <th class="text-left px-4 py-3 font-medium">学号</th>
+              <th class="text-left px-4 py-3 font-medium">策略名称</th>
+              <th class="text-right px-4 py-3 font-medium">回测收益</th>
+              <th class="text-right px-4 py-3 font-medium">最大回撤</th>
+              <th class="text-right px-4 py-3 font-medium">夏普比率</th>
+              <th class="text-right px-4 py-3 font-medium">胜率</th>
+              <th class="text-right px-4 py-3 font-medium">评分</th>
+              <th class="text-center px-4 py-3 font-medium">状态</th>
+              <th class="text-center px-4 py-3 font-medium">操作</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border" id="grading-tbody">
+            <tr class="hover:bg-muted/40 transition-colors" data-student='{"name":"陈一凡","id":"2024010101","strategy":"双均线动量策略","return":31.24,"drawdown":-8.56,"sharpe":1.68,"winRate":56.3,"score":88,"status":"scored","comment":"策略逻辑清晰，止盈止损设置合理。"}'>
+              <td class="px-4 py-3"><input type="checkbox" class="student-checkbox w-4 h-4 rounded border-border bg-input text-primary focus:ring-ring"></td>
+              <td class="px-4 py-3 font-medium text-foreground">陈一凡</td>
+              <td class="px-4 py-3 text-muted-foreground font-mono">2024010101</td>
+              <td class="px-4 py-3 text-foreground">双均线动量策略</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-up)]">+31.24%</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-down)]">-8.56%</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">1.68</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">56.3%</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground score-cell">88</td>
+              <td class="px-4 py-3 text-center"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--quant-up)]/10 text-[var(--quant-up)]">已评</span></td>
+              <td class="px-4 py-3 text-center"><button class="score-row-btn inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"><i data-lucide="pen-line" class="w-3 h-3"></i> 评分</button></td>
+            </tr>
+            <tr class="hover:bg-muted/40 transition-colors" data-student='{"name":"林思远","id":"2024010102","strategy":"双均线动量策略","return":18.72,"drawdown":-12.34,"sharpe":1.12,"winRate":48.6,"score":null,"status":"pending","comment":""}'>
+              <td class="px-4 py-3"><input type="checkbox" class="student-checkbox w-4 h-4 rounded border-border bg-input text-primary focus:ring-ring"></td>
+              <td class="px-4 py-3 font-medium text-foreground">林思远</td>
+              <td class="px-4 py-3 text-muted-foreground font-mono">2024010102</td>
+              <td class="px-4 py-3 text-foreground">双均线动量策略</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-up)]">+18.72%</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-down)]">-12.34%</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">1.12</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">48.6%</td>
+              <td class="px-4 py-3 text-right font-mono text-muted-foreground score-cell">—</td>
+              <td class="px-4 py-3 text-center"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--state-warning)]/10 text-[var(--state-warning)]">待评</span></td>
+              <td class="px-4 py-3 text-center"><button class="score-row-btn inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"><i data-lucide="pen-line" class="w-3 h-3"></i> 评分</button></td>
+            </tr>
+            <tr class="hover:bg-muted/40 transition-colors" data-student='{"name":"王浩然","id":"2024010103","strategy":"双均线动量策略","return":27.56,"drawdown":-9.82,"sharpe":1.55,"winRate":54.2,"score":85,"status":"scored","comment":"参数优化充分，但仓位管理可再细化。"}'>
+              <td class="px-4 py-3"><input type="checkbox" class="student-checkbox w-4 h-4 rounded border-border bg-input text-primary focus:ring-ring"></td>
+              <td class="px-4 py-3 font-medium text-foreground">王浩然</td>
+              <td class="px-4 py-3 text-muted-foreground font-mono">2024010103</td>
+              <td class="px-4 py-3 text-foreground">双均线动量策略</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-up)]">+27.56%</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-down)]">-9.82%</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">1.55</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">54.2%</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground score-cell">85</td>
+              <td class="px-4 py-3 text-center"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--quant-up)]/10 text-[var(--quant-up)]">已评</span></td>
+              <td class="px-4 py-3 text-center"><button class="score-row-btn inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"><i data-lucide="pen-line" class="w-3 h-3"></i> 评分</button></td>
+            </tr>
+            <tr class="hover:bg-muted/40 transition-colors" data-student='{"name":"张梓涵","id":"2024010104","strategy":"双均线动量策略","return":14.38,"drawdown":-15.67,"sharpe":0.86,"winRate":45.1,"score":null,"status":"pending","comment":""}'>
+              <td class="px-4 py-3"><input type="checkbox" class="student-checkbox w-4 h-4 rounded border-border bg-input text-primary focus:ring-ring"></td>
+              <td class="px-4 py-3 font-medium text-foreground">张梓涵</td>
+              <td class="px-4 py-3 text-muted-foreground font-mono">2024010104</td>
+              <td class="px-4 py-3 text-foreground">双均线动量策略</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-up)]">+14.38%</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-down)]">-15.67%</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">0.86</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">45.1%</td>
+              <td class="px-4 py-3 text-right font-mono text-muted-foreground score-cell">—</td>
+              <td class="px-4 py-3 text-center"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--state-warning)]/10 text-[var(--state-warning)]">待评</span></td>
+              <td class="px-4 py-3 text-center"><button class="score-row-btn inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"><i data-lucide="pen-line" class="w-3 h-3"></i> 评分</button></td>
+            </tr>
+            <tr class="hover:bg-muted/40 transition-colors" data-student='{"name":"刘子轩","id":"2024010105","strategy":"双均线动量策略","return":22.91,"drawdown":-10.45,"sharpe":1.33,"winRate":51.8,"score":82,"status":"scored","comment":"收益稳定性较好，建议增加市场环境过滤。"}'>
+              <td class="px-4 py-3"><input type="checkbox" class="student-checkbox w-4 h-4 rounded border-border bg-input text-primary focus:ring-ring"></td>
+              <td class="px-4 py-3 font-medium text-foreground">刘子轩</td>
+              <td class="px-4 py-3 text-muted-foreground font-mono">2024010105</td>
+              <td class="px-4 py-3 text-foreground">双均线动量策略</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-up)]">+22.91%</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-down)]">-10.45%</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">1.33</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">51.8%</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground score-cell">82</td>
+              <td class="px-4 py-3 text-center"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--quant-up)]/10 text-[var(--quant-up)]">已评</span></td>
+              <td class="px-4 py-3 text-center"><button class="score-row-btn inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"><i data-lucide="pen-line" class="w-3 h-3"></i> 评分</button></td>
+            </tr>
+            <tr class="hover:bg-muted/40 transition-colors" data-student='{"name":"赵雨桐","id":"2024010106","strategy":"双均线动量策略","return":35.67,"drawdown":-7.21,"sharpe":1.89,"winRate":58.4,"score":92,"status":"scored","comment":"表现优异，回撤控制出色，可作为课堂范例。"}'>
+              <td class="px-4 py-3"><input type="checkbox" class="student-checkbox w-4 h-4 rounded border-border bg-input text-primary focus:ring-ring"></td>
+              <td class="px-4 py-3 font-medium text-foreground">赵雨桐</td>
+              <td class="px-4 py-3 text-muted-foreground font-mono">2024010106</td>
+              <td class="px-4 py-3 text-foreground">双均线动量策略</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-up)]">+35.67%</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-down)]">-7.21%</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">1.89</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">58.4%</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground score-cell">92</td>
+              <td class="px-4 py-3 text-center"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--quant-up)]/10 text-[var(--quant-up)]">已评</span></td>
+              <td class="px-4 py-3 text-center"><button class="score-row-btn inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"><i data-lucide="pen-line" class="w-3 h-3"></i> 评分</button></td>
+            </tr>
+            <tr class="hover:bg-muted/40 transition-colors" data-student='{"name":"孙佳怡","id":"2024010107","strategy":"双均线动量策略","return":9.45,"drawdown":-18.92,"sharpe":0.52,"winRate":42.7,"score":null,"status":"pending","comment":""}'>
+              <td class="px-4 py-3"><input type="checkbox" class="student-checkbox w-4 h-4 rounded border-border bg-input text-primary focus:ring-ring"></td>
+              <td class="px-4 py-3 font-medium text-foreground">孙佳怡</td>
+              <td class="px-4 py-3 text-muted-foreground font-mono">2024010107</td>
+              <td class="px-4 py-3 text-foreground">双均线动量策略</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-up)]">+9.45%</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-down)]">-18.92%</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">0.52</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">42.7%</td>
+              <td class="px-4 py-3 text-right font-mono text-muted-foreground score-cell">—</td>
+              <td class="px-4 py-3 text-center"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--state-warning)]/10 text-[var(--state-warning)]">待评</span></td>
+              <td class="px-4 py-3 text-center"><button class="score-row-btn inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"><i data-lucide="pen-line" class="w-3 h-3"></i> 评分</button></td>
+            </tr>
+            <tr class="hover:bg-muted/40 transition-colors" data-student='{"name":"周明辉","id":"2024010108","strategy":"双均线动量策略","return":26.18,"drawdown":-11.05,"sharpe":1.46,"winRate":53.6,"score":84,"status":"scored","comment":"逻辑自洽，交易频率适中，报告撰写规范。"}'>
+              <td class="px-4 py-3"><input type="checkbox" class="student-checkbox w-4 h-4 rounded border-border bg-input text-primary focus:ring-ring"></td>
+              <td class="px-4 py-3 font-medium text-foreground">周明辉</td>
+              <td class="px-4 py-3 text-muted-foreground font-mono">2024010108</td>
+              <td class="px-4 py-3 text-foreground">双均线动量策略</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-up)]">+26.18%</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-down)]">-11.05%</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">1.46</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">53.6%</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground score-cell">84</td>
+              <td class="px-4 py-3 text-center"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--quant-up)]/10 text-[var(--quant-up)]">已评</span></td>
+              <td class="px-4 py-3 text-center"><button class="score-row-btn inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"><i data-lucide="pen-line" class="w-3 h-3"></i> 评分</button></td>
+            </tr>
+            <tr class="hover:bg-muted/40 transition-colors" data-student='{"name":"吴欣怡","id":"2024010109","strategy":"双均线动量策略","return":29.74,"drawdown":-8.93,"sharpe":1.61,"winRate":55.9,"score":87,"status":"scored","comment":"收益回撤比优秀，细节处理到位。"}'>
+              <td class="px-4 py-3"><input type="checkbox" class="student-checkbox w-4 h-4 rounded border-border bg-input text-primary focus:ring-ring"></td>
+              <td class="px-4 py-3 font-medium text-foreground">吴欣怡</td>
+              <td class="px-4 py-3 text-muted-foreground font-mono">2024010109</td>
+              <td class="px-4 py-3 text-foreground">双均线动量策略</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-up)]">+29.74%</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-down)]">-8.93%</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">1.61</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">55.9%</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground score-cell">87</td>
+              <td class="px-4 py-3 text-center"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--quant-up)]/10 text-[var(--quant-up)]">已评</span></td>
+              <td class="px-4 py-3 text-center"><button class="score-row-btn inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"><i data-lucide="pen-line" class="w-3 h-3"></i> 评分</button></td>
+            </tr>
+            <tr class="hover:bg-muted/40 transition-colors" data-student='{"name":"郑宇航","id":"2024010110","strategy":"双均线动量策略","return":16.82,"drawdown":-14.28,"sharpe":0.98,"winRate":47.3,"score":null,"status":"pending","comment":""}'>
+              <td class="px-4 py-3"><input type="checkbox" class="student-checkbox w-4 h-4 rounded border-border bg-input text-primary focus:ring-ring"></td>
+              <td class="px-4 py-3 font-medium text-foreground">郑宇航</td>
+              <td class="px-4 py-3 text-muted-foreground font-mono">2024010110</td>
+              <td class="px-4 py-3 text-foreground">双均线动量策略</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-up)]">+16.82%</td>
+              <td class="px-4 py-3 text-right font-mono text-[var(--quant-down)]">-14.28%</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">0.98</td>
+              <td class="px-4 py-3 text-right font-mono text-foreground">47.3%</td>
+              <td class="px-4 py-3 text-right font-mono text-muted-foreground score-cell">—</td>
+              <td class="px-4 py-3 text-center"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--state-warning)]/10 text-[var(--state-warning)]">待评</span></td>
+              <td class="px-4 py-3 text-center"><button class="score-row-btn inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"><i data-lucide="pen-line" class="w-3 h-3"></i> 评分</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Right column: scoring panel + chart -->
+    <div class="space-y-6">
+      <!-- Scoring panel -->
+      <div class="bg-card border border-border rounded-lg p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-base font-semibold text-foreground">评分面板</h2>
+          <span class="text-xs text-muted-foreground" id="scoring-target">未选择学生</span>
+        </div>
+        <div id="scoring-empty" class="text-center py-8">
+          <div class="w-12 h-12 rounded-full bg-muted text-muted-foreground flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="clipboard-check" class="w-6 h-6"></i>
+          </div>
+          <p class="text-sm text-muted-foreground">请在左侧选择学生进行评分</p>
+        </div>
+        <form id="scoring-form" class="hidden space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-muted-foreground mb-1.5">收益表现 (30%)</label>
+              <input type="number" min="0" max="30" value="24" class="score-input w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring" data-weight="0.30">
+            </div>
+            <div>
+              <label class="block text-xs text-muted-foreground mb-1.5">风险控制 (25%)</label>
+              <input type="number" min="0" max="25" value="20" class="score-input w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring" data-weight="0.25">
+            </div>
+            <div>
+              <label class="block text-xs text-muted-foreground mb-1.5">策略逻辑 (25%)</label>
+              <input type="number" min="0" max="25" value="20" class="score-input w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring" data-weight="0.25">
+            </div>
+            <div>
+              <label class="block text-xs text-muted-foreground mb-1.5">报告规范 (20%)</label>
+              <input type="number" min="0" max="20" value="18" class="score-input w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring" data-weight="0.20">
+            </div>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-md bg-muted/50">
+            <span class="text-sm text-muted-foreground">综合评分</span>
+            <span class="text-2xl font-bold font-mono text-primary" id="total-score">82</span>
+          </div>
+          <div>
+            <label class="block text-xs text-muted-foreground mb-1.5">评语</label>
+            <textarea id="score-comment" rows="5" placeholder="输入针对该学生策略的评语..." class="w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring resize-none"></textarea>
+          </div>
+          <div class="flex items-center gap-3 pt-2">
+            <button type="submit" id="btn-save-score" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
+              <i data-lucide="save" class="w-4 h-4"></i> 保存评分
+            </button>
+            <button type="button" id="btn-cancel-score" class="px-4 py-2 rounded-md bg-card border border-border text-sm font-medium text-foreground hover:bg-muted transition-colors">取消</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Performance distribution chart -->
+      <div class="bg-card border border-border rounded-lg p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-base font-semibold text-foreground">成绩分布</h2>
+          <span class="text-xs text-muted-foreground">综合评分区间</span>
+        </div>
+        <div class="h-56 w-full">
+          <canvas id="grade-distribution-chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Rubric -->
+      <div class="bg-card border border-border rounded-lg p-5">
+        <h2 class="text-base font-semibold text-foreground mb-4">评分标准</h2>
+        <ul class="space-y-3 text-sm">
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-[var(--quant-up)]/10 text-[var(--quant-up)] flex items-center justify-center text-xs font-medium shrink-0">A</span>
+            <div>
+              <p class="text-foreground font-medium">90 - 100 优秀</p>
+              <p class="text-xs text-muted-foreground">策略完整、逻辑严谨、风险控制好</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-medium shrink-0">B</span>
+            <div>
+              <p class="text-foreground font-medium">80 - 89 良好</p>
+              <p class="text-xs text-muted-foreground">策略有效，少量优化空间</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-[var(--state-warning)]/10 text-[var(--state-warning)] flex items-center justify-center text-xs font-medium shrink-0">C</span>
+            <div>
+              <p class="text-foreground font-medium">70 - 79 中等</p>
+              <p class="text-xs text-muted-foreground">基本达标，需改进逻辑或风控</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-[var(--quant-down)]/10 text-[var(--quant-down)] flex items-center justify-center text-xs font-medium shrink-0">D</span>
+            <div>
+              <p class="text-foreground font-medium">60 - 69 及格</p>
+              <p class="text-xs text-muted-foreground">存在明显缺陷，需重做</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Bulk scoring modal -->
+<div id="bulk-score-modal" class="ui-modal fixed inset-0 z-[60] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+  <div class="bg-card border border-border rounded-lg shadow-3 max-w-lg w-full p-5">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-lg font-semibold text-foreground">批量评分</h3>
+      <button data-ui-modal-close class="p-1 rounded-md hover:bg-muted text-muted-foreground transition-colors" aria-label="关闭">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <p class="text-sm text-muted-foreground mb-4">将为 <span id="bulk-count" class="text-foreground font-medium">0</span> 名选中学生应用相同评分维度。</p>
+    <div class="grid grid-cols-2 gap-4 mb-4">
+      <div>
+        <label class="block text-xs text-muted-foreground mb-1.5">收益表现 (30%)</label>
+        <input type="number" id="bulk-return" min="0" max="30" value="22" class="w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+      </div>
+      <div>
+        <label class="block text-xs text-muted-foreground mb-1.5">风险控制 (25%)</label>
+        <input type="number" id="bulk-risk" min="0" max="25" value="18" class="w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+      </div>
+      <div>
+        <label class="block text-xs text-muted-foreground mb-1.5">策略逻辑 (25%)</label>
+        <input type="number" id="bulk-logic" min="0" max="25" value="20" class="w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+      </div>
+      <div>
+        <label class="block text-xs text-muted-foreground mb-1.5">报告规范 (20%)</label>
+        <input type="number" id="bulk-report" min="0" max="20" value="17" class="w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+      </div>
+    </div>
+    <div class="mb-4">
+      <label class="block text-xs text-muted-foreground mb-1.5">统一评语</label>
+      <textarea id="bulk-comment" rows="3" placeholder="可留空，将追加到每位学生..." class="w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring resize-none"></textarea>
+    </div>
+    <div class="flex justify-end gap-3">
+      <button data-ui-modal-close class="px-4 py-2 rounded-md bg-card border border-border text-sm font-medium text-foreground hover:bg-muted transition-colors">取消</button>
+      <button id="btn-confirm-bulk" class="px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">确认批量评分</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/ui.js"></script>
+<script>
+  (function () {
+    'use strict';
+
+    lucide.createIcons();
+
+    const style = getComputedStyle(document.documentElement);
+    const token = {
+      primary: style.getPropertyValue('--quant-primary').trim(),
+      mutedForeground: style.getPropertyValue('--quant-muted-foreground').trim(),
+      up: style.getPropertyValue('--quant-up').trim(),
+      down: style.getPropertyValue('--quant-down').trim(),
+      border: style.getPropertyValue('--quant-border').trim(),
+      card: style.getPropertyValue('--quant-card').trim(),
+      foreground: style.getPropertyValue('--quant-foreground').trim(),
+      warning: style.getPropertyValue('--state-warning').trim()
+    };
+
+    // Student data state
+    const rows = Array.from(document.querySelectorAll('#grading-tbody tr'));
+    let selectedRows = [];
+    let activeRow = null;
+
+    function parseStudent(row) {
+      return JSON.parse(row.dataset.student || '{}');
+    }
+
+    function updateStudent(row, data) {
+      row.dataset.student = JSON.stringify(data);
+      const scoreCell = row.querySelector('.score-cell');
+      const statusCell = row.querySelector('td:nth-child(10) span');
+      if (data.score !== null && data.score !== undefined) {
+        scoreCell.textContent = data.score;
+        scoreCell.classList.remove('text-muted-foreground');
+        scoreCell.classList.add('text-foreground');
+        statusCell.textContent = '已评';
+        statusCell.className = 'inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--quant-up)]/10 text-[var(--quant-up)]';
+      } else {
+        scoreCell.textContent = '—';
+        scoreCell.classList.add('text-muted-foreground');
+        scoreCell.classList.remove('text-foreground');
+        statusCell.textContent = '待评';
+        statusCell.className = 'inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--state-warning)]/10 text-[var(--state-warning)]';
+      }
+      updateSummary();
+      renderGradeDistribution();
+    }
+
+    function updateSummary() {
+      const students = rows.map(parseStudent);
+      const submitted = students.length;
+      const scored = students.filter(s => s.score !== null && s.score !== undefined).length;
+      const pending = submitted - scored;
+      const avgReturn = students.reduce((sum, s) => sum + s.return, 0) / submitted;
+      const avgSharpe = students.reduce((sum, s) => sum + s.sharpe, 0) / submitted;
+      document.getElementById('avg-return').textContent = (avgReturn >= 0 ? '+' : '') + avgReturn.toFixed(2) + '%';
+      document.getElementById('avg-return').className = 'text-2xl font-bold font-mono ' + (avgReturn >= 0 ? 'text-[var(--quant-up)]' : 'text-[var(--quant-down)]');
+      document.getElementById('avg-sharpe').textContent = avgSharpe.toFixed(2);
+      document.getElementById('submitted-count').textContent = submitted + ' / 12';
+      document.getElementById('pending-count').textContent = pending;
+    }
+
+    function updateSelection() {
+      selectedRows = rows.filter(row => row.querySelector('.student-checkbox').checked);
+      document.getElementById('selected-count').textContent = '已选择 ' + selectedRows.length + ' 人';
+    }
+
+    // Checkbox handlers
+    document.getElementById('select-all').addEventListener('change', function () {
+      rows.forEach(row => { row.querySelector('.student-checkbox').checked = this.checked; });
+      updateSelection();
+    });
+
+    rows.forEach(row => {
+      row.querySelector('.student-checkbox').addEventListener('change', updateSelection);
+      row.querySelector('.score-row-btn').addEventListener('click', () => openScoringPanel(row));
+      row.addEventListener('click', (e) => {
+        if (e.target.tagName !== 'INPUT' && !e.target.closest('button')) {
+          const cb = row.querySelector('.student-checkbox');
+          cb.checked = !cb.checked;
+          updateSelection();
+        }
+      });
+    });
+
+    // Scoring panel
+    const scoringForm = document.getElementById('scoring-form');
+    const scoringEmpty = document.getElementById('scoring-empty');
+    const scoringTarget = document.getElementById('scoring-target');
+    const scoreInputs = scoringForm.querySelectorAll('.score-input');
+    const totalScoreEl = document.getElementById('total-score');
+    const scoreComment = document.getElementById('score-comment');
+
+    function calcTotal(inputs) {
+      return Array.from(inputs).reduce((sum, input) => {
+        const v = parseFloat(input.value) || 0;
+        return sum + v;
+      }, 0);
+    }
+
+    scoreInputs.forEach(input => {
+      input.addEventListener('input', () => {
+        totalScoreEl.textContent = Math.round(calcTotal(scoreInputs));
+      });
+    });
+
+    function openScoringPanel(row) {
+      activeRow = row;
+      const data = parseStudent(row);
+      scoringEmpty.classList.add('hidden');
+      scoringForm.classList.remove('hidden');
+      scoringTarget.textContent = data.name + ' (' + data.id + ')';
+      scoreComment.value = data.comment || '';
+      if (data.score !== null && data.score !== undefined) {
+        // Approximate distribution when score exists
+        scoreInputs[0].value = Math.round(data.score * 0.30);
+        scoreInputs[1].value = Math.round(data.score * 0.25);
+        scoreInputs[2].value = Math.round(data.score * 0.25);
+        scoreInputs[3].value = Math.round(data.score * 0.20);
+      } else {
+        scoreInputs.forEach(input => { input.value = Math.round(parseFloat(input.max) * 0.8); });
+      }
+      totalScoreEl.textContent = Math.round(calcTotal(scoreInputs));
+    }
+
+    document.getElementById('btn-cancel-score').addEventListener('click', () => {
+      activeRow = null;
+      scoringForm.classList.add('hidden');
+      scoringEmpty.classList.remove('hidden');
+      scoringTarget.textContent = '未选择学生';
+    });
+
+    scoringForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!activeRow) return;
+      const data = parseStudent(activeRow);
+      data.score = Math.round(calcTotal(scoreInputs));
+      data.comment = scoreComment.value.trim();
+      updateStudent(activeRow, data);
+      if (typeof QuantUI !== 'undefined') QuantUI.toast(data.name + ' 评分已保存：' + data.score, 'success');
+    });
+
+    // Bulk scoring modal
+    const bulkModal = document.getElementById('bulk-score-modal');
+    document.getElementById('btn-bulk-score').addEventListener('click', () => {
+      if (selectedRows.length === 0) {
+        if (typeof QuantUI !== 'undefined') QuantUI.toast('请先选择学生', 'warning');
+        return;
+      }
+      document.getElementById('bulk-count').textContent = selectedRows.length;
+      bulkModal.classList.remove('hidden');
+      bulkModal.classList.add('flex');
+    });
+
+    document.getElementById('btn-confirm-bulk').addEventListener('click', () => {
+      const returnScore = parseFloat(document.getElementById('bulk-return').value) || 0;
+      const riskScore = parseFloat(document.getElementById('bulk-risk').value) || 0;
+      const logicScore = parseFloat(document.getElementById('bulk-logic').value) || 0;
+      const reportScore = parseFloat(document.getElementById('bulk-report').value) || 0;
+      const total = Math.round(returnScore + riskScore + logicScore + reportScore);
+      const comment = document.getElementById('bulk-comment').value.trim();
+      selectedRows.forEach(row => {
+        const data = parseStudent(row);
+        data.score = total;
+        data.comment = comment ? comment : data.comment;
+        updateStudent(row, data);
+      });
+      bulkModal.classList.add('hidden');
+      bulkModal.classList.remove('flex');
+      if (typeof QuantUI !== 'undefined') QuantUI.toast('已完成 ' + selectedRows.length + ' 名学生的批量评分', 'success');
+    });
+
+    // Export grades
+    document.getElementById('btn-export-grades').addEventListener('click', () => {
+      if (typeof QuantUI !== 'undefined') QuantUI.toast('成绩导出中…', 'info');
+      setTimeout(() => {
+        if (typeof QuantUI !== 'undefined') QuantUI.toast('成绩已导出为 CSV', 'success');
+      }, 800);
+    });
+
+    document.getElementById('btn-export-selected').addEventListener('click', () => {
+      if (selectedRows.length === 0) {
+        if (typeof QuantUI !== 'undefined') QuantUI.toast('请先选择学生', 'warning');
+        return;
+      }
+      if (typeof QuantUI !== 'undefined') QuantUI.toast('已导出 ' + selectedRows.length + ' 名学生的成绩', 'success');
+    });
+
+    // Filters
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach(b => {
+          b.classList.remove('bg-muted', 'text-muted-foreground');
+          b.classList.add('border', 'border-border', 'text-muted-foreground');
+        });
+        btn.classList.remove('border', 'border-border');
+        btn.classList.add('bg-muted', 'text-muted-foreground');
+        rows.forEach(row => {
+          const data = parseStudent(row);
+          if (filter === 'all' || data.status === filter) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Class / assignment dropdown labels
+    document.querySelectorAll('.class-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('class-label').textContent = btn.dataset.class;
+      });
+    });
+    document.querySelectorAll('.assignment-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('assignment-label').textContent = btn.dataset.assignment;
+      });
+    });
+
+    // Grade distribution chart
+    let gradeChart = null;
+    function renderGradeDistribution() {
+      const students = rows.map(parseStudent);
+      const bins = { '<60': 0, '60-69': 0, '70-79': 0, '80-89': 0, '90-100': 0, '待评': 0 };
+      students.forEach(s => {
+        if (s.score === null || s.score === undefined) bins['待评']++;
+        else if (s.score < 60) bins['<60']++;
+        else if (s.score < 70) bins['60-69']++;
+        else if (s.score < 80) bins['70-79']++;
+        else if (s.score < 90) bins['80-89']++;
+        else bins['90-100']++;
+      });
+      const labels = Object.keys(bins);
+      const data = Object.values(bins);
+      const colors = ['var(--quant-down)', 'rgba(239,68,68,0.70)', 'rgba(245,158,11,0.80)', 'rgba(59,91,219,0.70)', 'var(--quant-primary)', 'var(--quant-border)'];
+      if (gradeChart) gradeChart.destroy();
+      const ctx = document.getElementById('grade-distribution-chart').getContext('2d');
+      gradeChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: '学生数',
+            data: data,
+            backgroundColor: colors,
+            borderRadius: 4,
+            borderSkipped: false
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: token.card,
+              titleColor: token.foreground,
+              bodyColor: token.foreground,
+              borderColor: token.border,
+              borderWidth: 1
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: token.mutedForeground }
+            },
+            y: {
+              grid: { color: token.border },
+              ticks: { color: token.mutedForeground, stepSize: 1 }
+            }
+          }
+        }
+      });
+    }
+
+    // Initialize
+    updateSummary();
+    renderGradeDistribution();
+    lucide.createIcons();
+  })();
+</script>
+</body>
+</html>
+

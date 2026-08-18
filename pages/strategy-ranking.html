@@ -1,0 +1,898 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>策略排行</title>
+    <style id="theme-vars">
+/* Quant Trading Teaching Platform — Brand Tokens */
+/* Professional finance terminal aesthetic: cool neutral + deep indigo brand */
+
+:root {
+  /* Base surfaces */
+  --quant-background: #0b0c10;
+  --quant-foreground: #f1f5f9;
+  --quant-card: #11131a;
+  --quant-card-foreground: #f1f5f9;
+  --quant-popover: #151922;
+  --quant-popover-foreground: #f1f5f9;
+
+  /* Brand */
+  --quant-primary: #3b5bdb;
+  --quant-primary-foreground: #ffffff;
+
+  /* Muted */
+  --quant-muted: #1a1d28;
+  --quant-muted-foreground: #94a3b8;
+
+  /* Borders / inputs */
+  --quant-border: #2a3042;
+  --quant-input: #1a1d28;
+  --quant-ring: #3b5bdb;
+
+  /* Radius */
+  --quant-radius-small: 4px;
+  --quant-radius-medium: 8px;
+  --quant-radius-large: 12px;
+
+  /* Extended semantic surface */
+  --quant-surface: #151922;
+  --quant-surface-2: #1e2230;
+  --quant-ink: #f1f5f9;
+  --quant-ink-2: #94a3b8;
+  --quant-ink-3: #64748b;
+  --quant-line: #2a3042;
+
+  /* Data / status hues */
+  --state-success: #22c55e;
+  --state-warning: #f59e0b;
+  --state-error: #ef4444;
+  --state-info: #3b82f6;
+
+  /* Finance-specific accent tints */
+  --quant-up: #22c55e;
+  --quant-down: #ef4444;
+
+  /* Typography */
+  --font-sans: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, monospace;
+
+  /* Spacing */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 80px;
+
+  /* Shadows */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 1px rgba(0, 0, 0, 0.03);
+  --shadow-2: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 24px 60px -20px rgba(0, 0, 0, 0.60);
+}
+
+/* Light mode override (kept for completeness; project defaults to dark) */
+:root[data-theme="light"] {
+  --quant-background: #f8fafc;
+  --quant-foreground: #0f172a;
+  --quant-card: #ffffff;
+  --quant-card-foreground: #0f172a;
+  --quant-popover: #ffffff;
+  --quant-popover-foreground: #0f172a;
+  --quant-muted: #f1f5f9;
+  --quant-muted-foreground: #64748b;
+  --quant-border: #e2e8f0;
+  --quant-input: #ffffff;
+  --quant-surface: #ffffff;
+  --quant-surface-2: #f1f5f9;
+  --quant-ink: #0f172a;
+  --quant-ink-2: #475569;
+  --quant-ink-3: #94a3b8;
+  --quant-line: #e2e8f0;
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
+  --shadow-2: 0 8px 24px -8px rgba(15, 23, 42, 0.18);
+  --shadow-3: 0 24px 60px -20px rgba(15, 23, 42, 0.30);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--quant-background);
+    color: var(--quant-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--quant-background);
+    color: var(--quant-foreground);
+    line-height: 1.6;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+    </style>
+    
+  <script>
+    window.addEventListener('error', function (e) {
+      if (e && e.message && e.message.includes && e.message.includes('cross-origin frame')) {
+        e.preventDefault();
+        return false;
+      }
+    });
+  </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--quant-background);
+    --color-foreground: var(--quant-foreground);
+    --color-card: var(--quant-card);
+    --color-card-foreground: var(--quant-card-foreground);
+    --color-popover: var(--quant-popover);
+    --color-popover-foreground: var(--quant-popover-foreground);
+    --color-primary: var(--quant-primary);
+    --color-primary-foreground: var(--quant-primary-foreground);
+    --color-muted: var(--quant-muted);
+    --color-muted-foreground: var(--quant-muted-foreground);
+    --color-border: var(--quant-border);
+    --color-input: var(--quant-input);
+    --color-ring: var(--quant-ring);
+    --radius-sm: var(--quant-radius-small);
+    --radius-md: var(--quant-radius-medium);
+    --radius-lg: var(--quant-radius-large);
+  }
+  @layer base {
+    body { background: var(--quant-background); color: var(--quant-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--quant-background); }
+      .text-background { color: var(--quant-background); }
+      .border-background { border-color: var(--quant-background); }
+      .ring-background { --tw-ring-color: var(--quant-background); }
+      .bg-foreground { background-color: var(--quant-foreground); }
+      .text-foreground { color: var(--quant-foreground); }
+      .border-foreground { border-color: var(--quant-foreground); }
+      .ring-foreground { --tw-ring-color: var(--quant-foreground); }
+      .bg-card { background-color: var(--quant-card); }
+      .text-card { color: var(--quant-card); }
+      .border-card { border-color: var(--quant-card); }
+      .ring-card { --tw-ring-color: var(--quant-card); }
+      .bg-card-foreground { background-color: var(--quant-card-foreground); }
+      .text-card-foreground { color: var(--quant-card-foreground); }
+      .border-card-foreground { border-color: var(--quant-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--quant-card-foreground); }
+      .bg-popover { background-color: var(--quant-popover); }
+      .text-popover { color: var(--quant-popover); }
+      .border-popover { border-color: var(--quant-popover); }
+      .ring-popover { --tw-ring-color: var(--quant-popover); }
+      .bg-popover-foreground { background-color: var(--quant-popover-foreground); }
+      .text-popover-foreground { color: var(--quant-popover-foreground); }
+      .border-popover-foreground { border-color: var(--quant-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--quant-popover-foreground); }
+      .bg-primary { background-color: var(--quant-primary); }
+      .text-primary { color: var(--quant-primary); }
+      .border-primary { border-color: var(--quant-primary); }
+      .ring-primary { --tw-ring-color: var(--quant-primary); }
+      .bg-primary-foreground { background-color: var(--quant-primary-foreground); }
+      .text-primary-foreground { color: var(--quant-primary-foreground); }
+      .border-primary-foreground { border-color: var(--quant-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--quant-primary-foreground); }
+      .bg-muted { background-color: var(--quant-muted); }
+      .text-muted { color: var(--quant-muted); }
+      .border-muted { border-color: var(--quant-muted); }
+      .ring-muted { --tw-ring-color: var(--quant-muted); }
+      .bg-muted-foreground { background-color: var(--quant-muted-foreground); }
+      .text-muted-foreground { color: var(--quant-muted-foreground); }
+      .border-muted-foreground { border-color: var(--quant-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--quant-muted-foreground); }
+      .bg-border { background-color: var(--quant-border); }
+      .text-border { color: var(--quant-border); }
+      .border-border { border-color: var(--quant-border); }
+      .ring-border { --tw-ring-color: var(--quant-border); }
+      .bg-input { background-color: var(--quant-input); }
+      .text-input { color: var(--quant-input); }
+      .border-input { border-color: var(--quant-input); }
+      .ring-input { --tw-ring-color: var(--quant-input); }
+      .bg-ring { background-color: var(--quant-ring); }
+      .text-ring { color: var(--quant-ring); }
+      .border-ring { border-color: var(--quant-ring); }
+      .ring-ring { --tw-ring-color: var(--quant-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+<style id="critical-layout">
+  .quant-shell { display: flex; min-height: 100vh; flex-direction: column; }
+  .quant-top-header { position: fixed; inset: 0 0 auto 0; height: 64px; z-index: 50; }
+  .quant-sidebar { position: fixed; top: 64px; left: 0; bottom: 0; width: 240px; overflow-y: auto; z-index: 40; }
+  .quant-main { margin-left: 240px; margin-top: 64px; min-height: calc(100vh - 64px); }
+  @media (max-width: 1024px) {
+    .quant-sidebar { display: none; }
+    .quant-main { margin-left: 0; }
+  }
+</style>
+<header class="quant-top-header bg-card/95 border-b border-border flex items-center px-4 backdrop-blur-sm">
+  <a href="./index.html" class="w-60 flex items-center gap-2 shrink-0">
+    <i data-lucide="bar-chart-2" class="w-6 h-6 text-primary"></i>
+    <span class="font-semibold text-lg tracking-tight">量化教学平台</span>
+  </a>
+  <div class="flex-1 px-4">
+    <div class="relative max-w-xl">
+      <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground"></i>
+      <input type="text" placeholder="搜索标的、因子、策略..." class="w-full bg-input border border-border rounded-md pl-9 pr-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
+    </div>
+  </div>
+  <div class="flex items-center gap-3">
+    <button class="relative p-2 rounded-md hover:bg-muted transition-colors" aria-label="通知">
+      <i data-lucide="bell" class="w-5 h-5"></i>
+      <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
+    </button>
+    <div class="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">U</div>
+  </div>
+</header>
+<aside class="quant-sidebar bg-card border-r border-border p-3">
+  <nav class="space-y-1" aria-label="主导航">
+    <a href="./index.html" id="nav-index" data-dom-id="nav-index" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="layout-dashboard" class="w-4 h-4"></i> 工作台
+    </a>
+    <a href="./factor-library.html" id="nav-factor-library" data-dom-id="nav-factor-library" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="database" class="w-4 h-4"></i> 因子库
+    </a>
+    <a href="./strategy-editor.html" id="nav-strategy-editor" data-dom-id="nav-strategy-editor" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="code-2" class="w-4 h-4"></i> 策略编辑器
+    </a>
+    <a href="./strategy-generator.html" id="nav-strategy-generator" data-dom-id="nav-strategy-generator" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="wand-2" class="w-4 h-4"></i> 策略生成器
+    </a>
+    <a href="./market-quotes.html" id="nav-market-quotes" data-dom-id="nav-market-quotes" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="line-chart" class="w-4 h-4"></i> 实时行情
+    </a>
+    <a href="./backtest-report.html" id="nav-backtest-report" data-dom-id="nav-backtest-report" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="bar-chart-3" class="w-4 h-4"></i> 回测报告
+    </a>
+    <a href="./simulated-trading.html" id="nav-simulated-trading" data-dom-id="nav-simulated-trading" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="play-circle" class="w-4 h-4"></i> 模拟交易
+    </a>
+    <a href="./strategy-ranking.html" id="nav-strategy-ranking" data-dom-id="nav-strategy-ranking" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium bg-primary/10 text-primary hover:bg-primary/15 transition-colors">
+      <i data-lucide="trophy" class="w-4 h-4"></i> 策略排行
+    </a>
+    <a href="./performance-portfolio.html" id="nav-performance-portfolio" data-dom-id="nav-performance-portfolio" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="pie-chart" class="w-4 h-4"></i> 绩效/持仓
+    </a>
+    <a href="./teacher-grading.html" id="nav-teacher-grading" data-dom-id="nav-teacher-grading" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="clipboard-check" class="w-4 h-4"></i> 教师考核评分
+    </a>
+    <a href="./function-toolbox.html" id="nav-function-toolbox" data-dom-id="nav-function-toolbox" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="toolbox" class="w-4 h-4"></i> API 函数工具箱
+    </a>
+    <a href="./factor-analysis-report.html" id="nav-factor-analysis-report" data-dom-id="nav-factor-analysis-report" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="file-bar-chart" class="w-4 h-4"></i> 单因子分析报告
+    </a></nav>
+</aside>
+<main class="quant-main p-6">
+  <div class="mb-6">
+    <h1 class="text-2xl font-semibold tracking-tight text-foreground">策略绩效排行榜</h1>
+    <p class="text-sm text-muted-foreground mt-1">基于回测与模拟交易数据的多维度策略排名</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+    <div class="bg-card border border-border rounded-lg p-4">
+      <div class="text-sm text-muted-foreground">上榜策略数</div>
+      <div class="text-2xl font-semibold text-foreground mt-1">128</div>
+      <div class="text-xs text-muted-foreground mt-1">较上月 +12</div>
+    </div>
+    <div class="bg-card border border-border rounded-lg p-4">
+      <div class="text-sm text-muted-foreground">平均累计收益</div>
+      <div class="text-2xl font-semibold text-[var(--quant-up)] mt-1">+18.42%</div>
+      <div class="text-xs text-muted-foreground mt-1">年化基准 6.0%</div>
+    </div>
+    <div class="bg-card border border-border rounded-lg p-4">
+      <div class="text-sm text-muted-foreground">最佳策略</div>
+      <div class="text-lg font-semibold text-foreground mt-1">动量趋势增强 V3</div>
+      <div class="text-xs text-[var(--quant-up)] mt-1">累计收益 +62.8%</div>
+    </div>
+  </div>
+
+  <div id="ranking-filter" class="bg-card border border-border rounded-lg p-4 mb-6">
+    <div class="flex flex-col lg:flex-row gap-4 lg:items-center justify-between">
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-2">
+          <span class="text-sm text-muted-foreground">周期</span>
+          <select id="period-select" class="bg-input border border-border rounded-md px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
+            <option>本周</option>
+            <option>本月</option>
+            <option>本学期</option>
+            <option>本年</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-sm text-muted-foreground">时间范围</span>
+          <select id="range-select" class="bg-input border border-border rounded-md px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
+            <option>全部</option>
+            <option>近3个月</option>
+            <option>近6个月</option>
+            <option>近1年</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-sm text-muted-foreground">排序</span>
+          <div id="sort-group" class="inline-flex rounded-md border border-border overflow-hidden">
+            <button type="button" data-sort="return" class="sort-btn px-3 py-1.5 text-sm bg-primary text-primary-foreground">累计收益</button>
+            <button type="button" data-sort="sharpe" class="sort-btn px-3 py-1.5 text-sm text-muted-foreground hover:bg-muted transition-colors">夏普</button>
+            <button type="button" data-sort="winrate" class="sort-btn px-3 py-1.5 text-sm text-muted-foreground hover:bg-muted transition-colors">胜率</button>
+            <button type="button" data-sort="drawdown" class="sort-btn px-3 py-1.5 text-sm text-muted-foreground hover:bg-muted transition-colors">回撤</button>
+          </div>
+        </div>
+      </div>
+      <div class="flex-1 lg:max-w-md">
+        <div class="relative">
+          <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground"></i>
+          <input id="strategy-search" type="text" placeholder="搜索策略或作者..." class="w-full bg-input border border-border rounded-md pl-9 pr-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+    <div class="xl:col-span-2 bg-card border border-border rounded-lg overflow-hidden">
+      <div class="px-4 py-3 border-b border-border flex items-center justify-between">
+        <h2 class="text-sm font-medium text-foreground">排行表格</h2>
+        <button class="text-xs text-primary hover:underline">导出数据</button>
+      </div>
+      <div id="ranking-table" class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-muted text-muted-foreground">
+            <tr>
+              <th class="px-4 py-2 text-left font-medium">排名</th>
+              <th class="px-4 py-2 text-left font-medium">策略名称</th>
+              <th class="px-4 py-2 text-left font-medium">作者</th>
+              <th class="px-4 py-2 text-right font-medium">累计收益率</th>
+              <th class="px-4 py-2 text-right font-medium">年化收益</th>
+              <th class="px-4 py-2 text-right font-medium">夏普比率</th>
+              <th class="px-4 py-2 text-right font-medium">最大回撤</th>
+              <th class="px-4 py-2 text-right font-medium">胜率</th>
+              <th class="px-4 py-2 text-left font-medium">最近交易时间</th>
+              <th class="px-4 py-2 text-center font-medium">对比</th>
+            </tr>
+          </thead>
+          <tbody id="ranking-tbody" class="divide-y divide-border">
+            <tr class="rank-row hover:bg-muted/50 transition-colors cursor-pointer" data-ui-modal-target="strategy-detail-modal" data-name="动量趋势增强 V3" data-author="张晨" data-return="62.80" data-annual="24.50" data-sharpe="2.18" data-drawdown="-8.40" data-winrate="68.5" data-date="2026-08-18 10:32" data-desc="基于价格动量与趋势跟踪的多头增强策略，结合成交量确认与移动止损机制，适合趋势明显的市场环境。">
+              <td class="px-4 py-3 text-foreground font-medium rank-cell">
+                <span class="inline-flex items-center gap-1.5"><i data-lucide="medal" class="w-4 h-4 rank-gold"></i> 1</span>
+              </td>
+              <td class="px-4 py-3 text-foreground">动量趋势增强 V3</td>
+              <td class="px-4 py-3 text-muted-foreground">张晨</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)] font-medium">+62.80%</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)]">+24.50%</td>
+              <td class="px-4 py-3 text-right text-foreground">2.18</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-down)]">-8.40%</td>
+              <td class="px-4 py-3 text-right text-foreground">68.5%</td>
+              <td class="px-4 py-3 text-muted-foreground">2026-08-18 10:32</td>
+              <td class="px-4 py-3 text-center">
+                <button type="button" class="compare-btn inline-flex items-center gap-1 px-2 py-1 rounded border border-border text-xs text-muted-foreground hover:bg-muted transition-colors" data-name="动量趋势增强 V3"><i data-lucide="plus" class="w-3 h-3"></i> 加入对比</button>
+              </td>
+            </tr>
+            <tr class="rank-row hover:bg-muted/50 transition-colors cursor-pointer" data-ui-modal-target="strategy-detail-modal" data-name="均值回归量化选股" data-author="李雨桐" data-return="51.30" data-annual="20.10" data-sharpe="1.94" data-drawdown="-6.20" data-winrate="64.2" data-date="2026-08-18 09:55" data-desc="利用统计套利思想，筛选短期偏离长期均值的标的，等待价格回归获取收益。">
+              <td class="px-4 py-3 text-foreground font-medium rank-cell">
+                <span class="inline-flex items-center gap-1.5"><i data-lucide="medal" class="w-4 h-4 rank-silver"></i> 2</span>
+              </td>
+              <td class="px-4 py-3 text-foreground">均值回归量化选股</td>
+              <td class="px-4 py-3 text-muted-foreground">李雨桐</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)] font-medium">+51.30%</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)]">+20.10%</td>
+              <td class="px-4 py-3 text-right text-foreground">1.94</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-down)]">-6.20%</td>
+              <td class="px-4 py-3 text-right text-foreground">64.2%</td>
+              <td class="px-4 py-3 text-muted-foreground">2026-08-18 09:55</td>
+              <td class="px-4 py-3 text-center">
+                <button type="button" class="compare-btn inline-flex items-center gap-1 px-2 py-1 rounded border border-border text-xs text-muted-foreground hover:bg-muted transition-colors" data-name="均值回归量化选股"><i data-lucide="plus" class="w-3 h-3"></i> 加入对比</button>
+              </td>
+            </tr>
+            <tr class="rank-row hover:bg-muted/50 transition-colors cursor-pointer" data-ui-modal-target="strategy-detail-modal" data-name="多因子行业轮动" data-author="王浩然" data-return="47.60" data-annual="18.80" data-sharpe="1.82" data-drawdown="-9.10" data-winrate="61.8" data-date="2026-08-17 15:28" data-desc="综合估值、盈利、动量等因子，动态配置强势行业，实现行业层面的 alpha 捕捉。">
+              <td class="px-4 py-3 text-foreground font-medium rank-cell">
+                <span class="inline-flex items-center gap-1.5"><i data-lucide="medal" class="w-4 h-4 rank-bronze"></i> 3</span>
+              </td>
+              <td class="px-4 py-3 text-foreground">多因子行业轮动</td>
+              <td class="px-4 py-3 text-muted-foreground">王浩然</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)] font-medium">+47.60%</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)]">+18.80%</td>
+              <td class="px-4 py-3 text-right text-foreground">1.82</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-down)]">-9.10%</td>
+              <td class="px-4 py-3 text-right text-foreground">61.8%</td>
+              <td class="px-4 py-3 text-muted-foreground">2026-08-17 15:28</td>
+              <td class="px-4 py-3 text-center">
+                <button type="button" class="compare-btn inline-flex items-center gap-1 px-2 py-1 rounded border border-border text-xs text-muted-foreground hover:bg-muted transition-colors" data-name="多因子行业轮动"><i data-lucide="plus" class="w-3 h-3"></i> 加入对比</button>
+              </td>
+            </tr>
+            <tr class="rank-row hover:bg-muted/50 transition-colors cursor-pointer" data-ui-modal-target="strategy-detail-modal" data-name="波动率套利策略" data-author="陈嘉明" data-return="39.20" data-annual="15.40" data-sharpe="1.65" data-drawdown="-5.70" data-winrate="59.3" data-date="2026-08-17 14:10" data-desc="通过期权或跨品种组合对冲方向性风险，赚取隐含波动率与实现波动率之间的价差。">
+              <td class="px-4 py-3 text-foreground font-medium rank-cell"><span class="pl-[2.75rem]">4</span></td>
+              <td class="px-4 py-3 text-foreground">波动率套利策略</td>
+              <td class="px-4 py-3 text-muted-foreground">陈嘉明</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)] font-medium">+39.20%</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)]">+15.40%</td>
+              <td class="px-4 py-3 text-right text-foreground">1.65</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-down)]">-5.70%</td>
+              <td class="px-4 py-3 text-right text-foreground">59.3%</td>
+              <td class="px-4 py-3 text-muted-foreground">2026-08-17 14:10</td>
+              <td class="px-4 py-3 text-center">
+                <button type="button" class="compare-btn inline-flex items-center gap-1 px-2 py-1 rounded border border-border text-xs text-muted-foreground hover:bg-muted transition-colors" data-name="波动率套利策略"><i data-lucide="plus" class="w-3 h-3"></i> 加入对比</button>
+              </td>
+            </tr>
+            <tr class="rank-row hover:bg-muted/50 transition-colors cursor-pointer" data-ui-modal-target="strategy-detail-modal" data-name="事件驱动 alpha" data-author="刘思远" data-return="34.80" data-annual="13.90" data-sharpe="1.51" data-drawdown="-10.30" data-winrate="57.6" data-date="2026-08-17 11:45" data-desc="围绕财报、分红、重组等事件构建事件日历，在事件窗口期捕捉超额收益。">
+              <td class="px-4 py-3 text-foreground font-medium rank-cell"><span class="pl-[2.75rem]">5</span></td>
+              <td class="px-4 py-3 text-foreground">事件驱动 alpha</td>
+              <td class="px-4 py-3 text-muted-foreground">刘思远</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)] font-medium">+34.80%</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)]">+13.90%</td>
+              <td class="px-4 py-3 text-right text-foreground">1.51</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-down)]">-10.30%</td>
+              <td class="px-4 py-3 text-right text-foreground">57.6%</td>
+              <td class="px-4 py-3 text-muted-foreground">2026-08-17 11:45</td>
+              <td class="px-4 py-3 text-center">
+                <button type="button" class="compare-btn inline-flex items-center gap-1 px-2 py-1 rounded border border-border text-xs text-muted-foreground hover:bg-muted transition-colors" data-name="事件驱动 alpha"><i data-lucide="plus" class="w-3 h-3"></i> 加入对比</button>
+              </td>
+            </tr>
+            <tr class="rank-row hover:bg-muted/50 transition-colors cursor-pointer" data-ui-modal-target="strategy-detail-modal" data-name="小市值价值精选" data-author="赵子轩" data-return="28.50" data-annual="11.20" data-sharpe="1.38" data-drawdown="-12.50" data-winrate="55.1" data-date="2026-08-16 16:00" data-desc="聚焦小市值低估值股票，结合盈利质量过滤，长期持有等待价值修复。">
+              <td class="px-4 py-3 text-foreground font-medium rank-cell"><span class="pl-[2.75rem]">6</span></td>
+              <td class="px-4 py-3 text-foreground">小市值价值精选</td>
+              <td class="px-4 py-3 text-muted-foreground">赵子轩</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)] font-medium">+28.50%</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)]">+11.20%</td>
+              <td class="px-4 py-3 text-right text-foreground">1.38</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-down)]">-12.50%</td>
+              <td class="px-4 py-3 text-right text-foreground">55.1%</td>
+              <td class="px-4 py-3 text-muted-foreground">2026-08-16 16:00</td>
+              <td class="px-4 py-3 text-center">
+                <button type="button" class="compare-btn inline-flex items-center gap-1 px-2 py-1 rounded border border-border text-xs text-muted-foreground hover:bg-muted transition-colors" data-name="小市值价值精选"><i data-lucide="plus" class="w-3 h-3"></i> 加入对比</button>
+              </td>
+            </tr>
+            <tr class="rank-row hover:bg-muted/50 transition-colors cursor-pointer" data-ui-modal-target="strategy-detail-modal" data-name="高股息防守组合" data-author="孙雅婷" data-return="21.40" data-annual="8.70" data-sharpe="1.22" data-drawdown="-4.30" data-winrate="58.9" data-date="2026-08-16 10:20" data-desc="优选连续分红且股息率较高的蓝筹标的，构建低波动、稳定现金流的防守型组合。">
+              <td class="px-4 py-3 text-foreground font-medium rank-cell"><span class="pl-[2.75rem]">7</span></td>
+              <td class="px-4 py-3 text-foreground">高股息防守组合</td>
+              <td class="px-4 py-3 text-muted-foreground">孙雅婷</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)] font-medium">+21.40%</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)]">+8.70%</td>
+              <td class="px-4 py-3 text-right text-foreground">1.22</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-down)]">-4.30%</td>
+              <td class="px-4 py-3 text-right text-foreground">58.9%</td>
+              <td class="px-4 py-3 text-muted-foreground">2026-08-16 10:20</td>
+              <td class="px-4 py-3 text-center">
+                <button type="button" class="compare-btn inline-flex items-center gap-1 px-2 py-1 rounded border border-border text-xs text-muted-foreground hover:bg-muted transition-colors" data-name="高股息防守组合"><i data-lucide="plus" class="w-3 h-3"></i> 加入对比</button>
+              </td>
+            </tr>
+            <tr class="rank-row hover:bg-muted/50 transition-colors cursor-pointer" data-ui-modal-target="strategy-detail-modal" data-name="机器学习量价预测" data-author="周凯文" data-return="17.90" data-annual="7.10" data-sharpe="1.09" data-drawdown="-14.20" data-winrate="52.4" data-date="2026-08-15 14:55" data-desc="使用梯度提升模型融合成交量、资金流与技术指标，预测短期价格方向。">
+              <td class="px-4 py-3 text-foreground font-medium rank-cell"><span class="pl-[2.75rem]">8</span></td>
+              <td class="px-4 py-3 text-foreground">机器学习量价预测</td>
+              <td class="px-4 py-3 text-muted-foreground">周凯文</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)] font-medium">+17.90%</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)]">+7.10%</td>
+              <td class="px-4 py-3 text-right text-foreground">1.09</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-down)]">-14.20%</td>
+              <td class="px-4 py-3 text-right text-foreground">52.4%</td>
+              <td class="px-4 py-3 text-muted-foreground">2026-08-15 14:55</td>
+              <td class="px-4 py-3 text-center">
+                <button type="button" class="compare-btn inline-flex items-center gap-1 px-2 py-1 rounded border border-border text-xs text-muted-foreground hover:bg-muted transition-colors" data-name="机器学习量价预测"><i data-lucide="plus" class="w-3 h-3"></i> 加入对比</button>
+              </td>
+            </tr>
+            <tr class="rank-row hover:bg-muted/50 transition-colors cursor-pointer" data-ui-modal-target="strategy-detail-modal" data-name="指数增强核心池" data-author="吴佳怡" data-return="15.60" data-annual="6.20" data-sharpe="1.15" data-drawdown="-7.80" data-winrate="54.7" data-date="2026-08-15 11:30" data-desc="在跟踪沪深300指数的基础上，通过因子选股进行增强，追求稳定超额。">
+              <td class="px-4 py-3 text-foreground font-medium rank-cell"><span class="pl-[2.75rem]">9</span></td>
+              <td class="px-4 py-3 text-foreground">指数增强核心池</td>
+              <td class="px-4 py-3 text-muted-foreground">吴佳怡</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)] font-medium">+15.60%</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)]">+6.20%</td>
+              <td class="px-4 py-3 text-right text-foreground">1.15</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-down)]">-7.80%</td>
+              <td class="px-4 py-3 text-right text-foreground">54.7%</td>
+              <td class="px-4 py-3 text-muted-foreground">2026-08-15 11:30</td>
+              <td class="px-4 py-3 text-center">
+                <button type="button" class="compare-btn inline-flex items-center gap-1 px-2 py-1 rounded border border-border text-xs text-muted-foreground hover:bg-muted transition-colors" data-name="指数增强核心池"><i data-lucide="plus" class="w-3 h-3"></i> 加入对比</button>
+              </td>
+            </tr>
+            <tr class="rank-row hover:bg-muted/50 transition-colors cursor-pointer" data-ui-modal-target="strategy-detail-modal" data-name="商品跨期对冲" data-author="郑宇航" data-return="12.30" data-annual="4.90" data-sharpe="0.98" data-drawdown="-6.50" data-winrate="51.2" data-date="2026-08-14 16:45" data-desc="在同一商品品种的不同到期合约间建立价差头寸，赚取期限结构变化收益。">
+              <td class="px-4 py-3 text-foreground font-medium rank-cell"><span class="pl-[2.75rem]">10</span></td>
+              <td class="px-4 py-3 text-foreground">商品跨期对冲</td>
+              <td class="px-4 py-3 text-muted-foreground">郑宇航</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)] font-medium">+12.30%</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)]">+4.90%</td>
+              <td class="px-4 py-3 text-right text-foreground">0.98</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-down)]">-6.50%</td>
+              <td class="px-4 py-3 text-right text-foreground">51.2%</td>
+              <td class="px-4 py-3 text-muted-foreground">2026-08-14 16:45</td>
+              <td class="px-4 py-3 text-center">
+                <button type="button" class="compare-btn inline-flex items-center gap-1 px-2 py-1 rounded border border-border text-xs text-muted-foreground hover:bg-muted transition-colors" data-name="商品跨期对冲"><i data-lucide="plus" class="w-3 h-3"></i> 加入对比</button>
+              </td>
+            </tr>
+            <tr class="rank-row hover:bg-muted/50 transition-colors cursor-pointer" data-ui-modal-target="strategy-detail-modal" data-name="可转债双低轮动" data-author="何思琪" data-return="9.80" data-annual="3.90" data-sharpe="0.87" data-drawdown="-5.20" data-winrate="50.8" data-date="2026-08-14 09:20" data-desc="选取低价格、低转股溢价率的可转债，定期轮动以获取债底与期权价值双重保护。">
+              <td class="px-4 py-3 text-foreground font-medium rank-cell"><span class="pl-[2.75rem]">11</span></td>
+              <td class="px-4 py-3 text-foreground">可转债双低轮动</td>
+              <td class="px-4 py-3 text-muted-foreground">何思琪</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)] font-medium">+9.80%</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)]">+3.90%</td>
+              <td class="px-4 py-3 text-right text-foreground">0.87</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-down)]">-5.20%</td>
+              <td class="px-4 py-3 text-right text-foreground">50.8%</td>
+              <td class="px-4 py-3 text-muted-foreground">2026-08-14 09:20</td>
+              <td class="px-4 py-3 text-center">
+                <button type="button" class="compare-btn inline-flex items-center gap-1 px-2 py-1 rounded border border-border text-xs text-muted-foreground hover:bg-muted transition-colors" data-name="可转债双低轮动"><i data-lucide="plus" class="w-3 h-3"></i> 加入对比</button>
+              </td>
+            </tr>
+            <tr class="rank-row hover:bg-muted/50 transition-colors cursor-pointer" data-ui-modal-target="strategy-detail-modal" data-name="ETF 趋势轮动" data-author="林子墨" data-return="7.50" data-annual="3.00" data-sharpe="0.72" data-drawdown="-8.90" data-winrate="48.6" data-date="2026-08-13 15:10" data-desc="在主流 ETF 之间根据相对强度进行轮动，规避弱势资产，捕捉板块 beta。">
+              <td class="px-4 py-3 text-foreground font-medium rank-cell"><span class="pl-[2.75rem]">12</span></td>
+              <td class="px-4 py-3 text-foreground">ETF 趋势轮动</td>
+              <td class="px-4 py-3 text-muted-foreground">林子墨</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)] font-medium">+7.50%</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-up)]">+3.00%</td>
+              <td class="px-4 py-3 text-right text-foreground">0.72</td>
+              <td class="px-4 py-3 text-right text-[var(--quant-down)]">-8.90%</td>
+              <td class="px-4 py-3 text-right text-foreground">48.6%</td>
+              <td class="px-4 py-3 text-muted-foreground">2026-08-13 15:10</td>
+              <td class="px-4 py-3 text-center">
+                <button type="button" class="compare-btn inline-flex items-center gap-1 px-2 py-1 rounded border border-border text-xs text-muted-foreground hover:bg-muted transition-colors" data-name="ETF 趋势轮动"><i data-lucide="plus" class="w-3 h-3"></i> 加入对比</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="px-4 py-3 border-t border-border flex items-center justify-between text-sm text-muted-foreground">
+        <span>显示 1-12 条，共 128 条</span>
+        <div class="inline-flex gap-1">
+          <button class="px-2 py-1 rounded border border-border hover:bg-muted transition-colors" disabled>上一页</button>
+          <button class="px-2 py-1 rounded bg-primary text-primary-foreground">1</button>
+          <button class="px-2 py-1 rounded border border-border hover:bg-muted transition-colors">2</button>
+          <button class="px-2 py-1 rounded border border-border hover:bg-muted transition-colors">3</button>
+          <button class="px-2 py-1 rounded border border-border hover:bg-muted transition-colors">下一页</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-card border border-border rounded-lg overflow-hidden">
+      <div class="px-4 py-3 border-b border-border">
+        <h2 class="text-sm font-medium text-foreground">Top 5 收益对比</h2>
+      </div>
+      <div id="ranking-chart" class="p-4">
+        <canvas id="rankingChartCanvas" height="280"></canvas>
+      </div>
+      <div class="px-4 pb-4">
+        <div class="flex items-center gap-2 text-xs text-muted-foreground">
+          <span class="inline-block w-2 h-2 rounded-full bg-primary"></span>
+          <span>累计收益率</span>
+          <span class="inline-block w-2 h-2 rounded-full bg-muted-foreground ml-2"></span>
+          <span>年化收益</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="strategy-detail-modal" class="ui-modal hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+  <div class="bg-card border border-border rounded-lg w-full max-w-2xl shadow-lg overflow-hidden">
+    <div class="px-5 py-4 border-b border-border flex items-center justify-between">
+      <h3 id="modal-title" class="text-lg font-semibold text-foreground">策略详情</h3>
+      <button type="button" data-ui-modal-close class="p-1.5 rounded hover:bg-muted text-muted-foreground transition-colors" aria-label="关闭">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div class="p-5 space-y-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-muted/50 rounded-md p-3">
+          <div class="text-xs text-muted-foreground">累计收益</div>
+          <div id="modal-return" class="text-lg font-semibold text-[var(--quant-up)] mt-1"></div>
+        </div>
+        <div class="bg-muted/50 rounded-md p-3">
+          <div class="text-xs text-muted-foreground">年化收益</div>
+          <div id="modal-annual" class="text-lg font-semibold text-[var(--quant-up)] mt-1"></div>
+        </div>
+        <div class="bg-muted/50 rounded-md p-3">
+          <div class="text-xs text-muted-foreground">夏普比率</div>
+          <div id="modal-sharpe" class="text-lg font-semibold text-foreground mt-1"></div>
+        </div>
+        <div class="bg-muted/50 rounded-md p-3">
+          <div class="text-xs text-muted-foreground">最大回撤</div>
+          <div id="modal-drawdown" class="text-lg font-semibold text-[var(--quant-down)] mt-1"></div>
+        </div>
+      </div>
+      <div>
+        <div class="text-xs text-muted-foreground mb-1">策略简介</div>
+        <p id="modal-desc" class="text-sm text-foreground leading-relaxed"></p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-muted-foreground">
+        <div class="flex items-center gap-2">
+          <i data-lucide="user" class="w-4 h-4"></i>
+          <span id="modal-author"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="clock" class="w-4 h-4"></i>
+          <span id="modal-date"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="target" class="w-4 h-4"></i>
+          <span>胜率 <span id="modal-winrate" class="text-foreground font-medium"></span></span>
+        </div>
+      </div>
+    </div>
+    <div class="px-5 py-4 border-t border-border flex justify-end gap-2">
+      <button type="button" data-ui-modal-close class="px-4 py-2 rounded-md border border-border text-sm text-muted-foreground hover:bg-muted transition-colors">关闭</button>
+      <button type="button" id="modal-compare" class="px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm hover:bg-primary/90 transition-colors" data-name="">加入对比</button>
+    </div>
+  </div>
+</div>
+
+<style id="rank-colors">
+  .rank-gold { color: var(--state-warning); }
+  .rank-silver { color: var(--quant-muted-foreground); }
+  .rank-bronze { color: var(--state-error); }
+</style>
+<script src="../assets/js/ui.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  lucide.createIcons();
+
+  const tbody = document.getElementById('ranking-tbody');
+  const sortBtns = document.querySelectorAll('#sort-group .sort-btn');
+  const searchInput = document.getElementById('strategy-search');
+  const periodSelect = document.getElementById('period-select');
+  const rangeSelect = document.getElementById('range-select');
+
+  const getRows = () => Array.from(tbody.querySelectorAll('.rank-row'));
+
+  function rankCellHtml(rank) {
+    if (rank === 1) return '<span class="inline-flex items-center gap-1.5"><i data-lucide="medal" class="w-4 h-4 rank-gold"></i> 1</span>';
+    if (rank === 2) return '<span class="inline-flex items-center gap-1.5"><i data-lucide="medal" class="w-4 h-4 rank-silver"></i> 2</span>';
+    if (rank === 3) return '<span class="inline-flex items-center gap-1.5"><i data-lucide="medal" class="w-4 h-4 rank-bronze"></i> 3</span>';
+    return '<span class="pl-[2.75rem]">' + rank + '</span>';
+  }
+
+  function updateRanks() {
+    getRows().forEach((row, idx) => {
+      const cell = row.querySelector('.rank-cell');
+      if (cell) cell.innerHTML = rankCellHtml(idx + 1);
+    });
+    if (window.lucide) lucide.createIcons();
+  }
+
+  function setActiveSort(activeBtn) {
+    sortBtns.forEach(btn => {
+      btn.classList.remove('bg-primary', 'text-primary-foreground');
+      btn.classList.add('text-muted-foreground', 'hover:bg-muted');
+    });
+    activeBtn.classList.remove('text-muted-foreground', 'hover:bg-muted');
+    activeBtn.classList.add('bg-primary', 'text-primary-foreground');
+  }
+
+  function sortRows(key) {
+    const dir = key === 'drawdown' ? 1 : -1;
+    const sorted = getRows().sort((a, b) => {
+      const av = parseFloat(a.dataset[key]);
+      const bv = parseFloat(b.dataset[key]);
+      return (av - bv) * dir;
+    });
+    sorted.forEach(row => tbody.appendChild(row));
+    updateRanks();
+    updateChartTop5();
+  }
+
+  sortBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      setActiveSort(btn);
+      sortRows(btn.dataset.sort);
+    });
+  });
+
+  searchInput.addEventListener('input', (e) => {
+    const term = e.target.value.trim().toLowerCase();
+    getRows().forEach(row => {
+      const name = (row.dataset.name || '').toLowerCase();
+      const author = (row.dataset.author || '').toLowerCase();
+      row.style.display = (name.includes(term) || author.includes(term)) ? '' : 'none';
+    });
+  });
+
+  periodSelect.addEventListener('change', (e) => {
+    window.QuantUI.toast('已切换周期：' + e.target.value, 'info');
+  });
+  rangeSelect.addEventListener('change', (e) => {
+    window.QuantUI.toast('已切换时间范围：' + e.target.value, 'info');
+  });
+
+  const selectedSet = new Set();
+
+  function updateCompareButton(name) {
+    const isSelected = selectedSet.has(name);
+    document.querySelectorAll('.compare-btn[data-name="' + name + '"]').forEach(btn => {
+      if (isSelected) {
+        btn.classList.remove('text-muted-foreground', 'border-border', 'hover:bg-muted');
+        btn.classList.add('bg-primary/10', 'text-primary', 'border-primary');
+        btn.innerHTML = '<i data-lucide="check" class="w-3 h-3"></i> 已对比';
+      } else {
+        btn.classList.add('text-muted-foreground', 'border-border', 'hover:bg-muted');
+        btn.classList.remove('bg-primary/10', 'text-primary', 'border-primary');
+        btn.innerHTML = '<i data-lucide="plus" class="w-3 h-3"></i> 加入对比';
+      }
+    });
+    const modalBtn = document.getElementById('modal-compare');
+    if (modalBtn && modalBtn.dataset.name === name) {
+      if (isSelected) {
+        modalBtn.textContent = '取消对比';
+        modalBtn.classList.remove('bg-primary', 'text-primary-foreground');
+        modalBtn.classList.add('bg-muted', 'text-foreground');
+      } else {
+        modalBtn.textContent = '加入对比';
+        modalBtn.classList.add('bg-primary', 'text-primary-foreground');
+        modalBtn.classList.remove('bg-muted', 'text-foreground');
+      }
+    }
+    if (window.lucide) lucide.createIcons();
+  }
+
+  tbody.addEventListener('click', (e) => {
+    const btn = e.target.closest('.compare-btn');
+    if (!btn) return;
+    e.stopPropagation();
+    const name = btn.dataset.name;
+    if (selectedSet.has(name)) {
+      selectedSet.delete(name);
+      window.QuantUI.toast('已取消「' + name + '」对比', 'info');
+    } else {
+      selectedSet.add(name);
+      window.QuantUI.toast('已将「' + name + '」加入对比', 'success');
+    }
+    updateCompareButton(name);
+  });
+
+  const modalTitle = document.getElementById('modal-title');
+  const modalAuthor = document.getElementById('modal-author');
+  const modalDate = document.getElementById('modal-date');
+  const modalDesc = document.getElementById('modal-desc');
+  const modalReturn = document.getElementById('modal-return');
+  const modalAnnual = document.getElementById('modal-annual');
+  const modalSharpe = document.getElementById('modal-sharpe');
+  const modalDrawdown = document.getElementById('modal-drawdown');
+  const modalWinrate = document.getElementById('modal-winrate');
+  const modalCompare = document.getElementById('modal-compare');
+
+  getRows().forEach(row => {
+    row.addEventListener('click', () => {
+      const name = row.dataset.name;
+      modalTitle.textContent = name;
+      modalAuthor.textContent = row.dataset.author;
+      modalDate.textContent = row.dataset.date;
+      modalDesc.textContent = row.dataset.desc || '暂无策略简介';
+      modalReturn.textContent = (parseFloat(row.dataset.return) >= 0 ? '+' : '') + row.dataset.return + '%';
+      modalAnnual.textContent = (parseFloat(row.dataset.annual) >= 0 ? '+' : '') + row.dataset.annual + '%';
+      modalSharpe.textContent = row.dataset.sharpe;
+      modalDrawdown.textContent = row.dataset.drawdown + '%';
+      modalWinrate.textContent = row.dataset.winrate + '%';
+      modalCompare.dataset.name = name;
+      updateCompareButton(name);
+    });
+  });
+
+  modalCompare.addEventListener('click', () => {
+    const name = modalCompare.dataset.name;
+    if (!name) return;
+    if (selectedSet.has(name)) {
+      selectedSet.delete(name);
+      window.QuantUI.toast('已取消「' + name + '」对比', 'info');
+    } else {
+      selectedSet.add(name);
+      window.QuantUI.toast('已将「' + name + '」加入对比', 'success');
+    }
+    updateCompareButton(name);
+  });
+
+  function getCssVar(name, fallback) {
+    const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return v || fallback;
+  }
+
+  let rankingChart;
+  function buildChartData() {
+    const top5 = getRows().slice(0, 5);
+    return {
+      labels: top5.map(r => r.dataset.name),
+      returns: top5.map(r => parseFloat(r.dataset.return)),
+      annuals: top5.map(r => parseFloat(r.dataset.annual))
+    };
+  }
+
+  function initChart() {
+    const ctx = document.getElementById('rankingChartCanvas').getContext('2d');
+    const data = buildChartData();
+    const primary = getCssVar('--quant-primary', '#3b5bdb');
+    const muted = getCssVar('--quant-muted-foreground', '#64748b');
+    const ink2 = getCssVar('--quant-ink-2', '#94a3b8');
+    const surface = getCssVar('--quant-surface', '#151922');
+    const line = getCssVar('--quant-line', '#2a3042');
+    rankingChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: data.labels,
+        datasets: [
+          {
+            label: '累计收益率 (%)',
+            data: data.returns,
+            backgroundColor: primary,
+            borderRadius: 4,
+            barPercentage: 0.6
+          },
+          {
+            label: '年化收益 (%)',
+            data: data.annuals,
+            backgroundColor: muted,
+            borderRadius: 4,
+            barPercentage: 0.6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: surface,
+            titleColor: getCssVar('--quant-ink', '#f1f5f9'),
+            bodyColor: ink2,
+            borderColor: line,
+            borderWidth: 1
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: ink2, font: { size: 11 }, maxRotation: 30, minRotation: 30 },
+            grid: { color: line }
+          },
+          y: {
+            ticks: { color: ink2, callback: function(value) { return value + '%'; } },
+            grid: { color: line },
+            beginAtZero: true
+          }
+        }
+      }
+    });
+  }
+
+  function updateChartTop5() {
+    if (!rankingChart) return;
+    const data = buildChartData();
+    rankingChart.data.labels = data.labels;
+    rankingChart.data.datasets[0].data = data.returns;
+    rankingChart.data.datasets[1].data = data.annuals;
+    rankingChart.update();
+  }
+
+  initChart();
+  setActiveSort(sortBtns[0]);
+  sortRows('return');
+})();
+</script>
+</body>
+</html>
+

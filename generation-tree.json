@@ -1,0 +1,91 @@
+{
+  "root": {
+    "nodeId": "gen-project-shell",
+    "kind": "project-shell",
+    "pageIds": ["page-index", "page-factor-library", "page-strategy-editor", "page-strategy-generator", "page-market-quotes", "page-backtest-report", "page-performance-portfolio"],
+    "output": "partials/project-shell.html",
+    "sharedRegions": ["top-header", "global-sidebar", "root-body-frame", "footer"],
+    "privateRegions": [],
+    "mutableSlots": ["pageTitle", "activeNavItem", "mainContent"],
+    "status": "planned",
+    "children": [
+      {
+        "nodeId": "gen-page-index",
+        "kind": "page-leaf",
+        "pageIds": ["page-index"],
+        "output": "pages/index.html",
+        "sharedRegions": ["top-header", "global-sidebar", "root-body-frame", "footer"],
+        "privateRegions": ["dashboard-content"],
+        "mutableSlots": ["pageTitle", "activeNavItem", "mainContent"],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-factor-library",
+        "kind": "page-leaf",
+        "pageIds": ["page-factor-library"],
+        "output": "pages/factor-library.html",
+        "sharedRegions": ["top-header", "global-sidebar", "root-body-frame", "footer"],
+        "privateRegions": ["factor-library-content"],
+        "mutableSlots": ["pageTitle", "activeNavItem", "mainContent"],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-strategy-editor",
+        "kind": "page-leaf",
+        "pageIds": ["page-strategy-editor"],
+        "output": "pages/strategy-editor.html",
+        "sharedRegions": ["top-header", "global-sidebar", "root-body-frame", "footer"],
+        "privateRegions": ["strategy-editor-content"],
+        "mutableSlots": ["pageTitle", "activeNavItem", "mainContent"],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-strategy-generator",
+        "kind": "page-leaf",
+        "pageIds": ["page-strategy-generator"],
+        "output": "pages/strategy-generator.html",
+        "sharedRegions": ["top-header", "global-sidebar", "root-body-frame", "footer"],
+        "privateRegions": ["strategy-generator-content"],
+        "mutableSlots": ["pageTitle", "activeNavItem", "mainContent"],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-market-quotes",
+        "kind": "page-leaf",
+        "pageIds": ["page-market-quotes"],
+        "output": "pages/market-quotes.html",
+        "sharedRegions": ["top-header", "global-sidebar", "root-body-frame", "footer"],
+        "privateRegions": ["market-quotes-content"],
+        "mutableSlots": ["pageTitle", "activeNavItem", "mainContent"],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-backtest-report",
+        "kind": "page-leaf",
+        "pageIds": ["page-backtest-report"],
+        "output": "pages/backtest-report.html",
+        "sharedRegions": ["top-header", "global-sidebar", "root-body-frame", "footer"],
+        "privateRegions": ["backtest-report-content"],
+        "mutableSlots": ["pageTitle", "activeNavItem", "mainContent"],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-performance-portfolio",
+        "kind": "page-leaf",
+        "pageIds": ["page-performance-portfolio"],
+        "output": "pages/performance-portfolio.html",
+        "sharedRegions": ["top-header", "global-sidebar", "root-body-frame", "footer"],
+        "privateRegions": ["performance-portfolio-content"],
+        "mutableSlots": ["pageTitle", "activeNavItem", "mainContent"],
+        "status": "planned",
+        "children": []
+      }
+    ]
+  }
+}

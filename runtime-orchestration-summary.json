@@ -1,0 +1,2673 @@
+{
+  "schemaVersion": "1.0",
+  "skillProvenance": {
+    "name": "solo-design",
+    "version": "2026.08.06.19.15.08",
+    "version_source": "skill-release-manifest.json",
+    "release": "prompt-base-cloud-ssot-migration",
+    "read_status": "ok"
+  },
+  "project": {
+    "operation": "edit",
+    "projectName": "多因子量化投资模拟教学平台",
+    "deviceType": "desktop",
+    "resolvedLane": "existing_edit_add_comparison",
+    "intentProfile": {
+      "caseFamily": "free_exploration",
+      "sourceType": "text",
+      "graphicStrategy": null,
+      "multiDeviceProject": false
+    },
+    "selectedIntentWorkflowRead": true,
+    "contextRequirementsLoaded": [
+      {
+        "path": "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "delivery-quality/page-rendering-quality-gate.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "delivery-quality/design-artifact-validation.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "delivery-quality/delivery-evidence-contract.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "visual-experience/visual-experience-guidelines.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "visual-experience/visual-checkpoint-protocol.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      }
+    ],
+    "contextReadScope": [
+      "intent-workflows/intent-project-complex-build/INTENT_WORKFLOW.md",
+      "intent-workflows/intent-project-complex-build/00-requirement-and-style-intake.md",
+      "intent-workflows/intent-project-complex-build/02-page-composition.md",
+      "intent-workflows/intent-project-complex-build/03-interaction-validation-delivery.md",
+      "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md",
+      "intent-workflows/intent-project-complex-build/orchestration-summary-fields.md",
+      "shared-runtime/design-artifact-formats/design-project-file-format.md",
+      "shared-runtime/orchestration-summary-contract/orchestration-summary-contract.md",
+      "delivery-quality/long-requirement-intake-rules.md"
+    ],
+    "readScopeLedger": [
+      {
+        "path": "intent-workflows/intent-project-complex-build/INTENT_WORKFLOW.md",
+        "phase": "routing",
+        "readAt": "2026-08-18T13:55:00+08:00"
+      },
+      {
+        "path": "intent-workflows/intent-project-complex-build/00-requirement-and-style-intake.md",
+        "phase": "intake",
+        "readAt": "2026-08-18T13:56:00+08:00"
+      },
+      {
+        "path": "shared-runtime/design-artifact-formats/design-project-file-format.md",
+        "phase": "init",
+        "readAt": "2026-08-18T13:58:00+08:00"
+      },
+      {
+        "path": "shared-runtime/orchestration-summary-contract/orchestration-summary-contract.md",
+        "phase": "init",
+        "readAt": "2026-08-18T13:58:00+08:00"
+      },
+      {
+        "path": "delivery-quality/long-requirement-intake-rules.md",
+        "phase": "intake",
+        "readAt": "2026-08-18T13:59:00+08:00"
+      },
+      {
+        "actor": "page-sub-agent",
+        "lane": "complex_html_page",
+        "path": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+        "reason": "page runtime guide",
+        "scopeClass": "page-runtime",
+        "declaredBeforeRead": true,
+        "recordedAt": "2026-08-18T06:18:42.302Z",
+        "nodeId": "page-index",
+        "htmlSrc": "pages/index.html"
+      },
+      {
+        "actor": "page-sub-agent",
+        "lane": "complex_html_page",
+        "path": "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md",
+        "reason": "dispatch contract",
+        "scopeClass": "dispatch-contract",
+        "declaredBeforeRead": true,
+        "recordedAt": "2026-08-18T06:18:42.302Z",
+        "nodeId": "page-index",
+        "htmlSrc": "pages/index.html"
+      },
+      {
+        "actor": "page-sub-agent",
+        "lane": "existing_edit_add_comparison",
+        "path": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+        "reason": "page runtime guide",
+        "scopeClass": "page-runtime",
+        "declaredBeforeRead": true,
+        "recordedAt": "2026-08-18T07:07:25.115Z",
+        "nodeId": "page-index",
+        "htmlSrc": "pages/index.html"
+      },
+      {
+        "actor": "page-sub-agent",
+        "lane": "existing_edit_add_comparison",
+        "path": "intent-workflows/intent-project-mutation/existing-edit-dispatch-contract.md",
+        "reason": "dispatch contract",
+        "scopeClass": "dispatch-contract",
+        "declaredBeforeRead": true,
+        "recordedAt": "2026-08-18T07:07:25.115Z",
+        "nodeId": "page-index",
+        "htmlSrc": "pages/index.html"
+      }
+    ],
+    "styleDefinitionBrief": "专业金融终端风格：深海军蓝底、靛蓝主色、数据表格与图表优先、Inter + Noto Sans SC。",
+    "designRead": "量化教学平台 / 大学生与教师 / 专业金融终端 / 高密度数据 / 避免渐变与卡通感",
+    "designDials": {
+      "layoutVariance": 3,
+      "motionIntensity": 2,
+      "visualDensity": 4
+    },
+    "designSource": {
+      "operatingMode": "free-explore",
+      "cssFilePath": "colors_and_type.css",
+      "brandPrefix": "quant",
+      "iconAssets": {
+        "strategy": "lucide"
+      }
+    },
+    "cssPreflightEvidence": {
+      "status": "success",
+      "command": "node apply-html-head-contract.mjs colors_and_type.css .preflight/preflight.html --title=Preflight --lang=zh-CN --prefix=quant",
+      "outputPath": ".preflight/preflight.html",
+      "checkedAt": "2026-08-18T14:00:00+08:00",
+      "brandPrefix": "quant",
+      "prefixMode": "standard"
+    },
+    "sharedProjectShellContract": {
+      "navigationShell": "desktop-sidebar-top-header",
+      "header": {
+        "heightPx": 64,
+        "contents": [
+          "logo",
+          "global-search",
+          "notifications",
+          "user-avatar"
+        ]
+      },
+      "sidebar": {
+        "widthPx": 240,
+        "position": "fixed-left",
+        "items": [
+          {
+            "key": "index",
+            "label": "工作台",
+            "icon": "layout-dashboard"
+          },
+          {
+            "key": "factor-library",
+            "label": "因子库",
+            "icon": "database"
+          },
+          {
+            "key": "strategy-editor",
+            "label": "策略编辑器",
+            "icon": "code-2"
+          },
+          {
+            "key": "strategy-generator",
+            "label": "策略生成器",
+            "icon": "wand-2"
+          },
+          {
+            "key": "market-quotes",
+            "label": "实时行情",
+            "icon": "line-chart"
+          },
+          {
+            "key": "backtest-report",
+            "label": "回测报告",
+            "icon": "bar-chart-3"
+          },
+          {
+            "key": "simulated-trading",
+            "label": "模拟交易",
+            "icon": "play-circle"
+          },
+          {
+            "key": "strategy-ranking",
+            "label": "策略排行",
+            "icon": "trophy"
+          },
+          {
+            "key": "performance-portfolio",
+            "label": "绩效/持仓",
+            "icon": "pie-chart"
+          }
+        ]
+      },
+      "footer": {
+        "contents": [
+          "copyright",
+          "links"
+        ]
+      },
+      "radiusScale": {
+        "sm": "4px",
+        "md": "8px",
+        "lg": "12px"
+      },
+      "surfaceDepthModel": "border-led-static-surfaces",
+      "typographySystem": {
+        "titleStack": "Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, system-ui, sans-serif",
+        "bodyStack": "Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, system-ui, sans-serif",
+        "monoStack": "JetBrains Mono, Fira Code, SF Mono, Consolas, monospace"
+      }
+    },
+    "generationTree": {
+      "root": {
+        "nodeId": "gen-project-shell",
+        "kind": "project-shell",
+        "pageIds": [
+          "page-index",
+          "page-factor-library",
+          "page-strategy-editor",
+          "page-strategy-generator",
+          "page-market-quotes",
+          "page-backtest-report",
+          "page-performance-portfolio",
+          "page-simulated-trading",
+          "page-strategy-ranking"
+        ],
+        "output": "partials/project-shell.html",
+        "sharedRegions": [
+          "top-header",
+          "global-sidebar",
+          "root-body-frame",
+          "footer"
+        ],
+        "privateRegions": [],
+        "mutableSlots": [
+          "pageTitle",
+          "activeNavItem",
+          "mainContent"
+        ],
+        "status": "planned",
+        "children": [
+          {
+            "nodeId": "gen-page-index",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-index"
+            ],
+            "output": "pages/index.html",
+            "sharedRegions": [
+              "top-header",
+              "global-sidebar",
+              "root-body-frame",
+              "footer"
+            ],
+            "privateRegions": [
+              "dashboard-content"
+            ],
+            "mutableSlots": [
+              "pageTitle",
+              "activeNavItem",
+              "mainContent"
+            ],
+            "status": "planned",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-factor-library",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-factor-library"
+            ],
+            "output": "pages/factor-library.html",
+            "sharedRegions": [
+              "top-header",
+              "global-sidebar",
+              "root-body-frame",
+              "footer"
+            ],
+            "privateRegions": [
+              "factor-library-content"
+            ],
+            "mutableSlots": [
+              "pageTitle",
+              "activeNavItem",
+              "mainContent"
+            ],
+            "status": "planned",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-strategy-editor",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-strategy-editor"
+            ],
+            "output": "pages/strategy-editor.html",
+            "sharedRegions": [
+              "top-header",
+              "global-sidebar",
+              "root-body-frame",
+              "footer"
+            ],
+            "privateRegions": [
+              "strategy-editor-content"
+            ],
+            "mutableSlots": [
+              "pageTitle",
+              "activeNavItem",
+              "mainContent"
+            ],
+            "status": "planned",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-strategy-generator",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-strategy-generator"
+            ],
+            "output": "pages/strategy-generator.html",
+            "sharedRegions": [
+              "top-header",
+              "global-sidebar",
+              "root-body-frame",
+              "footer"
+            ],
+            "privateRegions": [
+              "strategy-generator-content"
+            ],
+            "mutableSlots": [
+              "pageTitle",
+              "activeNavItem",
+              "mainContent"
+            ],
+            "status": "planned",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-market-quotes",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-market-quotes"
+            ],
+            "output": "pages/market-quotes.html",
+            "sharedRegions": [
+              "top-header",
+              "global-sidebar",
+              "root-body-frame",
+              "footer"
+            ],
+            "privateRegions": [
+              "market-quotes-content"
+            ],
+            "mutableSlots": [
+              "pageTitle",
+              "activeNavItem",
+              "mainContent"
+            ],
+            "status": "planned",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-backtest-report",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-backtest-report"
+            ],
+            "output": "pages/backtest-report.html",
+            "sharedRegions": [
+              "top-header",
+              "global-sidebar",
+              "root-body-frame",
+              "footer"
+            ],
+            "privateRegions": [
+              "backtest-report-content"
+            ],
+            "mutableSlots": [
+              "pageTitle",
+              "activeNavItem",
+              "mainContent"
+            ],
+            "status": "planned",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-performance-portfolio",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-performance-portfolio"
+            ],
+            "output": "pages/performance-portfolio.html",
+            "sharedRegions": [
+              "top-header",
+              "global-sidebar",
+              "root-body-frame",
+              "footer"
+            ],
+            "privateRegions": [
+              "performance-portfolio-content"
+            ],
+            "mutableSlots": [
+              "pageTitle",
+              "activeNavItem",
+              "mainContent"
+            ],
+            "status": "planned",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-simulated-trading",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-simulated-trading"
+            ],
+            "output": "pages/simulated-trading.html",
+            "sharedRegions": [
+              "top-header",
+              "global-sidebar",
+              "root-body-frame",
+              "footer"
+            ],
+            "privateRegions": [
+              "simulated-trading-content"
+            ],
+            "mutableSlots": [
+              "pageTitle",
+              "activeNavItem",
+              "mainContent"
+            ],
+            "status": "planned",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-strategy-ranking",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-strategy-ranking"
+            ],
+            "output": "pages/strategy-ranking.html",
+            "sharedRegions": [
+              "top-header",
+              "global-sidebar",
+              "root-body-frame",
+              "footer"
+            ],
+            "privateRegions": [
+              "strategy-ranking-content"
+            ],
+            "mutableSlots": [
+              "pageTitle",
+              "activeNavItem",
+              "mainContent"
+            ],
+            "status": "planned",
+            "children": []
+          }
+        ]
+      }
+    },
+    "dispatchPreflightManifest": [
+      {
+        "recorded_at": "2026-08-18T09:05:42.713Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ExistingEditPagePacket",
+        "laneContract": {
+          "resolvedLane": "existing_edit_add_comparison",
+          "packetType": "ExistingEditPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-mutation/existing-edit-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+        "nodeId": "page-index",
+        "htmlSrc": "pages/index.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/index.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/index.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design",
+          "deterministicToolDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-design-workspace.mjs",
+            "validateFinishReadiness": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-finish-readiness.mjs",
+            "validateRestoreContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\" --node-id=\"page-index\" --html-src=\"pages/index.html\" --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css",
+        "htmlFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\index.html",
+        "brandPrefix": "quant",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\index.html\" --title=\"首页/工作台\" --lang=\"zh-CN\" --prefix=\"quant\" --charts --replace-head",
+        "headFillMode": "replace-head-after-body",
+        "viewportMode": "document-scroll",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "quant-trading-teaching-platform.design": "9bd0514c16b2445cac170805ac1c4d020c7543567ebe89aa2563489683ffeb28"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-mutation/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md"
+          ],
+          "optionalContextFiles": [
+            "visual-experience/visual-experience-guidelines.md"
+          ],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-08-18T09:05:42.713Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ExistingEditPagePacket",
+        "laneContract": {
+          "resolvedLane": "existing_edit_add_comparison",
+          "packetType": "ExistingEditPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-mutation/existing-edit-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+        "nodeId": "page-factor-library",
+        "htmlSrc": "pages/factor-library.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/factor-library.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/factor-library.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design",
+          "deterministicToolDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-design-workspace.mjs",
+            "validateFinishReadiness": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-finish-readiness.mjs",
+            "validateRestoreContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\" --node-id=\"page-factor-library\" --html-src=\"pages/factor-library.html\" --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css",
+        "htmlFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\factor-library.html",
+        "brandPrefix": "quant",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\factor-library.html\" --title=\"因子库\" --lang=\"zh-CN\" --prefix=\"quant\" --replace-head",
+        "headFillMode": "replace-head-after-body",
+        "viewportMode": "document-scroll",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "quant-trading-teaching-platform.design": "9bd0514c16b2445cac170805ac1c4d020c7543567ebe89aa2563489683ffeb28"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-mutation/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md"
+          ],
+          "optionalContextFiles": [
+            "visual-experience/visual-experience-guidelines.md"
+          ],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-08-18T09:05:42.713Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ExistingEditPagePacket",
+        "laneContract": {
+          "resolvedLane": "existing_edit_add_comparison",
+          "packetType": "ExistingEditPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-mutation/existing-edit-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+        "nodeId": "page-strategy-editor",
+        "htmlSrc": "pages/strategy-editor.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/strategy-editor.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/strategy-editor.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design",
+          "deterministicToolDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-design-workspace.mjs",
+            "validateFinishReadiness": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-finish-readiness.mjs",
+            "validateRestoreContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\" --node-id=\"page-strategy-editor\" --html-src=\"pages/strategy-editor.html\" --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css",
+        "htmlFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\strategy-editor.html",
+        "brandPrefix": "quant",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\strategy-editor.html\" --title=\"策略编辑器\" --lang=\"zh-CN\" --prefix=\"quant\" --replace-head",
+        "headFillMode": "replace-head-after-body",
+        "viewportMode": "document-scroll",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "quant-trading-teaching-platform.design": "9bd0514c16b2445cac170805ac1c4d020c7543567ebe89aa2563489683ffeb28"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-mutation/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md"
+          ],
+          "optionalContextFiles": [
+            "visual-experience/visual-experience-guidelines.md"
+          ],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-08-18T09:05:42.713Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ExistingEditPagePacket",
+        "laneContract": {
+          "resolvedLane": "existing_edit_add_comparison",
+          "packetType": "ExistingEditPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-mutation/existing-edit-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+        "nodeId": "page-strategy-generator",
+        "htmlSrc": "pages/strategy-generator.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/strategy-generator.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/strategy-generator.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design",
+          "deterministicToolDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-design-workspace.mjs",
+            "validateFinishReadiness": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-finish-readiness.mjs",
+            "validateRestoreContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\" --node-id=\"page-strategy-generator\" --html-src=\"pages/strategy-generator.html\" --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css",
+        "htmlFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\strategy-generator.html",
+        "brandPrefix": "quant",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\strategy-generator.html\" --title=\"策略生成器\" --lang=\"zh-CN\" --prefix=\"quant\" --replace-head",
+        "headFillMode": "replace-head-after-body",
+        "viewportMode": "document-scroll",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "quant-trading-teaching-platform.design": "9bd0514c16b2445cac170805ac1c4d020c7543567ebe89aa2563489683ffeb28"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-mutation/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md"
+          ],
+          "optionalContextFiles": [
+            "visual-experience/visual-experience-guidelines.md"
+          ],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-08-18T09:05:42.713Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ExistingEditPagePacket",
+        "laneContract": {
+          "resolvedLane": "existing_edit_add_comparison",
+          "packetType": "ExistingEditPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-mutation/existing-edit-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+        "nodeId": "page-market-quotes",
+        "htmlSrc": "pages/market-quotes.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/market-quotes.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/market-quotes.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design",
+          "deterministicToolDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-design-workspace.mjs",
+            "validateFinishReadiness": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-finish-readiness.mjs",
+            "validateRestoreContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\" --node-id=\"page-market-quotes\" --html-src=\"pages/market-quotes.html\" --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css",
+        "htmlFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\market-quotes.html",
+        "brandPrefix": "quant",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\market-quotes.html\" --title=\"实时行情\" --lang=\"zh-CN\" --prefix=\"quant\" --charts --replace-head",
+        "headFillMode": "replace-head-after-body",
+        "viewportMode": "document-scroll",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "quant-trading-teaching-platform.design": "9bd0514c16b2445cac170805ac1c4d020c7543567ebe89aa2563489683ffeb28"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-mutation/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md"
+          ],
+          "optionalContextFiles": [
+            "visual-experience/visual-experience-guidelines.md"
+          ],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-08-18T09:05:42.713Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ExistingEditPagePacket",
+        "laneContract": {
+          "resolvedLane": "existing_edit_add_comparison",
+          "packetType": "ExistingEditPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-mutation/existing-edit-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+        "nodeId": "page-backtest-report",
+        "htmlSrc": "pages/backtest-report.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/backtest-report.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/backtest-report.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design",
+          "deterministicToolDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-design-workspace.mjs",
+            "validateFinishReadiness": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-finish-readiness.mjs",
+            "validateRestoreContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\" --node-id=\"page-backtest-report\" --html-src=\"pages/backtest-report.html\" --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css",
+        "htmlFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\backtest-report.html",
+        "brandPrefix": "quant",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\backtest-report.html\" --title=\"回测报告\" --lang=\"zh-CN\" --prefix=\"quant\" --charts --replace-head",
+        "headFillMode": "replace-head-after-body",
+        "viewportMode": "document-scroll",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "quant-trading-teaching-platform.design": "9bd0514c16b2445cac170805ac1c4d020c7543567ebe89aa2563489683ffeb28"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-mutation/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md"
+          ],
+          "optionalContextFiles": [
+            "visual-experience/visual-experience-guidelines.md"
+          ],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-08-18T09:05:42.713Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ExistingEditPagePacket",
+        "laneContract": {
+          "resolvedLane": "existing_edit_add_comparison",
+          "packetType": "ExistingEditPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-mutation/existing-edit-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+        "nodeId": "page-performance-portfolio",
+        "htmlSrc": "pages/performance-portfolio.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/performance-portfolio.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/performance-portfolio.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design",
+          "deterministicToolDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-design-workspace.mjs",
+            "validateFinishReadiness": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-finish-readiness.mjs",
+            "validateRestoreContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\" --node-id=\"page-performance-portfolio\" --html-src=\"pages/performance-portfolio.html\" --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css",
+        "htmlFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\performance-portfolio.html",
+        "brandPrefix": "quant",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\performance-portfolio.html\" --title=\"绩效报告/持仓\" --lang=\"zh-CN\" --prefix=\"quant\" --charts --replace-head",
+        "headFillMode": "replace-head-after-body",
+        "viewportMode": "document-scroll",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "quant-trading-teaching-platform.design": "9bd0514c16b2445cac170805ac1c4d020c7543567ebe89aa2563489683ffeb28"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-mutation/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md"
+          ],
+          "optionalContextFiles": [
+            "visual-experience/visual-experience-guidelines.md"
+          ],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-08-18T09:05:42.713Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ExistingEditPagePacket",
+        "laneContract": {
+          "resolvedLane": "existing_edit_add_comparison",
+          "packetType": "ExistingEditPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-mutation/existing-edit-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+        "nodeId": "page-simulated-trading",
+        "htmlSrc": "pages/simulated-trading.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/simulated-trading.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/simulated-trading.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design",
+          "deterministicToolDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-design-workspace.mjs",
+            "validateFinishReadiness": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-finish-readiness.mjs",
+            "validateRestoreContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\" --node-id=\"page-simulated-trading\" --html-src=\"pages/simulated-trading.html\" --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css",
+        "htmlFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\simulated-trading.html",
+        "brandPrefix": "quant",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\simulated-trading.html\" --title=\"模拟交易\" --lang=\"zh-CN\" --prefix=\"quant\" --charts --replace-head",
+        "headFillMode": "replace-head-after-body",
+        "viewportMode": "document-scroll",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "quant-trading-teaching-platform.design": "9bd0514c16b2445cac170805ac1c4d020c7543567ebe89aa2563489683ffeb28"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-mutation/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md"
+          ],
+          "optionalContextFiles": [
+            "visual-experience/visual-experience-guidelines.md"
+          ],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-08-18T09:05:42.713Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ExistingEditPagePacket",
+        "laneContract": {
+          "resolvedLane": "existing_edit_add_comparison",
+          "packetType": "ExistingEditPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-mutation/existing-edit-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+        "nodeId": "page-strategy-ranking",
+        "htmlSrc": "pages/strategy-ranking.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/strategy-ranking.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/strategy-ranking.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design",
+          "deterministicToolDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-design-workspace.mjs",
+            "validateFinishReadiness": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-finish-readiness.mjs",
+            "validateRestoreContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\" --node-id=\"page-strategy-ranking\" --html-src=\"pages/strategy-ranking.html\" --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css",
+        "htmlFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\strategy-ranking.html",
+        "brandPrefix": "quant",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\strategy-ranking.html\" --title=\"策略排行\" --lang=\"zh-CN\" --prefix=\"quant\" --charts --replace-head",
+        "headFillMode": "replace-head-after-body",
+        "viewportMode": "document-scroll",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "quant-trading-teaching-platform.design": "9bd0514c16b2445cac170805ac1c4d020c7543567ebe89aa2563489683ffeb28"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-mutation/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md"
+          ],
+          "optionalContextFiles": [
+            "visual-experience/visual-experience-guidelines.md"
+          ],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-08-18T09:05:42.713Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ExistingEditPagePacket",
+        "laneContract": {
+          "resolvedLane": "existing_edit_add_comparison",
+          "packetType": "ExistingEditPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-mutation/existing-edit-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+        "nodeId": "page-teacher-grading",
+        "htmlSrc": "pages/teacher-grading.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/teacher-grading.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/teacher-grading.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design",
+          "deterministicToolDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-design-workspace.mjs",
+            "validateFinishReadiness": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-finish-readiness.mjs",
+            "validateRestoreContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\" --node-id=\"page-teacher-grading\" --html-src=\"pages/teacher-grading.html\" --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css",
+        "htmlFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\teacher-grading.html",
+        "brandPrefix": "quant",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\teacher-grading.html\" --title=\"教师考核评分\" --lang=\"zh-CN\" --prefix=\"quant\" --charts",
+        "headFillMode": "skeleton-first",
+        "viewportMode": "document-scroll",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "quant-trading-teaching-platform.design": "9bd0514c16b2445cac170805ac1c4d020c7543567ebe89aa2563489683ffeb28"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-mutation/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md"
+          ],
+          "optionalContextFiles": [
+            "visual-experience/visual-experience-guidelines.md"
+          ],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-08-18T09:05:42.713Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ExistingEditPagePacket",
+        "laneContract": {
+          "resolvedLane": "existing_edit_add_comparison",
+          "packetType": "ExistingEditPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-mutation/existing-edit-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+        "nodeId": "page-function-toolbox",
+        "htmlSrc": "pages/function-toolbox.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/function-toolbox.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/function-toolbox.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design",
+          "deterministicToolDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-design-workspace.mjs",
+            "validateFinishReadiness": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-finish-readiness.mjs",
+            "validateRestoreContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\" --node-id=\"page-function-toolbox\" --html-src=\"pages/function-toolbox.html\" --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css",
+        "htmlFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\function-toolbox.html",
+        "brandPrefix": "quant",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\function-toolbox.html\" --title=\"API 函数工具箱\" --lang=\"zh-CN\" --prefix=\"quant\" --charts",
+        "headFillMode": "skeleton-first",
+        "viewportMode": "document-scroll",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "quant-trading-teaching-platform.design": "9bd0514c16b2445cac170805ac1c4d020c7543567ebe89aa2563489683ffeb28"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-mutation/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md"
+          ],
+          "optionalContextFiles": [
+            "visual-experience/visual-experience-guidelines.md"
+          ],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-08-18T09:05:42.713Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ExistingEditPagePacket",
+        "laneContract": {
+          "resolvedLane": "existing_edit_add_comparison",
+          "packetType": "ExistingEditPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-mutation/existing-edit-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+        "nodeId": "page-factor-analysis-report",
+        "htmlSrc": "pages/factor-analysis-report.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/factor-analysis-report.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/factor-analysis-report.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design",
+          "deterministicToolDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-design-workspace.mjs",
+            "validateFinishReadiness": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-finish-readiness.mjs",
+            "validateRestoreContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\" --node-id=\"page-factor-analysis-report\" --html-src=\"pages/factor-analysis-report.html\" --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css",
+        "htmlFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\factor-analysis-report.html",
+        "brandPrefix": "quant",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\factor-analysis-report.html\" --title=\"单因子分析报告\" --lang=\"zh-CN\" --prefix=\"quant\" --charts",
+        "headFillMode": "skeleton-first",
+        "viewportMode": "document-scroll",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "quant-trading-teaching-platform.design": "9bd0514c16b2445cac170805ac1c4d020c7543567ebe89aa2563489683ffeb28"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-mutation/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md"
+          ],
+          "optionalContextFiles": [
+            "visual-experience/visual-experience-guidelines.md"
+          ],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-08-18T09:05:42.713Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ExistingEditPagePacket",
+        "laneContract": {
+          "resolvedLane": "existing_edit_add_comparison",
+          "packetType": "ExistingEditPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-mutation/existing-edit-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+        "nodeId": "page-manual-trading",
+        "htmlSrc": "pages/manual-trading.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/manual-trading.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/manual-trading.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design",
+          "deterministicToolDir": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-design-workspace.mjs",
+            "validateFinishReadiness": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-finish-readiness.mjs",
+            "validateRestoreContract": "c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\record-dispatch-completion.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\" --node-id=\"page-manual-trading\" --html-src=\"pages/manual-trading.html\" --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css",
+        "htmlFilePath": "d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\manual-trading.html",
+        "brandPrefix": "quant",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node \"c:\\Users\\ThinkBook\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\apply-html-head-contract.mjs\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\colors_and_type.css\" \"d:\\fileDocs\\workbuddyWorkSpace\\quant-trading-teaching-platform\\pages\\manual-trading.html\" --title=\"手动交易下单\" --lang=\"zh-CN\" --prefix=\"quant\" --charts",
+        "headFillMode": "skeleton-first",
+        "viewportMode": "document-scroll",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "quant-trading-teaching-platform.design": "9bd0514c16b2445cac170805ac1c4d020c7543567ebe89aa2563489683ffeb28"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-mutation/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md"
+          ],
+          "optionalContextFiles": [
+            "visual-experience/visual-experience-guidelines.md"
+          ],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": false,
+          "appliesToThisPage": false,
+          "canonicalHtmlIncluded": false,
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      }
+    ],
+    "validationRunDiscipline": {
+      "maxFullValidationRuns": 2,
+      "softWarningsTriggerRepair": false,
+      "blockingRepairMode": "targeted-once",
+      "forbiddenRepairTriggers": [
+        "soft-warning-only",
+        "provenance-warning-only",
+        "style-warning-only"
+      ]
+    },
+    "validationHistory": [
+      {
+        "runAt": "2026-08-18T19:33:12+08:00",
+        "validator": "validate-design-workspace.mjs",
+        "outcome": "passed",
+        "renderBlockingErrorCount": 0,
+        "softWarningCount": 0,
+        "reportPath": "validation-report.json"
+      }
+    ],
+    "validationRepairLedger": [],
+    "validationSnapshot": {
+      "lastOutcome": "passed",
+      "lastRunAt": "2026-08-18T19:33:12+08:00",
+      "renderBlockingErrorCount": 0,
+      "softWarningCount": 0
+    },
+    "finishReadinessEvidence": {
+      "checkedAt": "2026-08-18T19:33:25+08:00",
+      "validator": "validate-finish-readiness.mjs",
+      "outcome": "passed",
+      "registeredPageCount": 13,
+      "reportPath": "finish-readiness-report.json"
+    },
+    "artifactReadinessEvidence": {},
+    "lowValueCallWatchdog": {
+      "applies": true,
+      "noProgressNextAction": "readiness"
+    },
+    "sourceAuthorityLock": null,
+    "visualQualityCheckpoints": [],
+    "mainAgentPostDispatchMutations": [
+      {
+        "path": "quant-trading-teaching-platform.design",
+        "owner": "main-agent",
+        "reason": "registered 7 supplementary page nodes in .design",
+        "recordedAt": "2026-08-18T14:00:00+08:00"
+      },
+      {
+        "path": "pages/index.html",
+        "owner": "main-agent",
+        "reason": "manual head construction to align with supplementary pages",
+        "recordedAt": "2026-08-18T14:00:00+08:00"
+      },
+      {
+        "path": "pages/factor-library.html",
+        "owner": "main-agent",
+        "reason": "manual head construction to align with supplementary pages",
+        "recordedAt": "2026-08-18T14:00:00+08:00"
+      },
+      {
+        "path": "pages/strategy-editor.html",
+        "owner": "main-agent",
+        "reason": "manual head construction to align with supplementary pages",
+        "recordedAt": "2026-08-18T14:00:00+08:00"
+      },
+      {
+        "path": "pages/strategy-generator.html",
+        "owner": "main-agent",
+        "reason": "manual head construction to align with supplementary pages",
+        "recordedAt": "2026-08-18T14:00:00+08:00"
+      },
+      {
+        "path": "pages/market-quotes.html",
+        "owner": "main-agent",
+        "reason": "manual head construction to align with supplementary pages",
+        "recordedAt": "2026-08-18T14:00:00+08:00"
+      },
+      {
+        "path": "pages/backtest-report.html",
+        "owner": "main-agent",
+        "reason": "manual head construction to align with supplementary pages",
+        "recordedAt": "2026-08-18T14:00:00+08:00"
+      },
+      {
+        "path": "pages/performance-portfolio.html",
+        "owner": "main-agent",
+        "reason": "manual head construction to align with supplementary pages",
+        "recordedAt": "2026-08-18T14:00:00+08:00"
+      },
+      {
+        "path": "pages/simulated-trading.html",
+        "owner": "main-agent",
+        "reason": "manual head construction to align with supplementary pages",
+        "recordedAt": "2026-08-18T14:00:00+08:00"
+      },
+      {
+        "path": "pages/strategy-ranking.html",
+        "owner": "main-agent",
+        "reason": "manual head construction to align with supplementary pages",
+        "recordedAt": "2026-08-18T14:00:00+08:00"
+      },
+      {
+        "path": "quant-trading-teaching-platform.design",
+        "owner": "main-agent",
+        "reason": "merged 3 duplicate page pairs (factor-library/backtest-report/market-quotes) and removed enhanced/futures nodes",
+        "recordedAt": "2026-08-18T19:23:00+08:00"
+      },
+      {
+        "path": "pages/factor-library.html",
+        "owner": "main-agent",
+        "reason": "merged factor-library-enhanced.html content into factor-library.html",
+        "recordedAt": "2026-08-18T19:23:00+08:00"
+      },
+      {
+        "path": "pages/backtest-report.html",
+        "owner": "main-agent",
+        "reason": "merged backtest-report-enhanced.html content into backtest-report.html",
+        "recordedAt": "2026-08-18T19:23:00+08:00"
+      },
+      {
+        "path": "pages/market-quotes.html",
+        "owner": "main-agent",
+        "reason": "merged market-quotes-futures.html content into market-quotes.html",
+        "recordedAt": "2026-08-18T19:23:00+08:00"
+      }
+    ],
+    "styleContinuityAnchors": {
+      "colorSystem": "Cool neutral dark theme with deep indigo brand (#3b5bdb), slate surfaces (#0b0c10, #11131a, #151922), green-up/red-down finance semantics.",
+      "shapeSystem": "Small to large radius scale (4px/8px/12px), card-based surfaces, subtle borders (#2a3042).",
+      "typographySystem": "Inter + Noto Sans SC sans for UI, JetBrains Mono for code and data tables.",
+      "spacingSystem": "4px base scale up to 80px, 16-24px card padding, 12-16px internal gaps.",
+      "componentLanguage": "Professional finance terminal: dark cards, bordered panels, status badges, data tables, icon buttons, tabbed content.",
+      "surfaceAndDepth": "Border-led static surfaces with low shadow usage; depth via layering surfaces rather than heavy shadows.",
+      "imageryAndIconography": "Lucide icons, minimal imagery, data visualization via Chart.js, no decorative hero images.",
+      "interactionTone": "Dense but orderly; hover reveals, tab switching, expandable panels, modal dialogs for detailed analysis."
+    },
+    "deliverableCompletenessChecklist": {
+      "expectedPageCount": 13,
+      "actualPageCount": 13,
+      "requiredPages": [
+        "工作台",
+        "因子库",
+        "策略编辑器",
+        "策略生成器",
+        "实时行情",
+        "回测报告",
+        "模拟交易",
+        "策略排行",
+        "绩效/持仓",
+        "教师考核评分",
+        "API 函数工具箱",
+        "单因子分析报告",
+        "手动交易下单"
+      ],
+      "completedPages": [
+        "工作台",
+        "因子库",
+        "策略编辑器",
+        "策略生成器",
+        "实时行情",
+        "回测报告",
+        "模拟交易",
+        "策略排行",
+        "绩效/持仓",
+        "教师考核评分",
+        "API 函数工具箱",
+        "单因子分析报告",
+        "手动交易下单"
+      ],
+      "missingRequiredItems": [],
+      "blocking": false
+    },
+    "expectedDispatches": [
+      {
+        "nodeId": "page-index",
+        "packetType": "ExistingEditPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/index.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "0de1fde6fca99c7d1a7c5e51908aaf4bd27156203bfc4b9c00d3bdddf069ec41",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        }
+      },
+      {
+        "nodeId": "page-factor-library",
+        "packetType": "ExistingEditPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/factor-library.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "77e9f3e1991b1182079e225418a690ab772428a88a91899d46cba1c88897136f",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        }
+      },
+      {
+        "nodeId": "page-strategy-editor",
+        "packetType": "ExistingEditPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/strategy-editor.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "bc0623fd7184d994948f13541a829c74f193d39c7973934ba58f0017b7878999",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        }
+      },
+      {
+        "nodeId": "page-strategy-generator",
+        "packetType": "ExistingEditPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/strategy-generator.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "98dfc6d74b12b4732007fae734e1d8e276cf3f3af173a332370319d8836b3a28",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        }
+      },
+      {
+        "nodeId": "page-market-quotes",
+        "packetType": "ExistingEditPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/market-quotes.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "4b45c339bb7c685220bf5170f1ef95a0a5c019e51ca82bb4fa2f7afa7ac18a68",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        }
+      },
+      {
+        "nodeId": "page-backtest-report",
+        "packetType": "ExistingEditPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/backtest-report.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "c6a6b4d36580fe9f0262be5d47c34af9125b5206375a656f5ad75c25e54abfbf",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        }
+      },
+      {
+        "nodeId": "page-performance-portfolio",
+        "packetType": "ExistingEditPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/performance-portfolio.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "9dbfa92db03b212e8c6e083886f65001917d48e850fda717bb047043a1e249f5",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        }
+      },
+      {
+        "nodeId": "page-simulated-trading",
+        "packetType": "ExistingEditPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/simulated-trading.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "4829f924ba90b79444462bafb6a7dff62edfa92c3d2b500a09edbb2e391fae19",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        }
+      },
+      {
+        "nodeId": "page-strategy-ranking",
+        "packetType": "ExistingEditPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/strategy-ranking.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "4fa0d814cda241556ccbb3c11ed79788891cf6700b032706b2c4568500bc1046",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        }
+      },
+      {
+        "nodeId": "page-teacher-grading",
+        "packetType": "ExistingEditPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/teacher-grading.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "a6e78192403c016d22c2cdb0e3455100788649e942f88693cbb4f3557385e5f6",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        }
+      },
+      {
+        "nodeId": "page-function-toolbox",
+        "packetType": "ExistingEditPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/function-toolbox.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "66c6fdb82d2d2df595aacef147197d63444133f6beb72f27f48ff3248a339c1e",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        }
+      },
+      {
+        "nodeId": "page-factor-analysis-report",
+        "packetType": "ExistingEditPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/factor-analysis-report.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "fbed55447300ed6859f5027a78f2904b40b964450424d1028652ab2149ecff1a",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        }
+      },
+      {
+        "nodeId": "page-manual-trading",
+        "packetType": "ExistingEditPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/manual-trading.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "1c659380f4791e3b95cc783a885947e39df3f77158470c2b928161e5adebce4e",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        }
+      }
+    ]
+  },
+  "pages": [
+    {
+      "nodeId": "page-index",
+      "htmlSrc": "pages/index.html",
+      "brandPrefix": "quant",
+      "title": "首页/工作台",
+      "pageIndex": 1,
+      "pageType": "showcase",
+      "deviceType": "desktop",
+      "viewportMode": "document-scroll",
+      "visualNorthStar": "教学平台入口：展示核心数据概览、快捷入口、最近策略与系统公告，建立专业可信的金融终端第一印象。",
+      "compositionPattern": "Sticky-left dashboard grid: sidebar nav + main content with KPI band + quick-action cards + recent activity feed.",
+      "continuityAnchors": [
+        "shared sidebar navigation",
+        "top header with search and user",
+        "card surface treatment",
+        "Inter + Noto Sans SC typography"
+      ],
+      "componentPlan": [],
+      "imagePlan": [],
+      "chartsRequired": true,
+      "domIdsRequired": [
+        "nav-index",
+        "nav-factor-library",
+        "nav-strategy-editor",
+        "nav-strategy-generator",
+        "nav-market-quotes",
+        "nav-backtest-report",
+        "nav-performance-portfolio",
+        "cta-new-strategy",
+        "cta-factor-study"
+      ]
+    },
+    {
+      "nodeId": "page-factor-library",
+      "htmlSrc": "pages/factor-library.html",
+      "brandPrefix": "quant",
+      "title": "因子库",
+      "pageIndex": 2,
+      "pageType": "information-dense",
+      "deviceType": "desktop",
+      "viewportMode": "document-scroll",
+      "visualNorthStar": "高密度因子仓库：分类检索、参数说明、单因子回测入口，突出 550+ 因子的规模感与可探索性。",
+      "compositionPattern": "Two-pane explorer: filter sidebar left + factor table right with tabbed detail panel.",
+      "continuityAnchors": [
+        "shared sidebar navigation",
+        "top header with search and user",
+        "card surface treatment",
+        "Inter + Noto Sans SC typography"
+      ],
+      "componentPlan": [],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "domIdsRequired": [
+        "nav-index",
+        "nav-factor-library",
+        "nav-strategy-editor",
+        "nav-strategy-generator",
+        "nav-market-quotes",
+        "nav-backtest-report",
+        "nav-performance-portfolio",
+        "factor-search",
+        "factor-category-filter",
+        "btn-factor-backtest"
+      ]
+    },
+    {
+      "nodeId": "page-strategy-editor",
+      "htmlSrc": "pages/strategy-editor.html",
+      "brandPrefix": "quant",
+      "title": "策略编辑器",
+      "pageIndex": 3,
+      "pageType": "task-driven",
+      "deviceType": "desktop",
+      "viewportMode": "document-scroll",
+      "visualNorthStar": "代码优先的策略开发环境：左侧文件/因子/API 面板、中间编辑器、右侧回测参数，强调生产力与清晰度。",
+      "compositionPattern": "Three-column IDE layout: file/API explorer + code editor + run configuration panel.",
+      "continuityAnchors": [
+        "shared sidebar navigation",
+        "top header with search and user",
+        "card surface treatment",
+        "Inter + Noto Sans SC typography"
+      ],
+      "componentPlan": [],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "domIdsRequired": [
+        "nav-index",
+        "nav-factor-library",
+        "nav-strategy-editor",
+        "nav-strategy-generator",
+        "nav-market-quotes",
+        "nav-backtest-report",
+        "nav-performance-portfolio",
+        "btn-run-backtest",
+        "editor-area"
+      ]
+    },
+    {
+      "nodeId": "page-strategy-generator",
+      "htmlSrc": "pages/strategy-generator.html",
+      "brandPrefix": "quant",
+      "title": "策略生成器",
+      "pageIndex": 4,
+      "pageType": "task-driven",
+      "deviceType": "desktop",
+      "viewportMode": "document-scroll",
+      "visualNorthStar": "向导式策略生成：分步骤填写基础信息、标的配置、高级参数，降低量化策略入门门槛。",
+      "compositionPattern": "Step wizard with sticky summary sidebar: progress steps top + form panels + live preview summary.",
+      "continuityAnchors": [
+        "shared sidebar navigation",
+        "top header with search and user",
+        "card surface treatment",
+        "Inter + Noto Sans SC typography"
+      ],
+      "componentPlan": [],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "domIdsRequired": [
+        "nav-index",
+        "nav-factor-library",
+        "nav-strategy-editor",
+        "nav-strategy-generator",
+        "nav-market-quotes",
+        "nav-backtest-report",
+        "nav-performance-portfolio",
+        "step-basic",
+        "step-config",
+        "step-advanced",
+        "btn-generate"
+      ]
+    },
+    {
+      "nodeId": "page-market-quotes",
+      "htmlSrc": "pages/market-quotes.html",
+      "brandPrefix": "quant",
+      "title": "实时行情",
+      "pageIndex": 5,
+      "pageType": "information-dense",
+      "deviceType": "desktop",
+      "viewportMode": "document-scroll",
+      "visualNorthStar": "实时行情终端：左侧自选股/期货列表、右侧 K 线图与五档盘口，突出数据时效性与交易感。",
+      "compositionPattern": "Split trading terminal: watchlist left + chart/orderbook right with stacked indicator bands.",
+      "continuityAnchors": [
+        "shared sidebar navigation",
+        "top header with search and user",
+        "card surface treatment",
+        "Inter + Noto Sans SC typography"
+      ],
+      "componentPlan": [],
+      "imagePlan": [],
+      "chartsRequired": true,
+      "domIdsRequired": [
+        "nav-index",
+        "nav-factor-library",
+        "nav-strategy-editor",
+        "nav-strategy-generator",
+        "nav-market-quotes",
+        "nav-backtest-report",
+        "nav-performance-portfolio",
+        "watchlist-search",
+        "quote-chart",
+        "order-book"
+      ]
+    },
+    {
+      "nodeId": "page-backtest-report",
+      "htmlSrc": "pages/backtest-report.html",
+      "brandPrefix": "quant",
+      "title": "回测报告",
+      "pageIndex": 6,
+      "pageType": "information-dense",
+      "deviceType": "desktop",
+      "viewportMode": "document-scroll",
+      "visualNorthStar": "策略回测结果页：收益曲线、100+ 绩效指标、交易记录与周期分析，建立数据驱动的评估视角。",
+      "compositionPattern": "Report dashboard: hero metrics band + tabs for returns / trades / analysis / export.",
+      "continuityAnchors": [
+        "shared sidebar navigation",
+        "top header with search and user",
+        "card surface treatment",
+        "Inter + Noto Sans SC typography"
+      ],
+      "componentPlan": [],
+      "imagePlan": [],
+      "chartsRequired": true,
+      "domIdsRequired": [
+        "nav-index",
+        "nav-factor-library",
+        "nav-strategy-editor",
+        "nav-strategy-generator",
+        "nav-market-quotes",
+        "nav-backtest-report",
+        "nav-performance-portfolio",
+        "tab-overview",
+        "tab-trades",
+        "tab-analysis",
+        "btn-export-pdf"
+      ]
+    },
+    {
+      "nodeId": "page-performance-portfolio",
+      "htmlSrc": "pages/performance-portfolio.html",
+      "brandPrefix": "quant",
+      "title": "绩效报告/持仓",
+      "pageIndex": 7,
+      "pageType": "information-dense",
+      "deviceType": "desktop",
+      "viewportMode": "document-scroll",
+      "visualNorthStar": "账户绩效与持仓全景：资产概览、持仓列表、历史收益与风险指标，服务于教学考核场景。",
+      "compositionPattern": "Portfolio overview: asset summary cards + allocation chart + positions table + risk sidebar.",
+      "continuityAnchors": [
+        "shared sidebar navigation",
+        "top header with search and user",
+        "card surface treatment",
+        "Inter + Noto Sans SC typography"
+      ],
+      "componentPlan": [],
+      "imagePlan": [],
+      "chartsRequired": true,
+      "domIdsRequired": [
+        "nav-index",
+        "nav-factor-library",
+        "nav-strategy-editor",
+        "nav-strategy-generator",
+        "nav-market-quotes",
+        "nav-backtest-report",
+        "nav-performance-portfolio",
+        "positions-table",
+        "allocation-chart",
+        "btn-trade"
+      ]
+    },
+    {
+      "nodeId": "page-simulated-trading",
+      "htmlSrc": "pages/simulated-trading.html",
+      "brandPrefix": "quant",
+      "title": "模拟交易",
+      "pageIndex": 8,
+      "pageType": "task-driven",
+      "deviceType": "desktop",
+      "viewportMode": "document-scroll",
+      "visualNorthStar": "策略驱动模拟交易：用户选择自建策略后，系统自动按策略信号进行虚拟撮合，展示配置、运行状态、信号日志、成交记录、持仓与绩效曲线。",
+      "compositionPattern": "Strategy-driven simulation layout: strategy selector + config panel + run control + signal log + trade log + positions and performance chart.",
+      "continuityAnchors": [
+        "shared sidebar navigation",
+        "top header with search and user",
+        "card surface treatment",
+        "Inter + Noto Sans SC typography"
+      ],
+      "componentPlan": [],
+      "imagePlan": [],
+      "chartsRequired": true,
+      "domIdsRequired": [
+        "nav-index",
+        "nav-factor-library",
+        "nav-strategy-editor",
+        "nav-strategy-generator",
+        "nav-market-quotes",
+        "nav-backtest-report",
+        "nav-simulated-trading",
+        "nav-strategy-ranking",
+        "nav-performance-portfolio",
+        "strategy-selector",
+        "sim-config",
+        "sim-run-status",
+        "signal-log",
+        "trade-log",
+        "position-list",
+        "sim-chart"
+      ]
+    },
+    {
+      "nodeId": "page-strategy-ranking",
+      "htmlSrc": "pages/strategy-ranking.html",
+      "brandPrefix": "quant",
+      "title": "策略排行",
+      "pageIndex": 9,
+      "pageType": "information-dense",
+      "deviceType": "desktop",
+      "viewportMode": "document-scroll",
+      "visualNorthStar": "策略绩效排行榜：多维排序、筛选与对比，帮助教师评分与学生发现优秀策略。",
+      "compositionPattern": "Ranking dashboard: filter bar + leaderboard table + comparison charts + medal highlights.",
+      "continuityAnchors": [
+        "shared sidebar navigation",
+        "top header with search and user",
+        "card surface treatment",
+        "Inter + Noto Sans SC typography"
+      ],
+      "componentPlan": [],
+      "imagePlan": [],
+      "chartsRequired": true,
+      "domIdsRequired": [
+        "nav-index",
+        "nav-factor-library",
+        "nav-strategy-editor",
+        "nav-strategy-generator",
+        "nav-market-quotes",
+        "nav-backtest-report",
+        "nav-simulated-trading",
+        "nav-strategy-ranking",
+        "nav-performance-portfolio",
+        "ranking-filter",
+        "ranking-table",
+        "ranking-chart"
+      ]
+    },
+    {
+      "nodeId": "page-teacher-grading",
+      "htmlSrc": "pages/teacher-grading.html",
+      "brandPrefix": "quant",
+      "title": "教师考核评分",
+      "pageIndex": 10,
+      "pageType": "information-dense",
+      "deviceType": "desktop",
+      "viewportMode": "document-scroll",
+      "visualNorthStar": "",
+      "compositionPattern": "",
+      "continuityAnchors": [
+        "shared sidebar navigation",
+        "top header with search and user",
+        "card surface treatment",
+        "Inter + Noto Sans SC typography"
+      ],
+      "componentPlan": [],
+      "imagePlan": [],
+      "chartsRequired": true,
+      "domIdsRequired": []
+    },
+    {
+      "nodeId": "page-function-toolbox",
+      "htmlSrc": "pages/function-toolbox.html",
+      "brandPrefix": "quant",
+      "title": "API 函数工具箱",
+      "pageIndex": 11,
+      "pageType": "information-dense",
+      "deviceType": "desktop",
+      "viewportMode": "document-scroll",
+      "visualNorthStar": "",
+      "compositionPattern": "",
+      "continuityAnchors": [
+        "shared sidebar navigation",
+        "top header with search and user",
+        "card surface treatment",
+        "Inter + Noto Sans SC typography"
+      ],
+      "componentPlan": [],
+      "imagePlan": [],
+      "chartsRequired": true,
+      "domIdsRequired": []
+    },
+    {
+      "nodeId": "page-factor-analysis-report",
+      "htmlSrc": "pages/factor-analysis-report.html",
+      "brandPrefix": "quant",
+      "title": "单因子分析报告",
+      "pageIndex": 12,
+      "pageType": "information-dense",
+      "deviceType": "desktop",
+      "viewportMode": "document-scroll",
+      "visualNorthStar": "",
+      "compositionPattern": "",
+      "continuityAnchors": [
+        "shared sidebar navigation",
+        "top header with search and user",
+        "card surface treatment",
+        "Inter + Noto Sans SC typography"
+      ],
+      "componentPlan": [],
+      "imagePlan": [],
+      "chartsRequired": true,
+      "domIdsRequired": []
+    },
+    {
+      "nodeId": "page-manual-trading",
+      "htmlSrc": "pages/manual-trading.html",
+      "brandPrefix": "quant",
+      "title": "手动交易下单",
+      "pageIndex": 13,
+      "pageType": "task-driven",
+      "deviceType": "desktop",
+      "viewportMode": "document-scroll",
+      "visualNorthStar": "",
+      "compositionPattern": "",
+      "continuityAnchors": [
+        "shared sidebar navigation",
+        "top header with search and user",
+        "card surface treatment",
+        "Inter + Noto Sans SC typography"
+      ],
+      "componentPlan": [],
+      "imagePlan": [],
+      "chartsRequired": true,
+      "domIdsRequired": []
+    }
+  ],
+  "assets": [],
+  "wiringPlan": [],
+  "hiddenInteractionPlan": []
+}

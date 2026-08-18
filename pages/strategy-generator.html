@@ -1,0 +1,927 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>策略生成器</title>
+    <style id="theme-vars">
+/* Quant Trading Teaching Platform — Brand Tokens */
+/* Professional finance terminal aesthetic: cool neutral + deep indigo brand */
+
+:root {
+  /* Base surfaces */
+  --quant-background: #0b0c10;
+  --quant-foreground: #f1f5f9;
+  --quant-card: #11131a;
+  --quant-card-foreground: #f1f5f9;
+  --quant-popover: #151922;
+  --quant-popover-foreground: #f1f5f9;
+
+  /* Brand */
+  --quant-primary: #3b5bdb;
+  --quant-primary-foreground: #ffffff;
+
+  /* Muted */
+  --quant-muted: #1a1d28;
+  --quant-muted-foreground: #94a3b8;
+
+  /* Borders / inputs */
+  --quant-border: #2a3042;
+  --quant-input: #1a1d28;
+  --quant-ring: #3b5bdb;
+
+  /* Radius */
+  --quant-radius-small: 4px;
+  --quant-radius-medium: 8px;
+  --quant-radius-large: 12px;
+
+  /* Extended semantic surface */
+  --quant-surface: #151922;
+  --quant-surface-2: #1e2230;
+  --quant-ink: #f1f5f9;
+  --quant-ink-2: #94a3b8;
+  --quant-ink-3: #64748b;
+  --quant-line: #2a3042;
+
+  /* Data / status hues */
+  --state-success: #22c55e;
+  --state-warning: #f59e0b;
+  --state-error: #ef4444;
+  --state-info: #3b82f6;
+
+  /* Finance-specific accent tints */
+  --quant-up: #22c55e;
+  --quant-down: #ef4444;
+
+  /* Typography */
+  --font-sans: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, monospace;
+
+  /* Spacing */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 80px;
+
+  /* Shadows */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 1px rgba(0, 0, 0, 0.03);
+  --shadow-2: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 24px 60px -20px rgba(0, 0, 0, 0.60);
+}
+
+/* Light mode override (kept for completeness; project defaults to dark) */
+:root[data-theme="light"] {
+  --quant-background: #f8fafc;
+  --quant-foreground: #0f172a;
+  --quant-card: #ffffff;
+  --quant-card-foreground: #0f172a;
+  --quant-popover: #ffffff;
+  --quant-popover-foreground: #0f172a;
+  --quant-muted: #f1f5f9;
+  --quant-muted-foreground: #64748b;
+  --quant-border: #e2e8f0;
+  --quant-input: #ffffff;
+  --quant-surface: #ffffff;
+  --quant-surface-2: #f1f5f9;
+  --quant-ink: #0f172a;
+  --quant-ink-2: #475569;
+  --quant-ink-3: #94a3b8;
+  --quant-line: #e2e8f0;
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
+  --shadow-2: 0 8px 24px -8px rgba(15, 23, 42, 0.18);
+  --shadow-3: 0 24px 60px -20px rgba(15, 23, 42, 0.30);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--quant-background);
+    color: var(--quant-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--quant-background);
+    color: var(--quant-foreground);
+    line-height: 1.6;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+    </style>
+    
+  <script>
+    window.addEventListener('error', function (e) {
+      if (e && e.message && e.message.includes && e.message.includes('cross-origin frame')) {
+        e.preventDefault();
+        return false;
+      }
+    });
+  </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--quant-background);
+    --color-foreground: var(--quant-foreground);
+    --color-card: var(--quant-card);
+    --color-card-foreground: var(--quant-card-foreground);
+    --color-popover: var(--quant-popover);
+    --color-popover-foreground: var(--quant-popover-foreground);
+    --color-primary: var(--quant-primary);
+    --color-primary-foreground: var(--quant-primary-foreground);
+    --color-muted: var(--quant-muted);
+    --color-muted-foreground: var(--quant-muted-foreground);
+    --color-border: var(--quant-border);
+    --color-input: var(--quant-input);
+    --color-ring: var(--quant-ring);
+    --radius-sm: var(--quant-radius-small);
+    --radius-md: var(--quant-radius-medium);
+    --radius-lg: var(--quant-radius-large);
+  }
+  @layer base {
+    body { background: var(--quant-background); color: var(--quant-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--quant-background); }
+      .text-background { color: var(--quant-background); }
+      .border-background { border-color: var(--quant-background); }
+      .ring-background { --tw-ring-color: var(--quant-background); }
+      .bg-foreground { background-color: var(--quant-foreground); }
+      .text-foreground { color: var(--quant-foreground); }
+      .border-foreground { border-color: var(--quant-foreground); }
+      .ring-foreground { --tw-ring-color: var(--quant-foreground); }
+      .bg-card { background-color: var(--quant-card); }
+      .text-card { color: var(--quant-card); }
+      .border-card { border-color: var(--quant-card); }
+      .ring-card { --tw-ring-color: var(--quant-card); }
+      .bg-card-foreground { background-color: var(--quant-card-foreground); }
+      .text-card-foreground { color: var(--quant-card-foreground); }
+      .border-card-foreground { border-color: var(--quant-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--quant-card-foreground); }
+      .bg-popover { background-color: var(--quant-popover); }
+      .text-popover { color: var(--quant-popover); }
+      .border-popover { border-color: var(--quant-popover); }
+      .ring-popover { --tw-ring-color: var(--quant-popover); }
+      .bg-popover-foreground { background-color: var(--quant-popover-foreground); }
+      .text-popover-foreground { color: var(--quant-popover-foreground); }
+      .border-popover-foreground { border-color: var(--quant-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--quant-popover-foreground); }
+      .bg-primary { background-color: var(--quant-primary); }
+      .text-primary { color: var(--quant-primary); }
+      .border-primary { border-color: var(--quant-primary); }
+      .ring-primary { --tw-ring-color: var(--quant-primary); }
+      .bg-primary-foreground { background-color: var(--quant-primary-foreground); }
+      .text-primary-foreground { color: var(--quant-primary-foreground); }
+      .border-primary-foreground { border-color: var(--quant-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--quant-primary-foreground); }
+      .bg-muted { background-color: var(--quant-muted); }
+      .text-muted { color: var(--quant-muted); }
+      .border-muted { border-color: var(--quant-muted); }
+      .ring-muted { --tw-ring-color: var(--quant-muted); }
+      .bg-muted-foreground { background-color: var(--quant-muted-foreground); }
+      .text-muted-foreground { color: var(--quant-muted-foreground); }
+      .border-muted-foreground { border-color: var(--quant-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--quant-muted-foreground); }
+      .bg-border { background-color: var(--quant-border); }
+      .text-border { color: var(--quant-border); }
+      .border-border { border-color: var(--quant-border); }
+      .ring-border { --tw-ring-color: var(--quant-border); }
+      .bg-input { background-color: var(--quant-input); }
+      .text-input { color: var(--quant-input); }
+      .border-input { border-color: var(--quant-input); }
+      .ring-input { --tw-ring-color: var(--quant-input); }
+      .bg-ring { background-color: var(--quant-ring); }
+      .text-ring { color: var(--quant-ring); }
+      .border-ring { border-color: var(--quant-ring); }
+      .ring-ring { --tw-ring-color: var(--quant-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <style id="critical-layout">
+      .quant-shell { display: flex; min-height: 100vh; flex-direction: column; }
+      .quant-top-header { position: fixed; inset: 0 0 auto 0; height: 64px; z-index: 50; }
+      .quant-sidebar { position: fixed; top: 64px; left: 0; bottom: 0; width: 240px; overflow-y: auto; z-index: 40; }
+      .quant-main { margin-left: 240px; margin-top: 64px; min-height: calc(100vh - 64px); }
+      @media (max-width: 1024px) {
+        .quant-sidebar { display: none; }
+        .quant-main { margin-left: 0; }
+      }
+    </style>
+    <header class="quant-top-header bg-card/95 border-b border-border flex items-center px-4 backdrop-blur-sm">
+      <a href="./index.html" class="w-60 flex items-center gap-2 shrink-0">
+        <i data-lucide="bar-chart-2" class="w-6 h-6 text-primary"></i>
+        <span class="font-semibold text-lg tracking-tight">量化教学平台</span>
+      </a>
+      <div class="flex-1 px-4">
+        <div class="relative max-w-xl">
+          <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground"></i>
+          <input type="text" placeholder="搜索标的、因子、策略..." class="w-full bg-input border border-border rounded-md pl-9 pr-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button class="relative p-2 rounded-md hover:bg-muted transition-colors" aria-label="通知">
+          <i data-lucide="bell" class="w-5 h-5"></i>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
+        </button>
+        <div class="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">U</div>
+      </div>
+    </header>
+    <aside class="quant-sidebar bg-card border-r border-border p-3">
+  <nav class="space-y-1" aria-label="主导航">
+    <a href="./index.html" id="nav-index" data-dom-id="nav-index" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="layout-dashboard" class="w-4 h-4"></i> 工作台
+    </a>
+    <a href="./factor-library.html" id="nav-factor-library" data-dom-id="nav-factor-library" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="database" class="w-4 h-4"></i> 因子库
+    </a>
+    <a href="./strategy-editor.html" id="nav-strategy-editor" data-dom-id="nav-strategy-editor" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="code-2" class="w-4 h-4"></i> 策略编辑器
+    </a>
+    <a href="./strategy-generator.html" id="nav-strategy-generator" data-dom-id="nav-strategy-generator" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium bg-primary/10 text-primary hover:bg-primary/15 transition-colors">
+      <i data-lucide="wand-2" class="w-4 h-4"></i> 策略生成器
+    </a>
+    <a href="./market-quotes.html" id="nav-market-quotes" data-dom-id="nav-market-quotes" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="line-chart" class="w-4 h-4"></i> 实时行情
+    </a>
+    <a href="./backtest-report.html" id="nav-backtest-report" data-dom-id="nav-backtest-report" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="bar-chart-3" class="w-4 h-4"></i> 回测报告
+    </a>
+    <a href="./simulated-trading.html" id="nav-simulated-trading" data-dom-id="nav-simulated-trading" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="play-circle" class="w-4 h-4"></i> 模拟交易
+    </a>
+    <a href="./strategy-ranking.html" id="nav-strategy-ranking" data-dom-id="nav-strategy-ranking" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="trophy" class="w-4 h-4"></i> 策略排行
+    </a>
+    <a href="./performance-portfolio.html" id="nav-performance-portfolio" data-dom-id="nav-performance-portfolio" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="pie-chart" class="w-4 h-4"></i> 绩效/持仓
+    </a>
+    <a href="./teacher-grading.html" id="nav-teacher-grading" data-dom-id="nav-teacher-grading" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="clipboard-check" class="w-4 h-4"></i> 教师考核评分
+    </a>
+    <a href="./function-toolbox.html" id="nav-function-toolbox" data-dom-id="nav-function-toolbox" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="toolbox" class="w-4 h-4"></i> API 函数工具箱
+    </a>
+    <a href="./factor-analysis-report.html" id="nav-factor-analysis-report" data-dom-id="nav-factor-analysis-report" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+      <i data-lucide="file-bar-chart" class="w-4 h-4"></i> 单因子分析报告
+    </a></nav>
+</aside>
+    <main class="quant-main p-6">
+      <div class="max-w-7xl mx-auto space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-2xl font-semibold text-foreground">策略生成器</h1>
+            <p class="text-sm text-muted-foreground mt-1">通过向导式流程快速生成并配置量化策略模板。</p>
+          </div>
+          <button id="btn-generate" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors shadow-sm">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> 生成策略
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+          <div data-ui-step class="lg:col-span-2 space-y-6">
+            <div class="bg-card border border-border rounded-lg p-6">
+              <div class="flex items-center justify-between w-full" aria-label="策略生成进度">
+                <div class="flex flex-col items-center gap-2">
+                  <button type="button" data-step="1" class="w-8 h-8 rounded-full bg-muted text-muted-foreground flex items-center justify-center text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring">1</button>
+                  <span class="text-xs font-medium text-muted-foreground transition-colors">策略编辑信息</span>
+                </div>
+                <div data-step-line class="h-0.5 flex-1 bg-border mx-4"></div>
+                <div class="flex flex-col items-center gap-2">
+                  <button type="button" data-step="2" class="w-8 h-8 rounded-full bg-muted text-muted-foreground flex items-center justify-center text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring">2</button>
+                  <span class="text-xs font-medium text-muted-foreground transition-colors">策略基础配置</span>
+                </div>
+                <div data-step-line class="h-0.5 flex-1 bg-border mx-4"></div>
+                <div class="flex flex-col items-center gap-2">
+                  <button type="button" data-step="3" class="w-8 h-8 rounded-full bg-muted text-muted-foreground flex items-center justify-center text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring">3</button>
+                  <span class="text-xs font-medium text-muted-foreground transition-colors">高级配置选项</span>
+                </div>
+              </div>
+            </div>
+
+            <section data-step-panel="1" class="bg-card border border-border rounded-lg p-6 space-y-5">
+              <div class="flex items-center gap-2 pb-4 border-b border-border">
+                <i data-lucide="file-text" class="w-5 h-5 text-primary"></i>
+                <h2 class="text-lg font-medium text-foreground">第一步：策略编辑信息</h2>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="space-y-2 md:col-span-2">
+                  <label for="strategy-name" class="block text-sm font-medium text-foreground">策略名称</label>
+                  <input id="strategy-name" type="text" placeholder="例如：双均线趋势策略" class="w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+                </div>
+                <div class="space-y-2 md:col-span-2">
+                  <label for="strategy-desc" class="block text-sm font-medium text-foreground">策略描述</label>
+                  <textarea id="strategy-desc" rows="3" placeholder="描述策略逻辑、适用场景与风险控制思路..." class="w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring resize-none"></textarea>
+                </div>
+                <div class="space-y-2 md:col-span-2">
+                  <label for="strategy-tags" class="block text-sm font-medium text-foreground">策略标签</label>
+                  <input id="strategy-tags" type="text" placeholder="输入标签，用逗号分隔，如 趋势, 均值回归, 多因子" class="w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+                  <div id="tags-preview" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div class="space-y-2">
+                  <label for="strategy-language" class="block text-sm font-medium text-foreground">编程语言</label>
+                  <div class="relative">
+                    <select id="strategy-language" class="w-full appearance-none bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+                      <option value="python">Python</option>
+                      <option value="cpp">C++</option>
+                      <option value="rust">Rust</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none"></i>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <label for="backtest-account" class="block text-sm font-medium text-foreground">回测账户</label>
+                  <input id="backtest-account" type="text" placeholder="默认回测账户" class="w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+                </div>
+                <div class="space-y-2 md:col-span-2">
+                  <label for="initial-capital" class="block text-sm font-medium text-foreground">初始资金</label>
+                  <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">¥</span>
+                    <input id="initial-capital" type="number" placeholder="1000000" class="w-full bg-input border border-border rounded-md pl-8 pr-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+                  </div>
+                </div>
+              </div>
+              <div class="flex justify-end pt-2">
+                <button type="button" data-step-next class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
+                  下一步 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </section>
+
+            <section data-step-panel="2" class="hidden bg-card border border-border rounded-lg p-6 space-y-5">
+              <div class="flex items-center gap-2 pb-4 border-b border-border">
+                <i data-lucide="sliders-horizontal" class="w-5 h-5 text-primary"></i>
+                <h2 class="text-lg font-medium text-foreground">第二步：策略基础配置</h2>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="space-y-2 md:col-span-2">
+                  <div class="flex items-center justify-between">
+                    <label class="block text-sm font-medium text-foreground">标的选择</label>
+                    <div class="flex items-center gap-2">
+                      <button type="button" id="symbol-select-all" class="inline-flex items-center gap-1 text-xs px-2 py-1 rounded-md bg-muted text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="check-square" class="w-3 h-3"></i> 全选
+                      </button>
+                      <button type="button" id="symbol-clear" class="inline-flex items-center gap-1 text-xs px-2 py-1 rounded-md bg-muted text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="x-square" class="w-3 h-3"></i> 清空
+                      </button>
+                    </div>
+                  </div>
+                  <div id="symbol-options" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    <label class="flex items-center gap-2 px-3 py-2 rounded-md bg-input border border-border text-sm text-foreground cursor-pointer hover:bg-muted transition-colors">
+                      <input type="checkbox" value="000001.SZ" class="symbol-checkbox rounded border-border text-primary focus:ring-ring bg-input">
+                      <span>000001.SZ</span>
+                    </label>
+                    <label class="flex items-center gap-2 px-3 py-2 rounded-md bg-input border border-border text-sm text-foreground cursor-pointer hover:bg-muted transition-colors">
+                      <input type="checkbox" value="000002.SZ" class="symbol-checkbox rounded border-border text-primary focus:ring-ring bg-input">
+                      <span>000002.SZ</span>
+                    </label>
+                    <label class="flex items-center gap-2 px-3 py-2 rounded-md bg-input border border-border text-sm text-foreground cursor-pointer hover:bg-muted transition-colors">
+                      <input type="checkbox" value="000858.SZ" class="symbol-checkbox rounded border-border text-primary focus:ring-ring bg-input">
+                      <span>000858.SZ</span>
+                    </label>
+                    <label class="flex items-center gap-2 px-3 py-2 rounded-md bg-input border border-border text-sm text-foreground cursor-pointer hover:bg-muted transition-colors">
+                      <input type="checkbox" value="002415.SZ" class="symbol-checkbox rounded border-border text-primary focus:ring-ring bg-input">
+                      <span>002415.SZ</span>
+                    </label>
+                    <label class="flex items-center gap-2 px-3 py-2 rounded-md bg-input border border-border text-sm text-foreground cursor-pointer hover:bg-muted transition-colors">
+                      <input type="checkbox" value="600000.SH" class="symbol-checkbox rounded border-border text-primary focus:ring-ring bg-input">
+                      <span>600000.SH</span>
+                    </label>
+                    <label class="flex items-center gap-2 px-3 py-2 rounded-md bg-input border border-border text-sm text-foreground cursor-pointer hover:bg-muted transition-colors">
+                      <input type="checkbox" value="600519.SH" class="symbol-checkbox rounded border-border text-primary focus:ring-ring bg-input">
+                      <span>600519.SH</span>
+                    </label>
+                    <label class="flex items-center gap-2 px-3 py-2 rounded-md bg-input border border-border text-sm text-foreground cursor-pointer hover:bg-muted transition-colors">
+                      <input type="checkbox" value="601318.SH" class="symbol-checkbox rounded border-border text-primary focus:ring-ring bg-input">
+                      <span>601318.SH</span>
+                    </label>
+                    <label class="flex items-center gap-2 px-3 py-2 rounded-md bg-input border border-border text-sm text-foreground cursor-pointer hover:bg-muted transition-colors">
+                      <input type="checkbox" value="510300.SH" class="symbol-checkbox rounded border-border text-primary focus:ring-ring bg-input">
+                      <span>510300.SH</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <label for="data-refresh-rate" class="block text-sm font-medium text-foreground">数据频率</label>
+                  <div class="relative">
+                    <select id="data-refresh-rate" class="w-full appearance-none bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+                      <option value="1m">1 分钟</option>
+                      <option value="5m">5 分钟</option>
+                      <option value="15m">15 分钟</option>
+                      <option value="1h">1 小时</option>
+                      <option value="1d" selected>日线</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none"></i>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <label for="adjustment-method" class="block text-sm font-medium text-foreground">复权方式</label>
+                  <div class="relative">
+                    <select id="adjustment-method" class="w-full appearance-none bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+                      <option value="pre" selected>前复权</option>
+                      <option value="post">后复权</option>
+                      <option value="none">不复权</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none"></i>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <label for="slippage" class="block text-sm font-medium text-foreground">滑点设置</label>
+                  <div class="relative">
+                    <input id="slippage" type="number" step="0.0001" value="0.002" class="w-full bg-input border border-border rounded-md px-3 py-2 pr-14 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground">元/股</span>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <label for="data-register" class="block text-sm font-medium text-foreground">标的数据注册</label>
+                  <div class="relative">
+                    <select id="data-register" class="w-full appearance-none bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+                      <option value="auto">自动注册</option>
+                      <option value="manual">手动注册</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="flex justify-between pt-2">
+                <button type="button" data-step-prev class="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-border text-foreground text-sm font-medium hover:bg-muted transition-colors">
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i> 上一步
+                </button>
+                <button type="button" data-step-next class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
+                  下一步 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </section>
+
+            <section data-step-panel="3" class="hidden bg-card border border-border rounded-lg p-6 space-y-5">
+              <div class="flex items-center gap-2 pb-4 border-b border-border">
+                <i data-lucide="cpu" class="w-5 h-5 text-primary"></i>
+                <h2 class="text-lg font-medium text-foreground">第三步：高级配置选项</h2>
+              </div>
+              <div class="grid grid-cols-1 gap-5">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <label class="block text-sm font-medium text-foreground">策略参数</label>
+                    <button type="button" id="param-add" class="inline-flex items-center gap-1 text-xs px-2 py-1 rounded-md bg-muted text-muted-foreground hover:text-foreground transition-colors">
+                      <i data-lucide="plus" class="w-3 h-3"></i> 添加参数
+                    </button>
+                  </div>
+                  <div class="overflow-x-auto rounded-md border border-border">
+                    <table class="w-full text-sm text-left">
+                      <thead class="bg-muted text-muted-foreground">
+                        <tr>
+                          <th class="px-3 py-2 font-medium">参数名</th>
+                          <th class="px-3 py-2 font-medium">默认值</th>
+                          <th class="px-3 py-2 font-medium">类型</th>
+                          <th class="px-3 py-2 font-medium">描述</th>
+                          <th class="px-3 py-2 font-medium text-right">操作</th>
+                        </tr>
+                      </thead>
+                      <tbody id="param-table-body" class="divide-y divide-border bg-card">
+                        <tr class="param-row">
+                          <td class="px-2 py-2"><input type="text" class="param-name w-full bg-input border border-border rounded px-2 py-1 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring" value="short_window"></td>
+                          <td class="px-2 py-2"><input type="text" class="param-value w-full bg-input border border-border rounded px-2 py-1 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring" value="5"></td>
+                          <td class="px-2 py-2">
+                            <select class="param-type w-full bg-input border border-border rounded px-2 py-1 text-foreground focus:outline-none focus:ring-1 focus:ring-ring">
+                              <option value="int" selected>int</option>
+                              <option value="float">float</option>
+                              <option value="bool">bool</option>
+                              <option value="str">str</option>
+                            </select>
+                          </td>
+                          <td class="px-2 py-2"><input type="text" class="param-desc w-full bg-input border border-border rounded px-2 py-1 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring" value="短期窗口"></td>
+                          <td class="px-2 py-2 text-right"><button type="button" class="param-remove text-muted-foreground hover:text-[var(--quant-down)] transition-colors"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>
+                        </tr>
+                        <tr class="param-row">
+                          <td class="px-2 py-2"><input type="text" class="param-name w-full bg-input border border-border rounded px-2 py-1 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring" value="long_window"></td>
+                          <td class="px-2 py-2"><input type="text" class="param-value w-full bg-input border border-border rounded px-2 py-1 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring" value="20"></td>
+                          <td class="px-2 py-2">
+                            <select class="param-type w-full bg-input border border-border rounded px-2 py-1 text-foreground focus:outline-none focus:ring-1 focus:ring-ring">
+                              <option value="int" selected>int</option>
+                              <option value="float">float</option>
+                              <option value="bool">bool</option>
+                              <option value="str">str</option>
+                            </select>
+                          </td>
+                          <td class="px-2 py-2"><input type="text" class="param-desc w-full bg-input border border-border rounded px-2 py-1 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring" value="长期窗口"></td>
+                          <td class="px-2 py-2 text-right"><button type="button" class="param-remove text-muted-foreground hover:text-[var(--quant-down)] transition-colors"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <label class="block text-sm font-medium text-foreground">自定义函数入口</label>
+                  <div class="space-y-3">
+                    <div class="space-y-1">
+                      <span class="text-xs text-muted-foreground">初始化函数 initialize</span>
+                      <textarea id="fn-initialize" rows="3" placeholder="def initialize(context):&#10;    context.cash = 1000000&#10;    context.symbols = []" class="w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring font-mono resize-none"></textarea>
+                    </div>
+                    <div class="space-y-1">
+                      <span class="text-xs text-muted-foreground">盘前函数 before_trading_start</span>
+                      <textarea id="fn-before" rows="3" placeholder="def before_trading_start(context, data):&#10;    pass" class="w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring font-mono resize-none"></textarea>
+                    </div>
+                    <div class="space-y-1">
+                      <span class="text-xs text-muted-foreground">交易函数 handle_data</span>
+                      <textarea id="fn-handle" rows="4" placeholder="def handle_data(context, data):&#10;    for symbol in context.symbols:&#10;        # 在此编写主交易逻辑&#10;        pass" class="w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring font-mono resize-none"></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex justify-between pt-2">
+                <button type="button" data-step-prev class="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-border text-foreground text-sm font-medium hover:bg-muted transition-colors">
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i> 上一步
+                </button>
+                <button type="button" data-step-next class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
+                  <i data-lucide="check" class="w-4 h-4"></i> 完成配置
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <aside class="lg:col-span-1 space-y-6">
+            <div class="bg-card border border-border rounded-lg p-5 space-y-4 sticky top-24">
+              <div class="flex items-center gap-2 pb-3 border-b border-border">
+                <i data-lucide="clipboard-list" class="w-5 h-5 text-primary"></i>
+                <h3 class="text-base font-medium text-foreground">实时摘要</h3>
+              </div>
+              <div class="space-y-3 text-sm">
+                <div class="flex justify-between gap-3">
+                  <span class="text-muted-foreground shrink-0">策略名称</span>
+                  <span id="summary-name" class="text-foreground font-medium truncate text-right">-</span>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <span class="text-muted-foreground shrink-0">策略描述</span>
+                  <span id="summary-desc" class="text-foreground font-medium truncate text-right">-</span>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <span class="text-muted-foreground shrink-0">标签</span>
+                  <span id="summary-tags" class="text-foreground font-medium truncate text-right">-</span>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <span class="text-muted-foreground shrink-0">编程语言</span>
+                  <span id="summary-language" class="text-foreground font-medium truncate text-right">Python</span>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <span class="text-muted-foreground shrink-0">回测账户</span>
+                  <span id="summary-account" class="text-foreground font-medium truncate text-right">-</span>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <span class="text-muted-foreground shrink-0">初始资金</span>
+                  <span id="summary-capital" class="text-foreground font-medium truncate text-right">-</span>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <span class="text-muted-foreground shrink-0">标的选择</span>
+                  <span id="summary-symbol" class="text-foreground font-medium truncate text-right">-</span>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <span class="text-muted-foreground shrink-0">数据频率</span>
+                  <span id="summary-refresh" class="text-foreground font-medium truncate text-right">日线</span>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <span class="text-muted-foreground shrink-0">复权方式</span>
+                  <span id="summary-adjustment" class="text-foreground font-medium truncate text-right">前复权</span>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <span class="text-muted-foreground shrink-0">滑点</span>
+                  <span id="summary-slippage" class="text-foreground font-medium truncate text-right">0.002 元/股</span>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <span class="text-muted-foreground shrink-0">数据注册</span>
+                  <span id="summary-register" class="text-foreground font-medium truncate text-right">自动注册</span>
+                </div>
+                <div class="pt-3 border-t border-border">
+                  <p class="text-muted-foreground mb-2">策略参数</p>
+                  <pre id="summary-params" class="bg-input border border-border rounded-md p-2 text-xs text-foreground font-mono overflow-x-auto">-</pre>
+                </div>
+                <div>
+                  <p class="text-muted-foreground mb-2">函数入口</p>
+                  <pre id="summary-functions" class="bg-input border border-border rounded-md p-2 text-xs text-foreground font-mono overflow-x-auto">-</pre>
+                </div>
+              </div>
+              <button id="btn-generate-summary" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> 生成策略
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <div id="modal-success" class="fixed inset-0 z-[60] hidden items-center justify-center bg-[rgba(0,0,0,0.6)] backdrop-blur-sm" aria-modal="true" role="dialog">
+      <div class="bg-card border border-border rounded-lg shadow-3 w-full max-w-3xl max-h-[90vh] flex flex-col m-4">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-border">
+          <h3 class="text-lg font-medium text-foreground flex items-center gap-2">
+            <i data-lucide="check-circle" class="w-5 h-5 text-[var(--quant-up)]"></i> 策略生成成功
+          </h3>
+          <button type="button" data-modal-close class="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors" aria-label="关闭">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div class="px-5 py-4 overflow-y-auto space-y-4">
+          <p class="text-sm text-muted-foreground">策略 <span id="modal-strategy-name" class="text-foreground font-medium"></span> 已生成，可直接复制到策略编辑器中使用。</p>
+          <div class="relative">
+            <pre class="bg-input border border-border rounded-md p-3 text-xs font-mono text-foreground overflow-x-auto"><code id="modal-code"></code></pre>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 px-5 py-4 border-t border-border">
+          <button type="button" data-modal-close class="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-border text-foreground text-sm font-medium hover:bg-muted transition-colors">
+            关闭
+          </button>
+          <button type="button" id="btn-copy-code" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
+            <i data-lucide="copy" class="w-4 h-4"></i> 复制代码
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../assets/js/ui.js"></script>
+    <script>
+      (function () {
+        'use strict';
+
+        const $ = (id) => document.getElementById(id);
+
+        const summaryMap = {
+          'strategy-name': { el: 'summary-name', fmt: v => v || '-' },
+          'strategy-desc': { el: 'summary-desc', fmt: v => v || '-' },
+          'strategy-tags': { el: 'summary-tags', fmt: v => v ? v.split(',').map(t => t.trim()).filter(Boolean).join(', ') : '-' },
+          'strategy-language': { el: 'summary-language', fmt: v => ({ python: 'Python', cpp: 'C++', rust: 'Rust' }[v] || v || 'Python') },
+          'backtest-account': { el: 'summary-account', fmt: v => v || '-' },
+          'initial-capital': { el: 'summary-capital', fmt: v => v ? '¥ ' + Number(v).toLocaleString() : '-' },
+          'data-refresh-rate': { el: 'summary-refresh', fmt: v => v ? ($('data-refresh-rate').querySelector('option[value="' + v + '"]')?.textContent || v) : '日线' },
+          'adjustment-method': { el: 'summary-adjustment', fmt: v => ({ pre: '前复权', post: '后复权', none: '不复权' }[v] || '前复权') },
+          'slippage': { el: 'summary-slippage', fmt: v => (v || v === '0') ? v + ' 元/股' : '-' },
+          'data-register': { el: 'summary-register', fmt: v => ({ auto: '自动注册', manual: '手动注册' }[v] || '自动注册') }
+        };
+
+        function updateSummary() {
+          Object.entries(summaryMap).forEach(([id, cfg]) => {
+            const input = $(id);
+            const output = $(cfg.el);
+            if (!input || !output) return;
+            output.textContent = cfg.fmt(input.value);
+          });
+
+          const checkedSymbols = Array.from(document.querySelectorAll('.symbol-checkbox:checked')).map(cb => cb.value);
+          $('summary-symbol').textContent = checkedSymbols.length ? checkedSymbols.join(', ') : '-';
+
+          const params = {};
+          document.querySelectorAll('.param-row').forEach(row => {
+            const name = row.querySelector('.param-name')?.value.trim();
+            const rawValue = row.querySelector('.param-value')?.value;
+            const type = row.querySelector('.param-type')?.value;
+            if (!name) return;
+            let value = rawValue;
+            if (type === 'int') value = parseInt(rawValue, 10);
+            else if (type === 'float') value = parseFloat(rawValue);
+            else if (type === 'bool') value = rawValue === 'true' || rawValue === '1' || rawValue === true;
+            params[name] = value;
+          });
+          $('summary-params').textContent = Object.keys(params).length ? JSON.stringify(params, null, 2) : '-';
+
+          const fns = [];
+          if ($('fn-initialize')?.value.trim()) fns.push('initialize');
+          if ($('fn-before')?.value.trim()) fns.push('before_trading_start');
+          if ($('fn-handle')?.value.trim()) fns.push('handle_data');
+          $('summary-functions').textContent = fns.length ? fns.join(', ') : '-';
+        }
+
+        document.querySelectorAll('input, select, textarea').forEach(el => {
+          el.addEventListener('input', updateSummary);
+          el.addEventListener('change', updateSummary);
+        });
+
+        $('strategy-tags')?.addEventListener('input', (e) => {
+          const container = $('tags-preview');
+          container.innerHTML = '';
+          e.target.value.split(',').map(t => t.trim()).filter(Boolean).forEach(tag => {
+            const span = document.createElement('span');
+            span.className = 'inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-primary/10 text-primary';
+            span.textContent = tag;
+            container.appendChild(span);
+          });
+        });
+
+        $('symbol-select-all')?.addEventListener('click', () => {
+          document.querySelectorAll('.symbol-checkbox').forEach(cb => cb.checked = true);
+          updateSummary();
+        });
+
+        $('symbol-clear')?.addEventListener('click', () => {
+          document.querySelectorAll('.symbol-checkbox').forEach(cb => cb.checked = false);
+          updateSummary();
+        });
+
+        function attachParamListeners(row) {
+          row.querySelectorAll('input, select').forEach(el => {
+            el.addEventListener('input', updateSummary);
+            el.addEventListener('change', updateSummary);
+          });
+          row.querySelector('.param-remove')?.addEventListener('click', () => {
+            row.remove();
+            updateSummary();
+          });
+        }
+
+        document.querySelectorAll('.param-row').forEach(attachParamListeners);
+
+        $('param-add')?.addEventListener('click', () => {
+          const tbody = $('param-table-body');
+          const row = document.createElement('tr');
+          row.className = 'param-row';
+          row.innerHTML = '<td class="px-2 py-2"><input type="text" class="param-name w-full bg-input border border-border rounded px-2 py-1 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"></td>' +
+            '<td class="px-2 py-2"><input type="text" class="param-value w-full bg-input border border-border rounded px-2 py-1 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"></td>' +
+            '<td class="px-2 py-2"><select class="param-type w-full bg-input border border-border rounded px-2 py-1 text-foreground focus:outline-none focus:ring-1 focus:ring-ring"><option value="int">int</option><option value="float">float</option><option value="bool">bool</option><option value="str">str</option></select></td>' +
+            '<td class="px-2 py-2"><input type="text" class="param-desc w-full bg-input border border-border rounded px-2 py-1 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"></td>' +
+            '<td class="px-2 py-2 text-right"><button type="button" class="param-remove text-muted-foreground hover:text-[var(--quant-down)] transition-colors"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>';
+          tbody.appendChild(row);
+          attachParamListeners(row);
+          if (window.lucide) lucide.createIcons();
+          updateSummary();
+        });
+
+        function syncStepper() {
+          const root = document.querySelector('[data-ui-step]');
+          const current = parseInt(root?.getAttribute('data-current-step') || '1', 10);
+          document.querySelectorAll('[data-step]').forEach(btn => {
+            const step = parseInt(btn.getAttribute('data-step'), 10);
+            const label = btn.nextElementSibling;
+            if (step === current) {
+              if (label) label.className = 'text-xs font-medium text-foreground transition-colors';
+            } else if (step < current) {
+              if (label) label.className = 'text-xs font-medium text-primary transition-colors';
+            } else {
+              if (label) label.className = 'text-xs font-medium text-muted-foreground transition-colors';
+            }
+          });
+          document.querySelectorAll('[data-step-line]').forEach((line, idx) => {
+            const afterStep = idx + 1;
+            line.className = afterStep < current
+              ? 'h-0.5 flex-1 bg-primary mx-4'
+              : 'h-0.5 flex-1 bg-border mx-4';
+          });
+        }
+
+        document.querySelectorAll('[data-step], [data-step-next], [data-step-prev]').forEach(btn => {
+          btn.addEventListener('click', () => setTimeout(syncStepper, 0));
+        });
+
+        const modal = $('modal-success');
+        function openModal() {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          document.body.classList.add('overflow-hidden');
+          if (window.lucide) lucide.createIcons();
+        }
+        function closeModal() {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          document.body.classList.remove('overflow-hidden');
+        }
+        document.querySelectorAll('[data-modal-close]').forEach(btn => btn.addEventListener('click', closeModal));
+        modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+        function buildCode() {
+          const name = $('strategy-name')?.value || '未命名策略';
+          const lang = $('strategy-language')?.value || 'python';
+          const paramsText = $('summary-params')?.textContent || '{}';
+          const params = paramsText !== '-' ? paramsText : '{}';
+          const symbols = Array.from(document.querySelectorAll('.symbol-checkbox:checked')).map(cb => cb.value.trim()).filter(Boolean);
+          const capital = $('initial-capital')?.value || '1000000';
+          const freq = $('data-refresh-rate')?.value || '1d';
+          const adj = $('adjustment-method')?.value || 'pre';
+          const slip = $('slippage')?.value || '0';
+          const symbolList = symbols.length ? symbols.map(s => "'" + s + "'").join(', ') : "'000001.SZ'";
+
+          if (lang === 'python') {
+            return `# ${name}
+# Generated by Quant Trading Teaching Platform
+# Adjustment: ${adj}, Frequency: ${freq}, Slippage: ${slip}
+
+PARAMS = ${params}
+
+def initialize(context):
+    context.cash = ${capital}
+    context.symbols = [${symbolList}]
+    context.params = PARAMS
+
+def handle_data(context, data):
+    for symbol in context.symbols:
+        window = context.params.get('long_window', 20)
+        hist = data.history(symbol, 'close', window, '${freq}')
+        if len(hist) < window:
+            continue
+        short = context.params.get('short_window', 5)
+        short_ma = hist[-short:].mean()
+        long_ma = hist.mean()
+        if short_ma > long_ma:
+            order_target_percent(symbol, 0.95)
+        elif short_ma < long_ma:
+            order_target_percent(symbol, 0)
+`;
+          }
+          return `// ${name}
+// Generated by Quant Trading Teaching Platform
+// Adjustment: ${adj}, Frequency: ${freq}, Slippage: ${slip}
+
+const params = ${params};
+const symbols = [${symbolList}];
+
+function initialize(context) {
+  context.cash = ${capital};
+  context.symbols = symbols;
+  context.params = params;
+}
+
+function handleData(context, data) {
+  // TODO: implement ${lang} trading logic
+  for (const symbol of context.symbols) {
+    // use data.history(symbol, 'close', window, '${freq}')
+  }
+}
+`;
+        }
+
+        function onGenerate() {
+          const btns = document.querySelectorAll('#btn-generate, #btn-generate-summary');
+          btns.forEach(btn => window.QuantUI?.setLoading(btn, true));
+          setTimeout(() => {
+            btns.forEach(btn => window.QuantUI?.setLoading(btn, false));
+            $('modal-strategy-name').textContent = $('strategy-name')?.value || '未命名策略';
+            $('modal-code').textContent = buildCode();
+            openModal();
+          }, 1200);
+        }
+
+        document.querySelectorAll('#btn-generate, #btn-generate-summary').forEach(btn => {
+          btn.addEventListener('click', onGenerate);
+        });
+
+        $('btn-copy-code')?.addEventListener('click', () => {
+          const code = $('modal-code')?.textContent || '';
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(code).then(() => {
+              window.QuantUI?.toast('代码已复制到剪贴板', 'success');
+            }).catch(() => {
+              window.QuantUI?.toast('复制失败', 'error');
+            });
+          } else {
+            window.QuantUI?.toast('当前环境不支持复制', 'error');
+          }
+        });
+
+        syncStepper();
+        updateSummary();
+      })();
+    </script>
+    <script>lucide.createIcons();</script>
+
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+      [data-step-panel] { animation: fadeIn 0.2s ease-out; }
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</body>
+</html>
+
